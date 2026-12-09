@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant demo: Lean Waste Classifier | Topaz Montague</title>
+<meta name="description" content="Try it instantly: Tags each step of a process map with one of the 8 Lean wastes, with a rationale the expert accepts or overrides.">
+<meta property="og:title" content="Instant demo: Lean Waste Classifier | Topaz Montague">
+<meta property="og:description" content="Try it instantly: Tags each step of a process map with one of the 8 Lean wastes, with a rationale the expert accepts or overrides.">
+<meta name="theme-color" content="#0B1430">
+
+<link rel="stylesheet" href="../assets/site.css?v=4b087b6b">
+
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="brand-mark">TM</span>Topaz Montague</a>
+  <nav class="nav-links">
+    <a href="../index.html">About</a>
+    <a href="../projects.html" class="active">Projects</a>
+    <a class="hide-xs" href="https://www.linkedin.com/in/topaz-montague/" aria-label="LinkedIn">LinkedIn</a>
+    <a class="btn btn-primary btn-sm hide-xs" href="../assets/Topaz-Montague-Resume.pdf">Resume</a>
+  </nav>
+</div></header>
+<main>
+<section class="cs-hero dark"><div class="wrap">
+  <a class="back" href="lean-waste-classifier.html">← Case study</a>
+  <p class="eyebrow" style="margin-top:22px">Instant demo · Project 04</p>
+  <h1>Lean Waste Classifier</h1>
+  <p class="tagline">Every step of an invented process map has a first-draft waste label. You're the expert: check the flagged ones, override anything you disagree with, and watch the summary and override log update.</p>
+  <div class="scenarios" id="maps" role="group" aria-label="Example process maps"></div>
+  <p class="demo-disclaimer">Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
+</div></section>
+
+<section class="demo"><div class="wrap">
+  <div class="lw-grid">
+    <div>
+      <div class="lw-bar panel" id="flag-note"></div>
+      <div id="steps"></div>
+    </div>
+    <aside class="lw-side">
+      <div class="panel">
+        <div class="lw-stats">
+          <div><span class="m-label">Value-adding</span><span class="lw-num" id="va"></span></div>
+          <div><span class="m-label">Overrides</span><span class="lw-num" id="ov"></span></div>
+        </div>
+        <h3>Waste by type</h3>
+        <div id="bars"></div>
+        <p class="hint">Counts use your labels, not the AI's.</p>
+      </div>
+      <div class="panel"><h3>Override log</h3><div id="log"><p class="hint">No overrides yet. Change a label to record one.</p></div></div>
+    </aside>
+  </div>
+  <p class="foot-note">Saved result from prompt v2 (Claude Haiku); no AI calls on this page. <a href="https://lean-waste-classifier.streamlit.app/">Classify your own steps live →</a></p>
+</div></section>
+<script src="../assets/lean-waste-classifier/demo.js?v=c3d7d15c"></script>
+
+</main>
+<footer><div class="wrap">
+  <span>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</span>
+  <span><a href="mailto:tmontague@lean6.org">tmontague@lean6.org</a> · <a href="https://www.linkedin.com/in/topaz-montague/">LinkedIn</a> · <a href="https://github.com/tfmontague">GitHub</a></span>
+</div></footer>
+</body>
+</html>
