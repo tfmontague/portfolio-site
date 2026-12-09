@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant demo: Implementation Discovery Copilot | Topaz Montague</title>
+<meta name="description" content="Try it instantly: An adaptive discovery interview for new enterprise software clients that scores risk in six domains, with evidence, and drafts a kickoff plan.">
+<meta property="og:title" content="Instant demo: Implementation Discovery Copilot | Topaz Montague">
+<meta property="og:description" content="Try it instantly: An adaptive discovery interview for new enterprise software clients that scores risk in six domains, with evidence, and drafts a kickoff plan.">
+<meta name="theme-color" content="#0B1430">
+
+<link rel="stylesheet" href="../assets/site.css?v=fc716288">
+
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="brand-mark">TM</span>Topaz Montague</a>
+  <nav class="nav-links">
+    <a href="../index.html">About</a>
+    <a href="../projects.html" class="active">Projects</a>
+    <a class="hide-xs" href="https://www.linkedin.com/in/topaz-montague/" aria-label="LinkedIn">LinkedIn</a>
+    <a class="btn btn-primary btn-sm hide-xs" href="../assets/Topaz-Montague-Resume.pdf">Resume</a>
+  </nav>
+</div></header>
+<main>
+<section class="cs-hero dark"><div class="wrap">
+  <a class="back" href="discovery-copilot.html">← Case study</a>
+  <p class="eyebrow" style="margin-top:22px">Instant demo · Project 02</p>
+  <h1>Implementation Discovery Copilot</h1>
+  <p class="tagline">Replay a saved discovery interview with an invented client. Step through it and watch the risk picture build as each answer comes in.</p>
+  <div class="scenarios" id="clients" role="group" aria-label="Invented clients"></div>
+  <p class="scenario-note" id="client-note"></p>
+  <p class="demo-disclaimer">Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
+</div></section>
+
+<section class="demo"><div class="wrap">
+  <div class="dc-stepper panel">
+    <button type="button" class="btn btn-ghost btn-sm" id="prev" aria-label="Previous answer">← Back</button>
+    <div class="dc-progress">
+      <div class="slider-top"><span>Questions answered</span><output id="step-out"></output></div>
+      <input id="step" type="range" min="0" max="8" step="1" aria-label="Questions answered">
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="next" aria-label="Next answer">Next →</button>
+  </div>
+  <div class="dc-grid">
+    <div class="dc-chat panel" id="chat" aria-live="polite"></div>
+    <div class="dc-side">
+      <div class="panel"><h3>Risk by domain</h3><div id="domains"></div>
+        <p class="hint">Faded bars are low confidence: the topic hasn't come up yet.</p></div>
+      <div class="panel" id="risks-panel"><h3>Top risks</h3><div id="risks"></div></div>
+      <div class="panel" id="plan-panel" hidden><h3>Draft kickoff plan</h3><div id="plan"></div></div>
+    </div>
+  </div>
+  <p class="foot-note">Answers come from a simulated client (Claude Sonnet) with a hidden fact sheet; the copilot (Claude Haiku, prompt v3) only knows what the answers reveal. Saved runs, no AI calls on this page. <a href="https://discovery-copilot.streamlit.app/">Try it live with your own answers →</a></p>
+</div></section>
+<script src="../assets/discovery-copilot/demo.js?v=bfec7af5"></script>
+
+</main>
+<footer><div class="wrap">
+  <span>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</span>
+  <span><a href="mailto:tmontague@lean6.org">tmontague@lean6.org</a> · <a href="https://www.linkedin.com/in/topaz-montague/">LinkedIn</a> · <a href="https://github.com/tfmontague">GitHub</a></span>
+</div></footer>
+</body>
+</html>
