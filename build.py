@@ -15,9 +15,15 @@ import markdown
 
 ROOT = Path(__file__).parent
 GH = "https://github.com/tfmontague"
+LINKEDIN = "https://www.linkedin.com/in/topaz-montague/"
+CPMAI = "https://www.credly.com/badges/a8628392-1d24-4c93-b459-cc3a0995add9"
+PMP = "https://www.credly.com/badges/248c0794-a16d-430a-bf4c-95d878c6ca70"
+RESUME = "assets/Topaz-Montague-Resume.pdf"
+EMAIL = "tmontague@lean6.org"
 DISCLAIMER = ("Independent portfolio project built with synthetic data. "
               "Not affiliated with or endorsed by any employer or client.")
 PHASES = ["Discover &amp; Define", "Decide", "Develop", "Launch", "Measure", "Iterate"]
+FONTS = ""  # fonts are self-hosted in assets/fonts (see site.css)
 
 PROJECTS = [
     {"slug": "capacity-forecaster", "num": "01",
@@ -28,72 +34,83 @@ PROJECTS = [
     {"slug": "discovery-copilot", "num": "02",
      "name": "Implementation Discovery Copilot",
      "value": "An AI-guided discovery intake for new enterprise software clients that scores implementation risk by domain and drafts a kickoff plan.",
-     "technique": "Conversational LLM, structured output",
+     "technique": "Conversational LLM",
      "demo": None},
     {"slug": "acceptance-criteria-reviewer", "num": "03",
      "name": "Acceptance Criteria Reviewer",
      "value": "Reviews human-written user stories against a quality rubric and suggests fixes the author accepts or rejects.",
-     "technique": "LLM evaluation against a rubric",
+     "technique": "LLM rubric evaluation",
      "demo": None},
     {"slug": "lean-waste-classifier", "num": "04",
      "name": "Lean Waste Classifier",
      "value": "Tags each step of a process map with one of the 8 Lean wastes, with a rationale the expert accepts or overrides.",
-     "technique": "LLM classification, human review",
+     "technique": "LLM classification",
      "demo": None},
     {"slug": "responsible-ai-kit", "num": "05",
      "name": "Responsible AI Evaluation Kit",
      "value": "Evaluation sets, model cards and a risk checklist applied to the other four projects.",
-     "technique": "Evaluations and model cards",
+     "technique": "Evaluations & model cards",
      "demo": None},
 ]
 
 
-def page(title, body, active="", depth=0, extra_head=""):
+def page(title, body, active="", depth=0, extra_head="", description=None):
     up = "../" * depth
-    nav = "".join(
-        f'<a href="{up}{href}"{" class=\"active\"" if key == active else ""}>{label}</a>'
-        for key, href, label in [("work", "index.html#work", "Work"),
-                                 ("about", "about.html", "About")])
+    desc = description or ("AI product management portfolio of Topaz Montague, PMI-CPMAI: "
+                           "five AI products taken from discovery to iteration.")
+
+    def nav_link(key, href, label):
+        a = ' class="active"' if key == active else ""
+        return f'<a href="{up}{href}"{a}>{label}</a>'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-<meta name="description" content="AI product management portfolio of Topaz Montague: five AI products taken from discovery to iteration.">
+<meta name="description" content="{html.escape(desc)}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta name="theme-color" content="#0B1430">
+{FONTS}
 <link rel="stylesheet" href="{up}assets/site.css">
 {extra_head}
 </head>
 <body>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="{up}index.html">Topaz Montague</a>
-  <nav class="nav-links">{nav}</nav>
+  <a class="brand" href="{up}index.html"><span class="brand-mark">TM</span>Topaz Montague</a>
+  <nav class="nav-links">
+    {nav_link("work", "index.html#work", "Work")}
+    {nav_link("about", "about.html", "About")}
+    <a class="hide-sm" href="{LINKEDIN}">LinkedIn</a>
+    <a class="btn btn-primary btn-sm" href="{up}{RESUME}">Resume</a>
+  </nav>
 </div></header>
 <main>
 {body}
 </main>
 <footer><div class="wrap">
   <span>{DISCLAIMER}</span>
-  <span><a href="mailto:tmontague@lean6.org">tmontague@lean6.org</a> · <a href="{GH}">GitHub</a></span>
+  <span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{LINKEDIN}">LinkedIn</a> · <a href="{GH}">GitHub</a></span>
 </div></footer>
 </body>
 </html>
 """
 
 
-def card(p, has_case_study):
+def card(p, live):
     slug = p["slug"]
-    title = (f'<a href="projects/{slug}.html">{p["name"]}</a>' if has_case_study else p["name"])
-    if has_case_study:
+    title = f'<a href="projects/{slug}.html">{p["name"]}</a>' if live else p["name"]
+    if live:
         links = [f'<a href="projects/{slug}.html">Case study</a>']
         if p["demo"]:
             links.append(f'<a href="{p["demo"]}">Live demo</a>')
-        links.append(f'<a href="{GH}/{slug}/blob/main/docs/prd.md">PRD</a>')
-        links.append(f'<a href="{GH}/{slug}">Code</a>')
+        links += [f'<a href="{GH}/{slug}/blob/main/docs/prd.md">PRD</a>',
+                  f'<a href="{GH}/{slug}">Code</a>']
         foot = f'<div class="links">{"".join(links)}</div>'
     else:
-        foot = '<div class="status">Case study coming soon</div>'
-    return f"""<div class="card">
+        foot = '<div class="status">Case study in progress</div>'
+    return f"""<div class="card{' live' if live else ''}">
   <span class="num">PROJECT {p["num"]}</span>
   <h3>{title}</h3>
   <span class="tag">{p["technique"]}</span>
@@ -102,22 +119,31 @@ def card(p, has_case_study):
 </div>"""
 
 
-def build_index(available):
-    phases = []
+def phases_html():
+    out = []
     for i, ph in enumerate(PHASES):
-        phases.append(f'<li{" class=\"loop\"" if ph == "Iterate" else ""}>{ph}</li>')
+        out.append(f'<li{" class=\"loop\"" if ph == "Iterate" else ""}>{ph}</li>')
         if i < len(PHASES) - 1:
-            phases.append('<li class="arrow" aria-hidden="true">→</li>')
+            out.append('<li class="arrow" aria-hidden="true">→</li>')
+    return f'<ul class="phases" aria-label="Product lifecycle">{"".join(out)}</ul>'
+
+
+def build_index(available):
     cards = "\n".join(card(p, p["slug"] in available) for p in PROJECTS)
-    body = f"""<section class="hero"><div class="wrap">
-  <p class="eyebrow">AI Product Management Portfolio</p>
-  <h1>Five AI products, each taken from problem to iteration.</h1>
-  <p class="lede">I lead implementation, PMO and process optimization teams. These projects show how I find where AI earns its place, define it precisely, build it, measure it honestly, and improve it.</p>
-  <ul class="phases" aria-label="Product lifecycle">{"".join(phases)}</ul>
+    body = f"""<section class="hero dark"><div class="wrap">
+  <p class="eyebrow">AI Product Management Portfolio · PMI-CPMAI</p>
+  <h1>Five AI products, from <span class="grad-text">problem to iteration</span>.</h1>
+  <p class="lede">I lead implementation, PMO and optimization for healthcare workforce technology. These projects show how I find where AI earns its place, define it precisely, build it, measure it honestly, and improve it.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#work">See the work →</a>
+    <a class="btn btn-ghost" href="about.html">About me</a>
+  </div>
+  {phases_html()}
   <p class="phases-note">Every project follows the same six phases. Iterate loops back to Discover &amp; Define, and each case study shows at least one real iteration.</p>
 </div></section>
-<section class="projects" id="work"><div class="wrap">
-  <h2 class="section-title">Work</h2>
+<section class="light" id="work"><div class="wrap">
+  <p class="eyebrow">Work</p>
+  <h2 class="section-title">Five projects, one method</h2>
   <div class="grid">
 {cards}
   </div>
@@ -125,15 +151,13 @@ def build_index(available):
     (ROOT / "index.html").write_text(page("Topaz Montague | AI Product Management Portfolio", body, "work"))
 
 
-def build_case_study(slug):
-    src = (ROOT / "content" / f"{slug}.md").read_text(encoding="utf-8")
-    # repo-relative links -> site or GitHub
+def _md_to_html(src, slug):
     src = re.sub(r"\]\(images/", f"](../assets/{slug}/", src)
     src = re.sub(r"\]\((prd\.md|ai-log\.md|evaluation\.json)\)",
                  lambda m: f"]({GH}/{slug}/blob/main/docs/{m.group(1)})", src)
     # Python-Markdown needs a blank line before a list; GitHub does not.
-    lines, out_lines, in_code = src.split("\n"), [], False
-    for i, line in enumerate(lines):
+    out_lines, in_code = [], False
+    for line in src.split("\n"):
         if line.startswith("```"):
             in_code = not in_code
         is_item = re.match(r"\s*([-*]|\d+\.)\s", line)
@@ -142,55 +166,126 @@ def build_case_study(slug):
                 and not re.match(r"\s*([-*]|\d+\.)\s", prev)):
             out_lines.append("")
         out_lines.append(line)
-    src = "\n".join(out_lines)
-    md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists"])
-    body_html = md.convert(src)
-    # blank header rows (used for key/value tables) and section rules
-    body_html = re.sub(r"<thead>\s*<tr>\s*(<th></th>\s*)+</tr>\s*</thead>", "", body_html)
-    body_html = body_html.replace("<hr />", "")
-    # screenshots open full size
-    body_html = re.sub(r'(<img alt="[^"]*" src="([^"]+)" />)', r'<a href="\2">\1</a>', body_html)
-    body_html = re.sub(r'<pre><code class="language-mermaid">(.*?)</code></pre>',
-                       lambda m: f'<pre class="mermaid">{m.group(1)}</pre>',
-                       body_html, flags=re.S)
+    h = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists"]).convert("\n".join(out_lines))
+    h = re.sub(r'<pre><code class="language-mermaid">(.*?)</code></pre>',
+               lambda m: f'<pre class="mermaid">{m.group(1)}</pre>', h, flags=re.S)
+    h = re.sub(r"<thead>\s*<tr>\s*(<th></th>\s*)+</tr>\s*</thead>", "", h)
+    h = h.replace("<hr />", "")
+    h = re.sub(r'(<img alt="[^"]*" src="([^"]+)" />)', r'<a href="\2">\1</a>', h)
+    return h
+
+
+def build_case_study(slug):
+    p = next(x for x in PROJECTS if x["slug"] == slug)
+    h = _md_to_html((ROOT / "content" / f"{slug}.md").read_text(encoding="utf-8"), slug)
+    # lift the title and tagline into the dark header band
+    m = re.match(r"\s*<h1>(.*?)</h1>\s*<p><strong>(.*?)</strong></p>", h, flags=re.S)
+    title, tagline = (m.group(1), m.group(2)) if m else (p["name"], p["value"])
+    if m:
+        h = h[m.end():]
     mermaid = ('<script src="../assets/mermaid.min.js"></script>'
-               '<script>mermaid.initialize({startOnLoad:true, theme:"neutral"});</script>')
-    title = next(p["name"] for p in PROJECTS if p["slug"] == slug)
-    body = f"""<article><div class="wrap narrow">
-<a class="back" href="../index.html#work">← All projects</a>
-{body_html}
+               '<script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{'
+               'primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",'
+               'lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script>')
+    demo_btn = f'<a class="btn btn-primary" href="{p["demo"]}">Try the live demo →</a>' if p["demo"] else ""
+    body = f"""<section class="cs-hero dark"><div class="wrap narrow">
+  <a class="back" href="../index.html#work">← All projects</a>
+  <p class="eyebrow" style="margin-top:22px">Project {p["num"]} · {p["technique"]}</p>
+  <h1>{title}</h1>
+  <p class="tagline">{tagline}</p>
+  <div class="hero-actions">{demo_btn}
+    <a class="btn btn-ghost" href="{GH}/{slug}/blob/main/docs/prd.md">Read the PRD</a>
+    <a class="btn btn-ghost" href="{GH}/{slug}">Code</a>
+  </div>
+</div></section>
+<article><div class="wrap narrow">
+{h}
+<div class="cs-next"><p>See the other projects, or get in touch.</p>
+  <span><a class="btn btn-ghost btn-sm" href="../index.html#work">All projects</a>
+  <a class="btn btn-primary btn-sm" href="../about.html">About me</a></span></div>
 </div></article>"""
     out = ROOT / "projects" / f"{slug}.html"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(page(f"{title} | Topaz Montague", body, "work", depth=1, extra_head=mermaid))
+    out.write_text(page(f"{p['name']} | Topaz Montague", body, "work", depth=1,
+                        extra_head=mermaid, description=p["value"]))
 
 
 def build_about():
-    body = f"""<article><div class="wrap narrow">
-<p class="eyebrow">About</p>
-<h1>Topaz Montague</h1>
-<p class="lede">Senior Director of Implementation, PMO &amp; Optimization in healthcare workforce services. I build the systems that get complex programs live, and I use AI every day to do it better.</p>
+    body = f"""<section class="about-hero dark"><div class="wrap">
+  <div class="about-grid">
+    <div class="headshot"><img src="assets/headshot.jpg" alt="Topaz Montague" width="240" height="240"></div>
+    <div>
+      <p class="eyebrow">About</p>
+      <h1>Topaz Montague</h1>
+      <p class="creds-line">PMI-CPMAI · PMP · LSSBB · MS · MBA</p>
+      <p class="lede">AI product leader with 20+ years in healthcare and SaaS. I direct implementation and optimization for healthcare workforce technology, and I use AI every day to discover, define and ship better products.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{RESUME}">Download resume</a>
+        <a class="btn btn-ghost" href="{LINKEDIN}">LinkedIn</a>
+        <a class="btn btn-ghost" href="mailto:{EMAIL}">Email me</a>
+      </div>
+    </div>
+  </div>
+</div></section>
 
-<h2>What I bring to AI product management</h2>
-<ul>
-  <li><strong>Product and delivery leadership.</strong> I've run implementation, PMO and continuous-improvement functions, and earlier led a product and project management department.</li>
-  <li><strong>Data and AI practice.</strong> MS in Data Science &amp; Analytics. I prototype with LLMs, build models in Python, and use Claude in my daily work for research, writing and analysis.</li>
-  <li><strong>Process rigor.</strong> Lean Six Sigma Black Belt and PMP. I measure before I claim, which is why every project here reports its evaluation honestly, including what didn't work.</li>
-  <li><strong>Healthcare operations.</strong> Years in clinical laboratory leadership, blood services and healthcare staffing.</li>
-  <li><strong>Founder experience.</strong> Six years running my own business.</li>
-</ul>
+<section class="light"><div class="wrap">
+  <p class="eyebrow">Certified in managing AI</p>
+  <h2 class="section-title">Credentials</h2>
+  <div class="badge-grid">
+    <a class="badge featured" href="{CPMAI}">
+      <span class="abbr">PMI-CPMAI™</span>
+      <span class="full">Certified Professional in Managing AI, Project Management Institute. The CPMAI method takes AI use cases from business understanding through data, model development, evaluation and operationalization. It is the backbone of the six-phase lifecycle every project in this portfolio follows.</span>
+      <span class="meta">Earned 2026 · Verify on Credly ↗</span>
+    </a>
+    <a class="badge" href="{PMP}">
+      <span class="abbr">PMP</span>
+      <span class="full">Project Management Professional, Project Management Institute</span>
+      <span class="meta">Since 2011 · Verify on Credly ↗</span>
+    </a>
+    <div class="badge">
+      <span class="abbr">LSSBB</span>
+      <span class="full">Lean Six Sigma Black Belt</span>
+      <span class="meta">Since 2014</span>
+    </div>
+    <div class="badge">
+      <span class="abbr">DAP</span>
+      <span class="full">Data Analytics Professional</span>
+      <span class="meta">Since 2022</span>
+    </div>
+  </div>
+</div></section>
 
-<h2>Credentials</h2>
-<ul>
-  <li>MS, Data Science &amp; Analytics · MBA, Project Management</li>
-  <li>PMP · Lean Six Sigma Black Belt · Data Analytics Professional</li>
-  <li>US Air Force veteran</li>
-</ul>
-
-<h2>Contact</h2>
-<p><a href="mailto:tmontague@lean6.org">tmontague@lean6.org</a> · <a href="{GH}">github.com/tfmontague</a></p>
-</div></article>"""
-    (ROOT / "about.html").write_text(page("About | Topaz Montague", body, "about"))
+<section class="light" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow">What I bring</p>
+  <h2 class="section-title">From the voice of the customer to measurable AI adoption</h2>
+  <div class="two-col">
+    <div class="panel">
+      <h3>Product and AI practice</h3>
+      <ul>
+        <li>Built and led a Product &amp; Project Management department: discovery, roadmaps and delivery standards.</li>
+        <li>Run discovery with healthcare administrators, staffing agencies and clinical stakeholders, and turn workflow pain points into requirements.</li>
+        <li>Use LLMs and agentic tools daily for discovery synthesis, product briefs, acceptance criteria, data analysis and prototyping.</li>
+        <li>Apply PMI-CPMAI methods to move AI use cases from idea to measurable, responsible adoption.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Rigor and domain</h3>
+      <ul>
+        <li>Built an optimization program on a modified DMAIC framework that baselines performance and measures adoption and impact.</li>
+        <li>Designed portfolio management with value-based prioritization across an implementation portfolio.</li>
+        <li>Led healthcare technology in FDA, AABB and CLIA-regulated settings.</li>
+        <li>MS in Data Science &amp; Analytics; MBA in Project Management; US Air Force veteran.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="panel"><span class="stat grad-text">20+</span><p>years in healthcare and SaaS</p></div>
+    <div class="panel"><span class="stat grad-text">24%</span><p>fewer client escalations through structured stakeholder discovery</p></div>
+    <div class="panel"><span class="stat grad-text">17%</span><p>faster project delivery after championing Agile adoption</p></div>
+  </div>
+</div></section>"""
+    (ROOT / "about.html").write_text(page("About | Topaz Montague, PMI-CPMAI", body, "about",
+                                          description="Topaz Montague, PMI-CPMAI: AI product leader with 20+ years in healthcare and SaaS."))
 
 
 if __name__ == "__main__":
