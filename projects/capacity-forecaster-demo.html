@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant demo: Implementation Capacity Forecaster | Topaz Montague</title>
+<meta name="description" content="Try it instantly: Forecasts go-live demand six months out and shows the staffing gap as a range, so leaders hire before the peak, not during it.">
+<meta property="og:title" content="Instant demo: Implementation Capacity Forecaster | Topaz Montague">
+<meta property="og:description" content="Try it instantly: Forecasts go-live demand six months out and shows the staffing gap as a range, so leaders hire before the peak, not during it.">
+<meta name="theme-color" content="#0B1430">
+
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="brand-mark">TM</span>Topaz Montague</a>
+  <nav class="nav-links">
+    <a href="../index.html#work" class="active">Work</a>
+    <a href="../about.html">About</a>
+    <a class="hide-sm" href="https://www.linkedin.com/in/topaz-montague/">LinkedIn</a>
+    <a class="btn btn-primary btn-sm" href="../assets/Topaz-Montague-Resume.pdf">Resume</a>
+  </nav>
+</div></header>
+<main>
+<section class="cs-hero dark"><div class="wrap">
+  <a class="back" href="capacity-forecaster.html">← Case study</a>
+  <p class="eyebrow" style="margin-top:22px">Instant demo · Project 01</p>
+  <h1>Implementation Capacity Forecaster</h1>
+  <p class="tagline">Forecast go-live demand for the next six months and see whether your team can cover it, before the spike arrives. Change any assumption on the left; results update instantly.</p>
+  <p class="demo-disclaimer">Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client. Runs in your browser; nothing is sent anywhere.</p>
+</div></section>
+
+<section class="demo"><div class="wrap demo-grid">
+  <aside id="controls" class="panel">
+    <h3>Your team</h3>
+    <label class="ctl"><span>Implementation consultants on the team <em>(permanent staff; contractors are a way to close a gap)</em></span><input id="headcount" type="number" min="1" max="200" step="1"></label>
+    <label class="ctl"><span>Productive project hours per consultant per month</span><input id="hpc" type="number" min="40" max="200" step="10"></label>
+    <h3>Effort per go-live (hours)</h3>
+    <div id="effort-inputs"></div>
+    <h3>Plan to</h3>
+    <label class="chk"><input type="radio" name="plan" id="plan-high" checked> Busy month (80% high end)</label>
+    <label class="chk"><input type="radio" name="plan" id="plan-exp"> Expected demand</label>
+    <p class="hint">Planning to the high end means being short-staffed about 1 month in 10.</p>
+    <h3>Work types</h3>
+    <div id="type-inputs"></div>
+  </aside>
+
+  <div id="results">
+    <p id="empty-msg" class="callout warn" hidden>Pick at least one work type.</p>
+    <div class="metrics">
+      <div class="metric"><span class="m-label">Go-lives expected, next 6 months</span><span class="m-value" id="m-golives">…</span></div>
+      <div class="metric"><span class="m-label">Peak consultants needed</span><span class="m-value" id="m-peak">…</span><span id="m-peak-delta" class="delta"></span></div>
+      <div class="metric"><span class="m-label">Months short-staffed</span><span class="m-value" id="m-short">…</span></div>
+    </div>
+    <div id="callout" class="callout"></div>
+    <div class="panel chart-panel">
+      <div id="chart" class="chart"></div>
+      <div class="legend"><span class="lg hist"></span>Past need <span class="lg fc"></span>Forecast need (expected) <span class="lg band"></span>Up to the 80% high end <span class="lg team"></span>Your team</div>
+    </div>
+    <h3>Month by month</h3>
+    <table class="data"><thead><tr><th>Month</th><th>Consultants needed (expected)</th><th>Consultants needed (80% high end)</th><th id="gap-head">Gap vs. team</th></tr></thead><tbody id="table-body"></tbody></table>
+    <h3>Why the forecast looks like this</h3>
+    <ul id="why" class="why"></ul>
+    <details class="panel acc">
+      <summary>How accurate is this? (evaluation on synthetic data)</summary>
+      <table class="data"><thead><tr><th>Model</th><th>Error in consultant hours, 4-window backtest</th></tr></thead><tbody id="accuracy-body"></tbody></table>
+      <p class="hint">The noise floor is a forecaster that knows the true expected values: even it misses by this much, because real demand is random. That is why this plans to a range, not a single number. The 80% range contained the actual value <span id="coverage">…</span> of the time.</p>
+    </details>
+    <p class="hint">Want the original? <a href="https://capacity-forecaster.streamlit.app/">Open the full Streamlit app</a> (it may take a minute to wake) · <a href="https://github.com/tfmontague/capacity-forecaster">Code</a></p>
+  </div>
+</div></section>
+<script src="../assets/capacity-forecaster/demo.js"></script>
+
+</main>
+<footer><div class="wrap">
+  <span>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</span>
+  <span><a href="mailto:tmontague@lean6.org">tmontague@lean6.org</a> · <a href="https://www.linkedin.com/in/topaz-montague/">LinkedIn</a> · <a href="https://github.com/tfmontague">GitHub</a></span>
+</div></footer>
+</body>
+</html>

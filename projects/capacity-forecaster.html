@@ -28,7 +28,7 @@
   <p class="eyebrow" style="margin-top:22px">Project 01 · Explainable ML forecasting</p>
   <h1>Implementation Capacity Forecaster</h1>
   <p class="tagline">Forecasts go-live demand six months out and turns it into a staffing gap, so implementation leaders hire before the January spike instead of during it.</p>
-  <div class="hero-actions"><a class="btn btn-primary" href="https://capacity-forecaster.streamlit.app/">Try the live demo →</a>
+  <div class="hero-actions"><a class="btn btn-primary" href="capacity-forecaster-demo.html">Try it instantly →</a>
     <a class="btn btn-ghost" href="https://github.com/tfmontague/capacity-forecaster/blob/main/docs/prd.md">Read the PRD</a>
     <a class="btn btn-ghost" href="https://github.com/tfmontague/capacity-forecaster">Code</a>
   </div>
@@ -207,7 +207,7 @@
   D --&gt; M[Shared-season model&lt;br/&gt;Poisson regression]
   D --&gt; E[evaluate.py&lt;br/&gt;rolling backtest]
   E --&gt; J[(evaluation.json)]
-  M --&gt; S[5,000 simulations&lt;br/&gt;for the 80% range]
+  M --&gt; S[Exact 80% range&lt;br/&gt;across work types]
   S --&gt; A[Streamlit app]
   J --&gt; A
   A --&gt; U[Director decides]
@@ -341,7 +341,7 @@
 <li><strong>Measure and Iterate:</strong> the most useful moments were the prompts that challenged the first result:</li>
 <li><em>"Rerun the evaluation as a rolling backtest from four starting points, and score error in consultant hours, not go-live counts."</em></li>
 <li><em>"Add a forecaster that knows the true expected values. How much of the error is just randomness?"</em></li>
-<li><strong>Caught in review:</strong> the first version summed each work type's high end to get the total range, which overstated it. Work types rarely peak in the same month, so the total range is now simulated.</li>
+<li><strong>Caught in review:</strong> the first version summed each work type's high end to get the total range, which overstated it. Work types rarely peak in the same month, so the total range is now calculated from all work types together.</li>
 <li><strong>Time:</strong> about 2 hours end to end, against an estimated 6 without AI.</li>
 </ul>
 <div class="cs-next"><p>See the other projects, or get in touch.</p>

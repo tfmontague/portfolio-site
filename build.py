@@ -103,7 +103,9 @@ def card(p, live):
     title = f'<a href="projects/{slug}.html">{p["name"]}</a>' if live else p["name"]
     if live:
         links = [f'<a href="projects/{slug}.html">Case study</a>']
-        if p["demo"]:
+        if (ROOT / "templates" / f"{slug}-demo.html").exists():
+            links.append(f'<a href="projects/{slug}-demo.html">Try it</a>')
+        elif p["demo"]:
             links.append(f'<a href="{p["demo"]}">Live demo</a>')
         links += [f'<a href="{GH}/{slug}/blob/main/docs/prd.md">PRD</a>',
                   f'<a href="{GH}/{slug}">Code</a>']
@@ -187,7 +189,12 @@ def build_case_study(slug):
                '<script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{'
                'primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",'
                'lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script>')
-    demo_btn = f'<a class="btn btn-primary" href="{p["demo"]}">Try the live demo →</a>' if p["demo"] else ""
+    if (ROOT / "templates" / f"{slug}-demo.html").exists():
+        demo_btn = f'<a class="btn btn-primary" href="{slug}-demo.html">Try it instantly →</a>'
+    elif p["demo"]:
+        demo_btn = f'<a class="btn btn-primary" href="{p["demo"]}">Try the live demo →</a>'
+    else:
+        demo_btn = ""
     body = f"""<section class="cs-hero dark"><div class="wrap narrow">
   <a class="back" href="../index.html#work">← All projects</a>
   <p class="eyebrow" style="margin-top:22px">Project {p["num"]} · {p["technique"]}</p>
@@ -208,6 +215,15 @@ def build_case_study(slug):
     out.parent.mkdir(exist_ok=True)
     out.write_text(page(f"{p['name']} | Topaz Montague", body, "work", depth=1,
                         extra_head=mermaid, description=p["value"]))
+
+
+def build_demo(slug):
+    """Wrap a hand-built instant demo (templates/<slug>-demo.html) in the site layout."""
+    p = next(x for x in PROJECTS if x["slug"] == slug)
+    body = (ROOT / "templates" / f"{slug}-demo.html").read_text(encoding="utf-8")
+    (ROOT / "projects" / f"{slug}-demo.html").write_text(
+        page(f"Instant demo: {p['name']} | Topaz Montague", body, "work", depth=1,
+             description=f"Try it instantly: {p['value']}"))
 
 
 def build_about():
@@ -293,5 +309,7 @@ if __name__ == "__main__":
     build_index(available)
     for slug in sorted(available):
         build_case_study(slug)
+    for t in sorted((ROOT / "templates").glob("*-demo.html")):
+        build_demo(t.name.removesuffix("-demo.html"))
     build_about()
     print(f"Built index, about, and {len(available)} case study page(s): {', '.join(sorted(available))}")
