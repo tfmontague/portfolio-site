@@ -7,6 +7,7 @@ docs/case-study.md) with their images in assets/<slug>/. Run:
 
 and commit the generated HTML. GitHub Pages serves it with no build step.
 """
+import hashlib
 import html
 import re
 from pathlib import Path
@@ -54,13 +55,19 @@ PROJECTS = [
 ]
 
 
+def v(rel):
+    """Cache-busting version stamp: changes whenever the file's content changes."""
+    return hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:8]
+
+
 def page(title, body, active="", depth=0, extra_head="", description=None):
     up = "../" * depth
     desc = description or ("AI product management portfolio of Topaz Montague, PMI-CPMAI: "
                            "five AI products taken from discovery to iteration.")
 
-    def nav_link(key, href, label):
-        a = ' class="active"' if key == active else ""
+    def nav_link(key, href, label, extra=""):
+        cls = " ".join(c for c in ["active" if key == active else "", extra] if c)
+        a = f' class="{cls}"' if cls else ""
         return f'<a href="{up}{href}"{a}>{label}</a>'
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -73,14 +80,14 @@ def page(title, body, active="", depth=0, extra_head="", description=None):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta name="theme-color" content="#0B1430">
 {FONTS}
-<link rel="stylesheet" href="{up}assets/site.css">
+<link rel="stylesheet" href="{up}assets/site.css?v={v('assets/site.css')}">
 {extra_head}
 </head>
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="{up}index.html"><span class="brand-mark">TM</span>Topaz Montague</a>
   <nav class="nav-links">
-    {nav_link("work", "index.html#work", "Work")}
+    {nav_link("work", "index.html#work", "Work", "hide-xs")}
     {nav_link("about", "about.html", "About")}
     <a class="hide-sm" href="{LINKEDIN}">LinkedIn</a>
     <a class="btn btn-primary btn-sm" href="{up}{RESUME}">Resume</a>
@@ -221,6 +228,7 @@ def build_demo(slug):
     """Wrap a hand-built instant demo (templates/<slug>-demo.html) in the site layout."""
     p = next(x for x in PROJECTS if x["slug"] == slug)
     body = (ROOT / "templates" / f"{slug}-demo.html").read_text(encoding="utf-8")
+    body = body.replace(f'assets/{slug}/demo.js"', f'assets/{slug}/demo.js?v={v(f"assets/{slug}/demo.js")}"')
     (ROOT / "projects" / f"{slug}-demo.html").write_text(
         page(f"Instant demo: {p['name']} | Topaz Montague", body, "work", depth=1,
              description=f"Try it instantly: {p['value']}"))

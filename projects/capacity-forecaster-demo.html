@@ -9,14 +9,14 @@
 <meta property="og:description" content="Try it instantly: Forecasts go-live demand six months out and shows the staffing gap as a range, so leaders hire before the peak, not during it.">
 <meta name="theme-color" content="#0B1430">
 
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=eb769094">
 
 </head>
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="../index.html"><span class="brand-mark">TM</span>Topaz Montague</a>
   <nav class="nav-links">
-    <a href="../index.html#work" class="active">Work</a>
+    <a href="../index.html#work" class="active hide-xs">Work</a>
     <a href="../about.html">About</a>
     <a class="hide-sm" href="https://www.linkedin.com/in/topaz-montague/">LinkedIn</a>
     <a class="btn btn-primary btn-sm" href="../assets/Topaz-Montague-Resume.pdf">Resume</a>
@@ -27,23 +27,39 @@
   <a class="back" href="capacity-forecaster.html">← Case study</a>
   <p class="eyebrow" style="margin-top:22px">Instant demo · Project 01</p>
   <h1>Implementation Capacity Forecaster</h1>
-  <p class="tagline">Forecast go-live demand for the next six months and see whether your team can cover it, before the spike arrives. Change any assumption on the left; results update instantly.</p>
-  <p class="demo-disclaimer">Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client. Runs in your browser; nothing is sent anywhere.</p>
+  <p class="tagline">See next half-year's staffing gap before it arrives. Pick a scenario or change any assumption; everything updates instantly.</p>
+  <div class="scenarios" id="scenarios" role="group" aria-label="Scenarios">
+    <button type="button" data-s="today" class="active">Today</button>
+    <button type="button" data-s="freeze">Hiring freeze</button>
+    <button type="button" data-s="complex">New clients take longer</button>
+    <button type="button" data-s="util">Higher utilization</button>
+  </div>
+  <p class="scenario-note" id="scenario-note"></p>
+  <p class="demo-disclaimer">Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
 </div></section>
 
 <section class="demo"><div class="wrap demo-grid">
   <aside id="controls" class="panel">
     <h3>Your team</h3>
-    <label class="ctl"><span>Implementation consultants on the team <em>(permanent staff; contractors are a way to close a gap)</em></span><input id="headcount" type="number" min="1" max="200" step="1"></label>
-    <label class="ctl"><span>Productive project hours per consultant per month</span><input id="hpc" type="number" min="40" max="200" step="10"></label>
+    <div class="slider">
+      <div class="slider-top"><span>Implementation consultants</span><output id="headcount-out"></output></div>
+      <input id="headcount" type="range" min="10" max="50" step="1">
+      <p class="hint">Permanent staff. Contractors are a way to close a gap.</p>
+    </div>
+    <div class="slider">
+      <div class="slider-top"><span>Project hours per consultant / month</span><output id="hpc-out"></output></div>
+      <input id="hpc" type="range" min="80" max="160" step="5">
+    </div>
     <h3>Effort per go-live (hours)</h3>
-    <div id="effort-inputs"></div>
+    <div id="effort-inputs" class="effort-grid"></div>
     <h3>Plan to</h3>
-    <label class="chk"><input type="radio" name="plan" id="plan-high" checked> Busy month (80% high end)</label>
-    <label class="chk"><input type="radio" name="plan" id="plan-exp"> Expected demand</label>
-    <p class="hint">Planning to the high end means being short-staffed about 1 month in 10.</p>
+    <div class="seg" role="radiogroup" aria-label="Planning basis">
+      <input type="radio" name="plan" id="plan-high" checked><label for="plan-high">Busy month</label>
+      <input type="radio" name="plan" id="plan-exp"><label for="plan-exp">Expected</label>
+    </div>
+    <p class="hint">Busy month = the high end of the 80% range: short-staffed about 1 month in 10.</p>
     <h3>Work types</h3>
-    <div id="type-inputs"></div>
+    <div id="type-inputs" class="chips"></div>
   </aside>
 
   <div id="results">
@@ -51,15 +67,16 @@
     <div class="metrics">
       <div class="metric"><span class="m-label">Go-lives expected, next 6 months</span><span class="m-value" id="m-golives">…</span></div>
       <div class="metric"><span class="m-label">Peak consultants needed</span><span class="m-value" id="m-peak">…</span><span id="m-peak-delta" class="delta"></span></div>
-      <div class="metric"><span class="m-label">Months short-staffed</span><span class="m-value" id="m-short">…</span></div>
+      <div class="metric"><span class="m-label">Months short-staffed</span><span class="m-value" id="m-short">…</span><div class="month-dots" id="month-dots"></div></div>
     </div>
     <div id="callout" class="callout"></div>
     <div class="panel chart-panel">
-      <div id="chart" class="chart"></div>
-      <div class="legend"><span class="lg hist"></span>Past need <span class="lg fc"></span>Forecast need (expected) <span class="lg band"></span>Up to the 80% high end <span class="lg team"></span>Your team</div>
+      <div class="chart-head"><h3>Consultants needed vs. your team</h3><span class="hint">Hover the chart for details</span></div>
+      <div id="chart" class="chart"><div id="tip" class="tip" hidden></div></div>
+      <div class="legend"><span class="lg hist"></span>Past need <span class="lg fc"></span>Forecast (expected) <span class="lg band"></span>Up to the 80% high end <span class="lg team"></span>Your team</div>
     </div>
     <h3>Month by month</h3>
-    <table class="data"><thead><tr><th>Month</th><th>Consultants needed (expected)</th><th>Consultants needed (80% high end)</th><th id="gap-head">Gap vs. team</th></tr></thead><tbody id="table-body"></tbody></table>
+    <table class="data"><thead><tr><th>Month</th><th>Needed (expected)</th><th>Needed (80% high end)</th><th id="gap-head">Gap vs. team</th></tr></thead><tbody id="table-body"></tbody></table>
     <h3>Why the forecast looks like this</h3>
     <ul id="why" class="why"></ul>
     <details class="panel acc">
@@ -67,10 +84,10 @@
       <table class="data"><thead><tr><th>Model</th><th>Error in consultant hours, 4-window backtest</th></tr></thead><tbody id="accuracy-body"></tbody></table>
       <p class="hint">The noise floor is a forecaster that knows the true expected values: even it misses by this much, because real demand is random. That is why this plans to a range, not a single number. The 80% range contained the actual value <span id="coverage">…</span> of the time.</p>
     </details>
-    <p class="hint">Want the original? <a href="https://capacity-forecaster.streamlit.app/">Open the full Streamlit app</a> (it may take a minute to wake) · <a href="https://github.com/tfmontague/capacity-forecaster">Code</a></p>
+    <p class="hint foot-note">Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client. Runs in your browser; nothing is sent anywhere. · <a href="https://capacity-forecaster.streamlit.app/">Full Streamlit app</a> · <a href="https://github.com/tfmontague/capacity-forecaster">Code</a></p>
   </div>
 </div></section>
-<script src="../assets/capacity-forecaster/demo.js"></script>
+<script src="../assets/capacity-forecaster/demo.js?v=4ba3419e"></script>
 
 </main>
 <footer><div class="wrap">

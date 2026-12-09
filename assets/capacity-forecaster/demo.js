@@ -13,9 +13,9 @@
   const label = ({ y, m }) => `${MONTHS[m - 1]} ${y}`;
 
   function expected(month, type) {
-    const M = D.model, types = M.types, n = types.length, c = M.coef, o = ym(M.origin);
+    const M = D.model, n = M.types.length, c = M.coef, o = ym(M.origin);
     const t = ((month.y - o.y) * 12 + month.m - o.m) / 12;
-    const i = types.indexOf(type);
+    const i = M.types.indexOf(type);
     let z = c[i] + c[n + i] * t;
     if (month.m > 1) z += c[2 * n + month.m - 2];
     return Math.exp(z);
@@ -69,36 +69,70 @@
     return rows;
   }
 
+  // ---------- scenarios ----------
+  const SCENARIOS = {
+    today: { note: "Today's team and assumptions.", set: () => ({}) },
+    freeze: { note: "Hiring freeze: four consultants leave and are not replaced.", set: () => ({ headcount: D.defaults.headcount - 4 }) },
+    complex: { note: "New clients take longer: each new-client go-live needs 220 hours instead of 150.", set: () => ({ hours: { "New client": 220 } }) },
+    util: { note: "Higher utilization: each consultant delivers 140 project hours a month instead of 120. Note what that does to burnout risk.", set: () => ({ hpc: 140 }) },
+  };
+
+  function applyScenario(key) {
+    const base = { headcount: D.defaults.headcount, hpc: D.defaults.hours_per_consultant, hours: { ...D.defaults.hours } };
+    const s = SCENARIOS[key].set();
+    const v = { ...base, ...s, hours: { ...base.hours, ...(s.hours || {}) } };
+    $("headcount").value = v.headcount; $("hpc").value = v.hpc;
+    D.model.types.forEach((t) => ($("hours-" + slug(t)).value = v.hours[t]));
+    document.querySelectorAll("#scenarios button").forEach((b) => b.classList.toggle("active", b.dataset.s === key));
+    $("scenario-note").textContent = SCENARIOS[key].note;
+    render();
+  }
+
   // ---------- inputs ----------
+  const slug = (s) => s.toLowerCase().replace(/[^a-z]+/g, "-");
   function readInputs() {
     const types = D.model.types.filter((t) => $("type-" + slug(t)).checked);
-    const hours = {}; D.model.types.forEach((t) => (hours[t] = +$("hours-" + slug(t)).value || 0));
-    return { headcount: +$("headcount").value || 0, hpc: Math.max(1, +$("hpc").value || 1),
-      hours, types, planHigh: $("plan-high").checked };
+    const hours = {}; D.model.types.forEach((t) => (hours[t] = Math.max(0, Math.round(+$("hours-" + slug(t)).value || 0))));
+    return { headcount: +$("headcount").value, hpc: Math.max(1, +$("hpc").value), hours, types, planHigh: $("plan-high").checked };
   }
-  const slug = (s) => s.toLowerCase().replace(/[^a-z]+/g, "-");
   const fmt1 = (x) => x.toFixed(1);
   const sign = (x) => (x > 0 ? "+" : "") + x.toFixed(1);
   const pct = (x) => (Math.abs(x) < 0.005 ? "flat" : (x > 0 ? "+" : "") + Math.round(x * 100) + "%");
 
   function buildControls() {
-    const wrap = $("effort-inputs"), types = $("type-inputs");
     D.model.types.forEach((t) => {
-      wrap.insertAdjacentHTML("beforeend",
+      $("effort-inputs").insertAdjacentHTML("beforeend",
         `<label class="ctl"><span>${t}</span><input id="hours-${slug(t)}" type="number" min="0" max="2000" step="5" value="${D.defaults.hours[t]}"></label>`);
-      types.insertAdjacentHTML("beforeend",
-        `<label class="chk"><input id="type-${slug(t)}" type="checkbox" checked> ${t}</label>`);
+      $("type-inputs").insertAdjacentHTML("beforeend",
+        `<input type="checkbox" id="type-${slug(t)}" checked><label for="type-${slug(t)}">${t}</label>`);
     });
-    $("headcount").value = D.defaults.headcount;
-    $("hpc").value = D.defaults.hours_per_consultant;
-    document.querySelectorAll("#controls input").forEach((el) => el.addEventListener("input", schedule));
+    document.querySelectorAll("#controls input").forEach((el) => el.addEventListener("input", () => {
+      document.querySelectorAll("#scenarios button").forEach((b) => b.classList.remove("active"));
+      $("scenario-note").textContent = "Custom scenario.";
+      schedule();
+    }));
+    document.querySelectorAll("#scenarios button").forEach((b) => b.addEventListener("click", () => applyScenario(b.dataset.s)));
   }
 
-  let timer; function schedule() { clearTimeout(timer); timer = setTimeout(render, 120); }
+  let timer; function schedule() { clearTimeout(timer); timer = setTimeout(render, 60); }
+
+  // count-up animation for headline numbers
+  function animate(el, to, decimals) {
+    const from = parseFloat(el.dataset.v || to), t0 = performance.now(), dur = 380;
+    el.dataset.v = to;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = (from + (to - from) * e).toFixed(decimals);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
 
   // ---------- render ----------
   function render() {
     const inp = readInputs();
+    $("headcount-out").textContent = inp.headcount;
+    $("hpc-out").textContent = inp.hpc;
     if (!inp.types.length) { $("results").classList.add("empty"); $("empty-msg").hidden = false; return; }
     $("results").classList.remove("empty"); $("empty-msg").hidden = true;
     const rows = capacity(inp);
@@ -106,27 +140,28 @@
     const short = rows.filter((r) => r.gap > 0.5);
     const peak = rows.reduce((a, b) => (b.plan > a.plan ? b : a));
 
-    $("m-golives").textContent = Math.round(rows.reduce((a, r) => a + r.goLives, 0));
-    $("m-peak").textContent = fmt1(peak.plan);
+    animate($("m-golives"), Math.round(rows.reduce((a, r) => a + r.goLives, 0)), 0);
+    animate($("m-peak"), peak.plan, 1);
     const d = peak.plan - inp.headcount;
     $("m-peak-delta").textContent = `${sign(d)} vs. your team`;
     $("m-peak-delta").className = "delta " + (d > 0.5 ? "bad" : "good");
     $("m-short").textContent = `${short.length} of ${rows.length}`;
+    $("month-dots").innerHTML = rows.map((r) => `<span class="dot ${r.gap > 0.5 ? "bad" : "good"}" title="${label(r.month)}: ${sign(r.gap)}">${MONTHS[r.month.m - 1][0]}</span>`).join("");
 
     const call = $("callout");
     if (short.length) {
       const worst = rows.reduce((a, b) => (b.gap > a.gap ? b : a));
       const light = rows.reduce((a, b) => (b.gap < a.gap ? b : a));
       call.className = "callout warn";
-      call.innerHTML = `<strong>Act before ${label(worst.month)}.</strong> You would be short about ${fmt1(worst.gap)} consultants that month. Options: bring forward hiring or contractors, or move flexible go-lives into ${MONTHS[light.month.m - 1]}, the lightest month.`;
+      call.innerHTML = `<strong>Act before ${label(worst.month)}.</strong> You'd be short about ${fmt1(worst.gap)} consultants that month. Options: bring forward hiring or contractors, or move flexible go-lives into ${MONTHS[light.month.m - 1]}, the lightest month.`;
     } else {
       call.className = "callout ok";
       call.innerHTML = "<strong>Covered.</strong> Your team covers the forecast in every month at this planning basis.";
     }
 
-    $("gap-head").textContent = `Gap vs. team (${inp.planHigh ? "high end" : "expected"})`;
+    $("gap-head").textContent = `Gap vs. team (${inp.planHigh ? "busy month" : "expected"})`;
     $("table-body").innerHTML = rows.map((r) =>
-      `<tr><td>${label(r.month)}</td><td>${fmt1(r.need)}</td><td>${fmt1(r.high)}</td><td class="${r.gap > 0.5 ? "neg" : ""}">${sign(r.gap)}</td></tr>`).join("");
+      `<tr><td>${label(r.month)}</td><td>${fmt1(r.need)}</td><td>${fmt1(r.high)}</td><td class="${r.gap > 0.5 ? "neg" : "pos"}">${sign(r.gap)}</td></tr>`).join("");
 
     const ex = explain();
     const growth = inp.types.map((t) => `${t} ${pct(ex.growth[t])}`).join(", ");
@@ -140,8 +175,8 @@
   }
 
   function drawChart(inp, rows) {
-    const W = 800, H = 340, L = 44, R = 16, T = 16, B = 34;
-    const hist = Object.keys(D.history).sort().map((k) => {
+    const W = 800, H = 330, L = 40, R = 14, T = 14, B = 32;
+    const hist = Object.keys(D.history).sort().slice(-24).map((k) => {  // last 2 years keep the forecast readable
       const v = D.history[k]; let hrs = 0; inp.types.forEach((t) => (hrs += (v[t] || 0) * inp.hours[t]));
       return { month: ym(k), need: hrs / inp.hpc };
     });
@@ -149,21 +184,49 @@
     const idx = (mo) => (mo.y * 12 + mo.m) - (all[0].y * 12 + all[0].m);
     const n = idx(all[all.length - 1]);
     const vals = [...hist.map((h) => h.need), ...rows.map((r) => r.high), inp.headcount];
-    const yMax = Math.ceil(Math.max(...vals) * 1.1 / 5) * 5, yMin = Math.max(0, Math.floor(Math.min(...hist.map((h) => h.need)) * 0.8 / 5) * 5);
+    const yMax = Math.ceil(Math.max(...vals) * 1.1 / 5) * 5;
+    const yMin = Math.max(0, Math.floor(Math.min(...hist.map((h) => h.need), inp.headcount) * 0.8 / 5) * 5);
     const x = (mo) => L + (idx(mo) / n) * (W - L - R);
     const y = (v) => T + (1 - (v - yMin) / (yMax - yMin)) * (H - T - B);
     const path = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
     let s = "";
     for (let v = yMin; v <= yMax; v += 5) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${L - 8}" y="${y(v) + 4}" class="tick" text-anchor="end">${v}</text>`;
-    all.forEach((mo) => { if (mo.m === 1 || mo.m === 7) s += `<text x="${x(mo)}" y="${H - 10}" class="tick" text-anchor="middle">${MONTHS[mo.m - 1]} ${mo.y}</text>`; });
+    all.forEach((mo) => { if (mo.m === 1 || mo.m === 7) s += `<text x="${x(mo)}" y="${H - 8}" class="tick" text-anchor="middle">${MONTHS[mo.m - 1]} ${mo.y}</text>`; });
+    const f0 = rows[0].month;
+    s += `<rect x="${x(f0) - 6}" y="${T}" width="${W - R - x(f0) + 6}" height="${H - T - B}" class="future"/>`;
+    s += `<text x="${x(f0)}" y="${T + 14}" class="future-label">Forecast</text>`;
     const band = [...rows.map((r) => [x(r.month), y(r.high)]), ...rows.slice().reverse().map((r) => [x(r.month), y(r.need)])];
     s += `<path d="${path(band)}Z" class="band"/>`;
     s += `<path d="${path(hist.map((h) => [x(h.month), y(h.need)]))}" class="hist"/>`;
-    s += `<path d="${path(rows.map((r) => [x(r.month), y(r.need)]))}" class="fc"/>`;
-    rows.forEach((r) => (s += `<circle cx="${x(r.month)}" cy="${y(r.need)}" r="3.5" class="fc-dot"/>`));
+    const lastH = hist[hist.length - 1];
+    s += `<path d="${path([[x(lastH.month), y(lastH.need)], ...rows.map((r) => [x(r.month), y(r.need)])])}" class="fc"/>`;
+    rows.forEach((r) => (s += `<circle cx="${x(r.month)}" cy="${y(r.need)}" r="4" class="fc-dot ${r.gap > 0.5 ? "bad" : ""}"/>`));
     s += `<line x1="${L}" x2="${W - R}" y1="${y(inp.headcount)}" y2="${y(inp.headcount)}" class="team"/>`;
-    s += `<text x="${L + 6}" y="${y(inp.headcount) - 6}" class="team-label">Your team: ${inp.headcount}</text>`;
-    $("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Consultants needed: past and next six months against team size">${s}</svg>`;
+    s += `<text x="${L + 6}" y="${y(inp.headcount) - 7}" class="team-label">Your team: ${inp.headcount}</text>`;
+    s += `<line id="hover-line" class="hover-line" y1="${T}" y2="${H - B}" x1="-10" x2="-10"/>`;
+    const svgEl = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Consultants needed: past and next six months against team size">${s}</svg>`;
+    const chart = $("chart"), tip = $("tip");
+    chart.innerHTML = svgEl; chart.appendChild(tip);
+
+    // hover tooltip
+    const points = [...hist.map((h) => ({ month: h.month, need: h.need, past: true })), ...rows.map((r) => ({ month: r.month, need: r.need, high: r.high }))];
+    const svg = chart.querySelector("svg"), line = svg.querySelector("#hover-line");
+    const move = (ev) => {
+      const box = svg.getBoundingClientRect(), px = ((ev.clientX - box.left) / box.width) * W;
+      let best = points[0]; points.forEach((p) => { if (Math.abs(x(p.month) - px) < Math.abs(x(best.month) - px)) best = p; });
+      const bx = x(best.month);
+      line.setAttribute("x1", bx); line.setAttribute("x2", bx);
+      tip.hidden = false;
+      tip.innerHTML = `<strong>${label(best.month)}</strong>` + (best.past
+        ? `<span>Actual need: ${fmt1(best.need)}</span>`
+        : `<span>Expected: ${fmt1(best.need)}</span><span>Busy month: ${fmt1(best.high)}</span>`) +
+        `<span class="tip-team">Team: ${inp.headcount}</span>`;
+      const left = (bx / W) * box.width;
+      tip.style.left = (bx > W * 0.55 ? Math.max(0, left - 170) : Math.min(box.width - 170, left + 12)) + "px";
+      tip.style.top = "18px";
+    };
+    svg.addEventListener("mousemove", move);
+    svg.addEventListener("mouseleave", () => { tip.hidden = true; line.setAttribute("x1", -10); line.setAttribute("x2", -10); });
   }
 
   function renderAccuracy() {
@@ -173,8 +236,8 @@
     $("coverage").textContent = Math.round(e.coverage_80 * 100) + "%";
   }
 
-  fetch("../assets/capacity-forecaster/demo-data.json")
+  fetch("../assets/capacity-forecaster/demo-data.json", { cache: "no-cache" })
     .then((r) => r.json())
-    .then((d) => { D = d; buildControls(); renderAccuracy(); render(); })
+    .then((d) => { D = d; buildControls(); renderAccuracy(); applyScenario("today"); })
     .catch(() => { $("results").innerHTML = '<p class="callout warn">The demo data could not load. Try the full app instead.</p>'; });
 })();
