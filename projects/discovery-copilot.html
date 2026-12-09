@@ -9,7 +9,7 @@
 <meta property="og:description" content="An adaptive discovery interview for new enterprise software clients that scores risk in six domains, with evidence, and drafts a kickoff plan.">
 <meta name="theme-color" content="#0B1430">
 
-<link rel="stylesheet" href="../assets/site.css?v=c8e700b6">
+<link rel="stylesheet" href="../assets/site.css?v=999b9eae">
 <script src="../assets/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script>
 </head>
 <body>
@@ -270,7 +270,7 @@
 <li><strong>An invented risk.</strong> Every score must cite what the client said, and spot checks look for unsupported claims.</li>
 <li><strong>A misleading metric.</strong> This happened: v3's perfect score came from tuning to the test clients. Every release is now also reported on held-out clients.</li>
 </ol>
-<p>Live mode asks users to enter invented details only and stores nothing. Model card: see the Responsible AI Evaluation Kit.</p>
+<p>Live mode asks users to enter invented details only and stores nothing. Model card: <a href="kit-model-card-discovery-copilot.html">Implementation Discovery Copilot</a>, part of the <a href="responsible-ai-kit.html">Responsible AI Evaluation Kit</a>.</p>
 <h2>Iterate</h2>
 <table>
 <thead>
@@ -302,11 +302,12 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Next cycle:</strong> validate the judge against my own scoring, add held-out clients, and test whether fewer questions with better follow-ups keep recall.</p>
+<p><strong>Judge check (Responsible AI Evaluation Kit):</strong> re-judging the same saved v3 interviews 3 times gave identical verdicts every time (11 of 11 and 5 of 6), so the judge is consistent. Whether it is <em>right</em> is a human question: I'm spot-checking all 17 of its verdicts by hand. [Peppa: add your agreement rate here, e.g. "I agreed with 16 of 17".]</p>
+<p><strong>Next cycle:</strong> add held-out clients, and test whether fewer questions with better follow-ups keep recall.</p>
 <h2>Retrospective</h2>
 <p><strong>What worked:</strong> planting risks in hidden fact sheets made "did it find what matters?" measurable within hours.</p>
 <p><strong>What I'd change:</strong> I wrote the held-out clients after tuning, which is when I discovered the overfitting. Next time, I'd write them before the first prompt.</p>
-<p><strong>Next iterations:</strong> judge validation; a prep mode the lead uses before the call; weighting domains by client type.</p>
+<p><strong>Next iterations:</strong> a second human reviewer for the judge; a prep mode the lead uses before the call; weighting domains by client type.</p>
 <h2>How I used AI to build this</h2>
 <ul>
 <li><strong>Stages:</strong> Claude drafted the client fact sheets, prompts, simulator and judge; I chose the domains and the planted risks and reviewed every interview.</li>

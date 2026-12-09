@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation results | Topaz Montague</title>
+<meta name="description" content="AI product management portfolio of Topaz Montague, PMI-CPMAI: five AI products taken from discovery to iteration.">
+<meta property="og:title" content="Evaluation results | Topaz Montague">
+<meta property="og:description" content="AI product management portfolio of Topaz Montague, PMI-CPMAI: five AI products taken from discovery to iteration.">
+<meta name="theme-color" content="#0B1430">
+
+<link rel="stylesheet" href="../assets/site.css?v=999b9eae">
+
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="brand-mark">TM</span>Topaz Montague</a>
+  <nav class="nav-links">
+    <a href="../index.html">About</a>
+    <a href="../projects.html" class="active">Projects</a>
+    <a class="hide-xs" href="https://www.linkedin.com/in/topaz-montague/" aria-label="LinkedIn">LinkedIn</a>
+    <a class="btn btn-primary btn-sm hide-xs" href="../assets/Topaz-Montague-Resume.pdf">Resume</a>
+  </nav>
+</div></header>
+<main>
+<section class="cs-hero dark"><div class="wrap narrow">
+  <a class="back" href="responsible-ai-kit.html">← Responsible AI Evaluation Kit</a>
+  <p class="eyebrow" style="margin-top:22px">Project 05 · Responsible AI Evaluation Kit</p>
+  <h1>Evaluation results</h1>
+</div></section>
+<article><div class="wrap narrow"><p class="kit-nav"><a href="responsible-ai-kit.html">Kit case study</a> · <a href="kit-results.html">Results</a> · <a href="kit-model-cards.html">Model cards</a> · <a href="kit-checklist.html">Risk checklist</a></p>
+
+<blockquote>
+<p>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
+</blockquote>
+<p>All numbers are <strong>evaluation results on synthetic or invented data</strong>. None are real customer results.</p>
+<h2>Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>What was measured</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capacity Forecaster</td>
+<td>Error in consultant hours, rolling backtest (4 windows)</td>
+<td>17.9% vs. 19.3% baseline; 80% range covers 84%</td>
+</tr>
+<tr>
+<td>Discovery Copilot</td>
+<td>Planted risks found, held-out clients</td>
+<td>5 of 6 (v1 and v3 alike); kickoff plans 0 of 5 → 5 of 5</td>
+</tr>
+<tr>
+<td>Discovery Copilot</td>
+<td>Judge consistency, 3 runs</td>
+<td>Identical verdicts every run</td>
+</tr>
+<tr>
+<td>Criteria Reviewer</td>
+<td>False alarms on clean stories, 3 runs</td>
+<td>v1 average 5.7 → v2 1.7 (original); 6.7 → 3.3 (held-out)</td>
+</tr>
+<tr>
+<td>Lean Waste Analyzer</td>
+<td>Waste labels, exact match, 3 runs</td>
+<td>About 94% held-out; v1 and v2 equal within variation</td>
+</tr>
+<tr>
+<td>Lean Waste Analyzer</td>
+<td>Inputs passing all guardrails</td>
+<td>1 of 7 → 5 of 7; value-adding steps removed: 0</td>
+</tr>
+</tbody>
+</table>
+<h2>What repeating the runs changed</h2>
+<p>Every project first reported a single run per version. Running each evaluation 3 times changed two conclusions:</p>
+<ol>
+<li><strong>Criteria Reviewer:</strong> the first v2 run showed 1 false alarm. Over 3 runs v2 averages 1.7 (range 1 to 3). The improvement over v1 (average 5.7) is real but smaller than the first run suggested.</li>
+<li><strong>Lean Waste Analyzer:</strong> the first runs showed labels improving from 34 to 36 of 37. Over 3 runs, v1 averages 34.3 and v2 34.7, and v1 is slightly ahead on held-out steps. The "gain" was noise; v2 is kept for its runner-up label.</li>
+</ol>
+<p>Repeat runs also exposed an intermittent malformed-output bug in the reviewer, now retried.</p>
+<h2>Discovery Copilot</h2>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Planted risks found</th>
+<th>Avg. questions</th>
+<th>Kickoff plans</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1, 3 tuning clients</td>
+<td>7 of 11</td>
+<td>5.3</td>
+<td>0 of 3</td>
+</tr>
+<tr>
+<td>v2, 3 tuning clients</td>
+<td>8 of 11</td>
+<td>6.7</td>
+<td>0 of 3</td>
+</tr>
+<tr>
+<td>v3, 3 tuning clients</td>
+<td>11 of 11</td>
+<td>8.0</td>
+<td>3 of 3</td>
+</tr>
+<tr>
+<td>v1, 2 held-out clients</td>
+<td>5 of 6</td>
+<td>6.0</td>
+<td>0 of 2</td>
+</tr>
+<tr>
+<td>v3, 2 held-out clients</td>
+<td>5 of 6</td>
+<td>8.0</td>
+<td>2 of 2</td>
+</tr>
+</tbody>
+</table>
+<p>Judge (Claude Sonnet 5.5) re-run 3 times on the saved v3 interviews: 11 of 11 and 5 of 6 every time; no verdict changed. Human spot check of all 17 verdicts: in progress.</p>
+<h2>Acceptance Criteria Reviewer (3 runs each)</h2>
+<table>
+<thead>
+<tr>
+<th>Prompt</th>
+<th>Flaws found, original 22</th>
+<th>False alarms, 3 clean stories</th>
+<th>Flaws found, held-out 10</th>
+<th>False alarms, 2 clean held-out stories</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1</td>
+<td>19 to 20</td>
+<td>4 to 7 (5.7)</td>
+<td>10, 10, 10</td>
+<td>5 to 9 (6.7)</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>17 to 21</td>
+<td>1 to 3 (1.7)</td>
+<td>9 to 10</td>
+<td>3 to 4 (3.3)</td>
+</tr>
+</tbody>
+</table>
+<h2>Lean Waste Analyzer</h2>
+<table>
+<thead>
+<tr>
+<th>Labels (3 runs each)</th>
+<th>Exact, original 37</th>
+<th>Exact, held-out 20</th>
+<th>Incl. defensible 2nd label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1</td>
+<td>34 to 35 (34.3)</td>
+<td>19 to 20 (19.7)</td>
+<td>36 to 37; 20</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>34 to 35 (34.7)</td>
+<td>18 to 19 (18.7)</td>
+<td>37; 20</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Pipeline (7 inputs: 5 text maps, 1 picture, 1 PDF)</th>
+<th>Text maps extracted exactly</th>
+<th>Inputs passing all checks</th>
+<th>Value-adding steps removed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1</td>
+<td>0 of 5</td>
+<td>1 of 7</td>
+<td>0</td>
+</tr>
+<tr>
+<td>v3</td>
+<td>5 of 5</td>
+<td>5 of 7</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h2>Capacity Forecaster (rolling backtest, 4 windows)</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Error in consultant hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same month last year (baseline)</td>
+<td>19.3%</td>
+</tr>
+<tr>
+<td>Holt-Winters</td>
+<td>18.4%</td>
+</tr>
+<tr>
+<td>Trend + month (v1)</td>
+<td>19.4%</td>
+</tr>
+<tr>
+<td><strong>Shared calendar (v2)</strong></td>
+<td><strong>17.9%</strong></td>
+</tr>
+<tr>
+<td>Noise floor (true expected values)</td>
+<td>11.5%</td>
+</tr>
+</tbody>
+</table>
+<p>80% range coverage for v2: 84%.</p>
+<h2>Cost</h2>
+<p>All evaluation runs for the portfolio, including these repeats, stayed well inside the $25 evaluation budget (estimate from token counts; Haiku for the products, Sonnet for simulated clients and the judge).</p>
+</div></article>
+</main>
+<footer><div class="wrap">
+  <span>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</span>
+  <span><a href="mailto:tmontague@lean6.org">tmontague@lean6.org</a> · <a href="https://www.linkedin.com/in/topaz-montague/">LinkedIn</a> · <a href="https://github.com/tfmontague">GitHub</a></span>
+</div></footer>
+</body>
+</html>

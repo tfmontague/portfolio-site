@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model card: Lean Waste Analyzer | Topaz Montague</title>
+<meta name="description" content="AI product management portfolio of Topaz Montague, PMI-CPMAI: five AI products taken from discovery to iteration.">
+<meta property="og:title" content="Model card: Lean Waste Analyzer | Topaz Montague">
+<meta property="og:description" content="AI product management portfolio of Topaz Montague, PMI-CPMAI: five AI products taken from discovery to iteration.">
+<meta name="theme-color" content="#0B1430">
+
+<link rel="stylesheet" href="../assets/site.css?v=999b9eae">
+
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="brand-mark">TM</span>Topaz Montague</a>
+  <nav class="nav-links">
+    <a href="../index.html">About</a>
+    <a href="../projects.html" class="active">Projects</a>
+    <a class="hide-xs" href="https://www.linkedin.com/in/topaz-montague/" aria-label="LinkedIn">LinkedIn</a>
+    <a class="btn btn-primary btn-sm hide-xs" href="../assets/Topaz-Montague-Resume.pdf">Resume</a>
+  </nav>
+</div></header>
+<main>
+<section class="cs-hero dark"><div class="wrap narrow">
+  <a class="back" href="responsible-ai-kit.html">← Responsible AI Evaluation Kit</a>
+  <p class="eyebrow" style="margin-top:22px">Project 05 · Responsible AI Evaluation Kit</p>
+  <h1>Model card: Lean Waste Analyzer</h1>
+</div></section>
+<article><div class="wrap narrow"><p class="kit-nav"><a href="responsible-ai-kit.html">Kit case study</a> · <a href="kit-results.html">Results</a> · <a href="kit-model-cards.html">Model cards</a> · <a href="kit-checklist.html">Risk checklist</a></p>
+
+<blockquote>
+<p>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
+</blockquote>
+<table>
+
+<tbody>
+<tr>
+<td><strong>Version</strong></td>
+<td>Labels v2, pipeline v3, December 2026</td>
+</tr>
+<tr>
+<td><strong>Type</strong></td>
+<td>LLM (Claude Haiku 5.5) at three stages: reading the input (text, PDF or image), labeling waste, proposing a future state; code-enforced rules in between</td>
+</tr>
+<tr>
+<td><strong>Owner</strong></td>
+<td>Topaz Montague</td>
+</tr>
+<tr>
+<td><strong>Links</strong></td>
+<td><a href="https://portfolio.lean6.org/projects/lean-waste-classifier.html">Case study</a> · <a href="https://github.com/tfmontague/lean-waste-classifier">Code</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Intended use</h2>
+<ul>
+<li><strong>Who:</strong> continuous improvement leads and process owners preparing a Kaizen event.</li>
+<li><strong>What:</strong> turn a current-state list, document or picture into a swimlane map, label each step's waste (8 Lean wastes or Value-adding) and propose a future state with each change tied to the waste it removes.</li>
+<li><strong>Decision it supports:</strong> which labels and changes to adopt. The expert overrides labels and accepts or rejects every change.</li>
+</ul>
+<h2>Out of scope</h2>
+<ul>
+<li>Judging individual people's performance ("waste" describes the process, not people).</li>
+<li>Implementing changes or designing AI agents into the process.</li>
+<li>Real patient or employee data in process steps.</li>
+</ul>
+<h2>How it works</h2>
+<ul>
+<li>A pasted list keeps its exact text and order in code; the model only adds roles. Prose, PDFs and pictures go through full extraction.</li>
+<li>Labels come with a runner-up label, confidence, rationale and countermeasure.</li>
+<li>The future-state proposal is checked by rules: no value-adding step removed, every change tied to its own waste, no change without new wording, no step both changed and replaced.</li>
+</ul>
+<h2>Data</h2>
+<p>5 invented process maps (57 steps; 2 maps held out) with an answer key that records a defensible second label for 8 steps, plus an invented swimlane picture and PDF procedure.</p>
+<h2>Evaluation (invented processes)</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Labels, exact match, original 37 steps (3 runs)</td>
+<td>v1 average 34.3, v2 average 34.7: no real difference</td>
+</tr>
+<tr>
+<td>Labels, exact match, held-out 20 steps (3 runs)</td>
+<td>v1 average 19.7, v2 average 18.7</td>
+</tr>
+<tr>
+<td>Labels including a defensible second label</td>
+<td>36 to 37 of 37; 20 of 20</td>
+</tr>
+<tr>
+<td>Pasted lists extracted exactly</td>
+<td>Pipeline v1 0 of 5 → v3 5 of 5</td>
+</tr>
+<tr>
+<td>Inputs passing all guardrails</td>
+<td>Pipeline v1 1 of 7 → v3 5 of 7 (2 flagged to the expert)</td>
+</tr>
+<tr>
+<td>Value-adding steps removed</td>
+<td>0 in every run</td>
+</tr>
+</tbody>
+</table>
+<h2>Limitations</h2>
+<ul>
+<li>Confidence isn't calibrated: the model rarely says "low", and wrong labels can come back "high".</li>
+<li>Test steps are written more clearly than real ones; handwritten whiteboard photos are untested.</li>
+<li>The answer key needs a second Lean expert's review.</li>
+</ul>
+<h2>Risks and mitigations</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reading the input changes the process</td>
+<td>Code keeps pasted lists exactly; extracted steps shown before any redesign</td>
+</tr>
+<tr>
+<td>The redesign removes needed work or controls</td>
+<td>Prompt rule plus a code check; expert accepts each change</td>
+</tr>
+<tr>
+<td>Confident wrong label anchors the team</td>
+<td>Runner-up shown; expert reviews every label</td>
+</tr>
+<tr>
+<td>"Waste" heard as blame, "automate" as job loss</td>
+<td>Labels describe the process; enablement on respect for people</td>
+</tr>
+</tbody>
+</table>
+<h2>Human oversight</h2>
+<p>The expert overrides labels (logged) and accepts or rejects each change; the future-state map uses accepted changes only.</p>
+<h2>Monitoring (if deployed)</h2>
+<p>Override rate (below 30%), accept rate (above 50%), extraction errors on real inputs, guardrail flags per run.</p>
+</div></article>
+</main>
+<footer><div class="wrap">
+  <span>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</span>
+  <span><a href="mailto:tmontague@lean6.org">tmontague@lean6.org</a> · <a href="https://www.linkedin.com/in/topaz-montague/">LinkedIn</a> · <a href="https://github.com/tfmontague">GitHub</a></span>
+</div></footer>
+</body>
+</html>

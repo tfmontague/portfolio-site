@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI risk checklist | Topaz Montague</title>
+<meta name="description" content="AI product management portfolio of Topaz Montague, PMI-CPMAI: five AI products taken from discovery to iteration.">
+<meta property="og:title" content="AI risk checklist | Topaz Montague">
+<meta property="og:description" content="AI product management portfolio of Topaz Montague, PMI-CPMAI: five AI products taken from discovery to iteration.">
+<meta name="theme-color" content="#0B1430">
+
+<link rel="stylesheet" href="../assets/site.css?v=999b9eae">
+
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="brand-mark">TM</span>Topaz Montague</a>
+  <nav class="nav-links">
+    <a href="../index.html">About</a>
+    <a href="../projects.html" class="active">Projects</a>
+    <a class="hide-xs" href="https://www.linkedin.com/in/topaz-montague/" aria-label="LinkedIn">LinkedIn</a>
+    <a class="btn btn-primary btn-sm hide-xs" href="../assets/Topaz-Montague-Resume.pdf">Resume</a>
+  </nav>
+</div></header>
+<main>
+<section class="cs-hero dark"><div class="wrap narrow">
+  <a class="back" href="responsible-ai-kit.html">← Responsible AI Evaluation Kit</a>
+  <p class="eyebrow" style="margin-top:22px">Project 05 · Responsible AI Evaluation Kit</p>
+  <h1>AI risk checklist</h1>
+</div></section>
+<article><div class="wrap narrow"><p class="kit-nav"><a href="responsible-ai-kit.html">Kit case study</a> · <a href="kit-results.html">Results</a> · <a href="kit-model-cards.html">Model cards</a> · <a href="kit-checklist.html">Risk checklist</a></p>
+
+<blockquote>
+<p>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
+</blockquote>
+<p>A reusable checklist for an AI feature, from first idea to monitoring. Each item is a yes/no question with the evidence that answers it. I used it on the four projects in this portfolio; the last column shows where each one stands.</p>
+<p><strong>How to use it:</strong> go through it at Decide (before building), again before Launch, and at every release. A "no" isn't a blocker by itself; it is a decision someone owns and writes down.</p>
+<h2>1. Purpose and fit</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Evidence that answers it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td>Is there a non-AI option, and have we said why it isn't enough?</td>
+<td>Decision record with a no-AI option scored</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>Is the decision the AI supports named, and who makes it?</td>
+<td>PRD: users, decision they make</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>Are out-of-scope uses written down, including uses about individual people?</td>
+<td>PRD non-goals; model card "Out of scope"</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Data</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td>Do we know where every input comes from and who it describes?</td>
+<td>Data section; data flow diagram</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>Is personal or confidential data kept out, or covered by an agreement?</td>
+<td>Privacy requirement; vendor terms</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>Is there a test set the system was never tuned on?</td>
+<td>Held-out set, written before tuning</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Quality</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td>Is there a quality bar set before building, with a number?</td>
+<td>PRD AI requirements</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>Is it measured on the held-out set, not only the tuning set?</td>
+<td>Evaluation table with both</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>Is each result repeated, so variation is known?</td>
+<td>3 or more runs, with the range</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>If a model grades the output, has a person checked the grader?</td>
+<td>Judge consistency runs plus a human spot check</td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>Has someone read the outputs, not just the scores?</td>
+<td>Notes on failures found by reading</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Safety and harm</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1</td>
+<td>Who could be harmed if the AI is wrong, and how badly?</td>
+<td>Risk table: who, likelihood, impact</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td>Are the worst failures blocked by code, not just by the prompt?</td>
+<td>Rule-based checks (for example "never remove a value-adding step")</td>
+</tr>
+<tr>
+<td>4.3</td>
+<td>Could the output be read as judging a person?</td>
+<td>Wording review; enablement material</td>
+</tr>
+<tr>
+<td>4.4</td>
+<td>Is model output displayed safely (escaped, no injected markup or script)?</td>
+<td>Code review of rendering</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Human oversight</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1</td>
+<td>Does a person decide before anything takes effect?</td>
+<td>Accept/reject or override in the flow</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td>Can the person see why the AI said what it said?</td>
+<td>Evidence, rationale or quoted phrase per output</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td>Is uncertainty shown, and is it honest?</td>
+<td>Confidence shown and checked against errors</td>
+</tr>
+<tr>
+<td>5.4</td>
+<td>Are human decisions logged?</td>
+<td>Override and decision log in the export</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Operation</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1</td>
+<td>Does it fail gracefully (API errors, malformed output, bad input)?</td>
+<td>Retries, fallback mode, input limits</td>
+</tr>
+<tr>
+<td>6.2</td>
+<td>Are cost and usage capped?</td>
+<td>Session caps, token limits, provider spend limit</td>
+</tr>
+<tr>
+<td>6.3</td>
+<td>Are keys and secrets kept out of code and logs?</td>
+<td>Secrets store; .gitignore</td>
+</tr>
+<tr>
+<td>6.4</td>
+<td>Is there a monitoring plan with a trigger to act?</td>
+<td>Metrics, thresholds, owner</td>
+</tr>
+</tbody>
+</table>
+<h2>Where the four projects stand</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Capacity Forecaster</th>
+<th>Discovery Copilot</th>
+<th>Criteria Reviewer</th>
+<th>Lean Waste Analyzer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1 No-AI option scored</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>2.3 Held-out set</td>
+<td>Rolling backtest</td>
+<td>Yes, written after tuning</td>
+<td>Yes, written before tuning</td>
+<td>Yes, written before tuning</td>
+</tr>
+<tr>
+<td>3.3 Repeated runs</td>
+<td>Deterministic model</td>
+<td>Judge: 3 runs</td>
+<td>3 runs</td>
+<td>3 runs (labels)</td>
+</tr>
+<tr>
+<td>3.4 Grader checked by a person</td>
+<td>No grader</td>
+<td>Spot check in progress</td>
+<td>Rule-based; one false alarm reviewed</td>
+<td>Answer key review pending</td>
+</tr>
+<tr>
+<td>3.5 Outputs read, not just scored</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes: found invented steps the checks missed</td>
+</tr>
+<tr>
+<td>4.2 Worst failures blocked in code</td>
+<td>Plans to high end by default</td>
+<td>Evidence required per score (prompt only)</td>
+<td>Nothing applied without Accept</td>
+<td>Value-adding steps protected by a code check</td>
+</tr>
+<tr>
+<td>5.3 Honest uncertainty</td>
+<td>80% range, 84% coverage</td>
+<td>Confidence per domain (not yet checked)</td>
+<td>Severity only</td>
+<td>Not calibrated: open issue</td>
+</tr>
+<tr>
+<td>6.2 Cost capped</td>
+<td>No API cost</td>
+<td>10 calls per session</td>
+<td>5 reviews per session</td>
+<td>5 runs per session</td>
+</tr>
+</tbody>
+</table>
+<p>The gaps in this table are the next cycle's work: judge accuracy (3.4), confidence calibration (5.3) and code-level checks for the Discovery Copilot (4.2).</p>
+</div></article>
+</main>
+<footer><div class="wrap">
+  <span>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</span>
+  <span><a href="mailto:tmontague@lean6.org">tmontague@lean6.org</a> · <a href="https://www.linkedin.com/in/topaz-montague/">LinkedIn</a> · <a href="https://github.com/tfmontague">GitHub</a></span>
+</div></footer>
+</body>
+</html>

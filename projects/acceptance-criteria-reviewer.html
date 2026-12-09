@@ -9,7 +9,7 @@
 <meta property="og:description" content="Reviews human-written user stories against a quality rubric and suggests fixes the author accepts or rejects.">
 <meta name="theme-color" content="#0B1430">
 
-<link rel="stylesheet" href="../assets/site.css?v=c8e700b6">
+<link rel="stylesheet" href="../assets/site.css?v=999b9eae">
 <script src="../assets/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script>
 </head>
 <body>
@@ -67,7 +67,7 @@
 <ul>
 <li><strong>Problem:</strong> criteria like "the dashboard loads fast" pass refinement because everyone reads their own meaning into them, and engineers find the gap mid-sprint.</li>
 <li><strong>Solution:</strong> a reviewer, not a generator. It checks human-written stories against a five-part rubric, quotes the phrase at fault and suggests a rewrite; the author accepts or rejects each one.</li>
-<li><strong>Result (evaluation on invented story sets):</strong> v1 caught 21 of 22 planted flaws but raised 6 false alarms on 3 well-written stories. v2 cut false alarms to 1 (3 on the held-out sets, from 7) for one more missed flaw.</li>
+<li><strong>Result (evaluation on invented story sets, 3 runs each):</strong> v1 caught nearly every planted flaw but averaged about 6 false alarms on well-written stories. v2 cut false alarms by about two thirds (held-out: 6.7 → 3.3 per run) for about one more missed flaw.</li>
 </ul>
 <h2>Discover &amp; Define</h2>
 <h3>Problem and opportunity</h3>
@@ -181,7 +181,7 @@
 <table>
 <thead>
 <tr>
-<th>Run (evaluation results)</th>
+<th>First run (evaluation results)</th>
 <th>Planted flaws found</th>
 <th>False alarms on clean stories</th>
 </tr>
@@ -209,6 +209,39 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Repeat runs (3 each, from the Responsible AI Evaluation Kit).</strong> The first-run numbers above turned out to be at the lucky end for v2, so these are the numbers to quote:</p>
+<table>
+<thead>
+<tr>
+<th>Prompt (3 runs each)</th>
+<th>Planted flaws found</th>
+<th>False alarms on clean stories</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1, original 3 sets</td>
+<td>19 to 20 of 22</td>
+<td>4 to 7 (average 5.7)</td>
+</tr>
+<tr>
+<td>v2, original 3 sets</td>
+<td>17 to 21 of 22</td>
+<td>1 to 3 (average 1.7)</td>
+</tr>
+<tr>
+<td>v1, 2 held-out sets</td>
+<td>10 of 10 every run</td>
+<td>5 to 9 (average 6.7)</td>
+</tr>
+<tr>
+<td>v2, 2 held-out sets</td>
+<td>9 to 10 of 10</td>
+<td>3 to 4 (average 3.3)</td>
+</tr>
+</tbody>
+</table>
+<p>v2 cuts false alarms by about two thirds in every comparison, at a cost of about one missed flaw per run.</p>
 <h2>Launch</h2>
 <p><strong>Pilot:</strong> authors on two scrum teams use it before refinement for four sprints. Gate to widen: accept rate above 50% and no rise in mid-sprint clarifications.</p>
 <p><strong>Customer pitch:</strong> "Find out what your tester can't test before the sprint starts." <strong>Main objection:</strong> "Will it rewrite my stories?" No: it suggests, and nothing changes until you accept.</p>
@@ -236,7 +269,7 @@
 <tr>
 <td>AI quality</td>
 <td>Held-out recall / false alarms per clean story</td>
-<td>≥ 85% / ≤ 1 (v2: 90%, 1.5; evaluation)</td>
+<td>≥ 85% / ≤ 1 (v2: 93% average, 1.7 per clean story; evaluation, 3 runs)</td>
 </tr>
 <tr>
 <td>Guardrail</td>
@@ -252,7 +285,7 @@
 <li><strong>Over-reliance:</strong> "the AI passed it" is not a sign-off. A clean review is labeled as a check, and refinement still happens.</li>
 <li><strong>Changed intent:</strong> a rewrite can change what the author meant. Nothing is applied without Accept, and the CSV keeps every decision.</li>
 </ol>
-<p>Model card: see the Responsible AI Evaluation Kit.</p>
+<p>Model card: <a href="kit-model-card-acceptance-criteria-reviewer.html">Acceptance Criteria Reviewer</a>, part of the <a href="responsible-ai-kit.html">Responsible AI Evaluation Kit</a>.</p>
 <h2>Iterate</h2>
 <table>
 <thead>
@@ -274,20 +307,20 @@
 <td>v2</td>
 <td>Severity defined by consequence; flag an edge case only if it changes what gets built; at most one low finding on a well-covered story</td>
 <td>v1's noise</td>
-<td>20 of 22, 1 false alarm; held-out 9 of 10, 3 false alarms (v1: 7)</td>
+<td>First run: 20 of 22, 1 false alarm. Over 3 runs: false alarms 5.7 → 1.7 (original), 6.7 → 3.3 (held-out)</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Human spot check:</strong> of v2's 3 held-out false alarms, one (no criterion for accepting a parking-space offer) is a real gap I missed when writing the answer key. I kept the key unchanged so the versions stay comparable.</p>
-<p><strong>Next cycle:</strong> v2 is still above the false-alarm target on held-out sets (1.5 per clean story vs. ≤ 1). Next I'll test a two-pass review that drops findings below a confidence threshold, and check that accepted rewrites actually pass a second review.</p>
+<p><strong>Next cycle:</strong> v2 is still above the false-alarm target on held-out sets (1.7 per clean story vs. ≤ 1, averaged over 3 runs). Next I'll test a two-pass review that drops findings below a confidence threshold, and check that accepted rewrites actually pass a second review.</p>
 <h2>Retrospective</h2>
 <p><strong>What worked:</strong> writing held-out sets first, and scoring with rules instead of a judge, which made each iteration take minutes.</p>
-<p><strong>What I'd change:</strong> run each version several times; one run per version can't separate real change from run-to-run variation.</p>
+<p><strong>What I'd change:</strong> run each version several times from the start. My first single run made v2 look better than it is (1 false alarm; the 3-run average is 1.7), and the repeat runs also exposed an intermittent malformed-output bug that now has a retry.</p>
 <p><strong>Next iterations:</strong> a confidence threshold; re-reviewing accepted rewrites; team-specific rubric items.</p>
 <h2>How I used AI to build this</h2>
 <ul>
 <li><strong>Stages:</strong> Claude drafted the rubric, schema, story sets and scoring script; I chose the flaws, the positioning and the precision rule.</li>
-<li><strong>A prompt line that changed the results:</strong> "Before you flag a missing edge case, check whether the criteria already cover the main error and boundary cases. If they do, the story is well written." This took false alarms from 6 to 1 on the original sets.</li>
+<li><strong>A prompt line that changed the results:</strong> "Before you flag a missing edge case, check whether the criteria already cover the main error and boundary cases. If they do, the story is well written." This took false alarms from about 6 to about 2 per run on the original sets.</li>
 <li><strong>Where I overrode AI:</strong> the first idea was a story generator. I reframed it as a reviewer, which also changed the success metric from output volume to precision.</li>
 <li><strong>Time:</strong> about 3 hours (estimate), versus an estimated 2 days without AI.</li>
 </ul>

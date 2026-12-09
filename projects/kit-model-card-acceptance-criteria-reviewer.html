@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model card: Acceptance Criteria Reviewer | Topaz Montague</title>
+<meta name="description" content="AI product management portfolio of Topaz Montague, PMI-CPMAI: five AI products taken from discovery to iteration.">
+<meta property="og:title" content="Model card: Acceptance Criteria Reviewer | Topaz Montague">
+<meta property="og:description" content="AI product management portfolio of Topaz Montague, PMI-CPMAI: five AI products taken from discovery to iteration.">
+<meta name="theme-color" content="#0B1430">
+
+<link rel="stylesheet" href="../assets/site.css?v=999b9eae">
+
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="brand-mark">TM</span>Topaz Montague</a>
+  <nav class="nav-links">
+    <a href="../index.html">About</a>
+    <a href="../projects.html" class="active">Projects</a>
+    <a class="hide-xs" href="https://www.linkedin.com/in/topaz-montague/" aria-label="LinkedIn">LinkedIn</a>
+    <a class="btn btn-primary btn-sm hide-xs" href="../assets/Topaz-Montague-Resume.pdf">Resume</a>
+  </nav>
+</div></header>
+<main>
+<section class="cs-hero dark"><div class="wrap narrow">
+  <a class="back" href="responsible-ai-kit.html">← Responsible AI Evaluation Kit</a>
+  <p class="eyebrow" style="margin-top:22px">Project 05 · Responsible AI Evaluation Kit</p>
+  <h1>Model card: Acceptance Criteria Reviewer</h1>
+</div></section>
+<article><div class="wrap narrow"><p class="kit-nav"><a href="responsible-ai-kit.html">Kit case study</a> · <a href="kit-results.html">Results</a> · <a href="kit-model-cards.html">Model cards</a> · <a href="kit-checklist.html">Risk checklist</a></p>
+
+<blockquote>
+<p>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
+</blockquote>
+<table>
+
+<tbody>
+<tr>
+<td><strong>Version</strong></td>
+<td>Prompt v2, December 2026</td>
+</tr>
+<tr>
+<td><strong>Type</strong></td>
+<td>LLM (Claude Haiku 5.5) reviewing against a rubric, with forced tool calling</td>
+</tr>
+<tr>
+<td><strong>Owner</strong></td>
+<td>Topaz Montague</td>
+</tr>
+<tr>
+<td><strong>Links</strong></td>
+<td><a href="https://portfolio.lean6.org/projects/acceptance-criteria-reviewer.html">Case study</a> · <a href="https://github.com/tfmontague/acceptance-criteria-reviewer">Code</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Intended use</h2>
+<ul>
+<li><strong>Who:</strong> product managers, analysts and product owners who write user stories.</li>
+<li><strong>What:</strong> review human-written stories and acceptance criteria for ambiguous words, untestable criteria, missing edge cases, Given/When/Then structure and INVEST problems; quote the phrase at fault and suggest a rewrite.</li>
+<li><strong>Decision it supports:</strong> which changes the author makes before refinement. The author accepts or rejects every suggestion.</li>
+</ul>
+<h2>Out of scope</h2>
+<ul>
+<li>Writing stories or criteria from a feature idea (a reviewer, not a generator).</li>
+<li>Approving a story as "ready" without a team's refinement.</li>
+</ul>
+<h2>How it works</h2>
+<p>One call per story set returns findings through the <code>submit_review</code> tool. v2 defines severity by consequence and tells the model not to nitpick well-covered stories. Malformed tool output is retried (found during repeat runs).</p>
+<h2>Data</h2>
+<p>5 invented story sets: 18 stories, 32 planted flaws and 5 clean stories. The 2 held-out sets were written before any prompt was tuned.</p>
+<h2>Evaluation (invented stories, 3 runs each, rule-based scoring)</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>v1</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planted flaws found, original 22</td>
+<td>19 to 20</td>
+<td>17 to 21</td>
+</tr>
+<tr>
+<td>False alarms on 3 clean stories (high or medium)</td>
+<td>4 to 7, average 5.7</td>
+<td>1 to 3, average 1.7</td>
+</tr>
+<tr>
+<td>Planted flaws found, held-out 10</td>
+<td>10 every run</td>
+<td>9 to 10</td>
+</tr>
+<tr>
+<td>False alarms on 2 clean held-out stories</td>
+<td>5 to 9, average 6.7</td>
+<td>3 to 4, average 3.3</td>
+</tr>
+</tbody>
+</table>
+<p>Human spot check: one of v2's held-out "false alarms" was a real gap missed in the answer key; the key was left unchanged so versions stay comparable.</p>
+<h2>Limitations</h2>
+<ul>
+<li>Still above the target of ≤ 1 false alarm per clean story on held-out sets.</li>
+<li>Run-to-run variation is large (17 to 21 flaws found), so single runs mislead.</li>
+<li>Invented stories are tidier than real backlogs.</li>
+</ul>
+<h2>Risks and mitigations</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Noise teaches authors to ignore findings</td>
+<td>False alarms tracked each release; accept rate as a guardrail</td>
+</tr>
+<tr>
+<td>"The AI passed it" replaces refinement</td>
+<td>A clean review is a check, not a sign-off</td>
+</tr>
+<tr>
+<td>A rewrite changes the author's intent</td>
+<td>Nothing applied without Accept; decisions exported</td>
+</tr>
+<tr>
+<td>Confidential plans sent to a third party</td>
+<td>Prototype: invented stories only</td>
+</tr>
+</tbody>
+</table>
+<h2>Human oversight</h2>
+<p>The author decides every finding; the revised set includes only accepted rewrites.</p>
+<h2>Monitoring (if deployed)</h2>
+<p>Accept rate (above 50%), false alarms on a fixed clean-story set each release, mid-sprint clarification requests.</p>
+</div></article>
+</main>
+<footer><div class="wrap">
+  <span>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</span>
+  <span><a href="mailto:tmontague@lean6.org">tmontague@lean6.org</a> · <a href="https://www.linkedin.com/in/topaz-montague/">LinkedIn</a> · <a href="https://github.com/tfmontague">GitHub</a></span>
+</div></footer>
+</body>
+</html>

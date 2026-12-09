@@ -9,7 +9,7 @@
 <meta property="og:description" content="Turns a photo, PDF or list of a current-state process into a waste analysis and a future-state flow, with the Lean expert approving every change.">
 <meta name="theme-color" content="#0B1430">
 
-<link rel="stylesheet" href="../assets/site.css?v=c8e700b6">
+<link rel="stylesheet" href="../assets/site.css?v=999b9eae">
 <script src="../assets/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script>
 </head>
 <body>
@@ -67,7 +67,7 @@
 <ul>
 <li><strong>Problem:</strong> in a Kaizen event, redrawing the current state and labeling each step's waste can take half the session, before anyone designs the future state.</li>
 <li><strong>Solution:</strong> paste steps or upload a document or picture of the map. The app draws the flow, labels the waste in every step and proposes a future state with each change tied to the waste it removes. The expert overrides labels and accepts or rejects every change.</li>
-<li><strong>Result (evaluation on invented processes):</strong> waste labels matched an answer key on 20 of 20 held-out steps. The full pipeline went from passing 1 of 7 inputs to 5 of 7, after moving step extraction from the model to code. No proposal removed a value-adding step.</li>
+<li><strong>Result (evaluation on invented processes):</strong> waste labels matched an answer key on about 19 of 20 held-out steps (3 runs). The full pipeline went from passing 1 of 7 inputs to 5 of 7, after moving step extraction from the model to code. No proposal removed a value-adding step.</li>
 </ul>
 <h2>Discover &amp; Define</h2>
 <h3>Problem and opportunity</h3>
@@ -205,12 +205,12 @@
 </thead>
 <tbody>
 <tr>
-<td>Labels, exact match (original 37 steps)</td>
+<td>Labels, exact match (original 37 steps), first run</td>
 <td>34</td>
 <td>36 (v2)</td>
 </tr>
 <tr>
-<td>Labels, exact match (held-out 20 steps)</td>
+<td>Labels, exact match (held-out 20 steps), first run</td>
 <td>19</td>
 <td>20 (v2)</td>
 </tr>
@@ -228,6 +228,31 @@
 <td>Value-adding steps removed</td>
 <td>0</td>
 <td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Repeat runs of the labels (from the Responsible AI Evaluation Kit).</strong> The first runs suggested v2 labeled better than v1. Three runs each say otherwise: the difference is within run-to-run variation, so v2 is kept for its runner-up label, not for accuracy.</p>
+<table>
+<thead>
+<tr>
+<th>Prompt (3 runs each)</th>
+<th>Exact match, original 37 steps</th>
+<th>Exact match, held-out 20 steps</th>
+<th>Incl. a defensible 2nd label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Labels v1</td>
+<td>34 to 35 (average 34.3)</td>
+<td>19 to 20 (average 19.7)</td>
+<td>36 to 37 of 37; 20 of 20</td>
+</tr>
+<tr>
+<td>Labels v2</td>
+<td>34 to 35 (average 34.7)</td>
+<td>18 to 19 (average 18.7)</td>
+<td>37 of 37; 20 of 20</td>
 </tr>
 </tbody>
 </table>
@@ -258,7 +283,7 @@
 <tr>
 <td>AI quality</td>
 <td>Held-out labels / pasted lists exact / inputs passing guardrails</td>
-<td>≥ 90% / 100% / rising (now 100%, 100%, 5 of 7; evaluation)</td>
+<td>≥ 90% / 100% / rising (now about 94% over 3 runs, 100%, 5 of 7; evaluation)</td>
 </tr>
 <tr>
 <td>Guardrail</td>
@@ -274,7 +299,7 @@
 <li><strong>The redesign removes something that matters.</strong> Value-adding steps can't be removed, controls are simplified rather than dropped, and the expert accepts each change.</li>
 <li><strong>People hear "waste" as blame and "automate" as job loss.</strong> Labels describe the process, and enablement covers respect for people.</li>
 </ol>
-<p>Model card: see the Responsible AI Evaluation Kit.</p>
+<p>Model card: <a href="kit-model-card-lean-waste-analyzer.html">Lean Waste Analyzer</a>, part of the <a href="responsible-ai-kit.html">Responsible AI Evaluation Kit</a>.</p>
 <h2>Iterate</h2>
 <table>
 <thead>
@@ -290,7 +315,7 @@
 <td>Labels v2</td>
 <td>Runner-up label; confidence tied to it</td>
 <td>v1 never said "low"</td>
-<td>36 of 37; held-out 20 of 20; calibration still open</td>
+<td>First run 36 of 37, held-out 20 of 20; 3 runs show no real accuracy change; calibration still open</td>
 </tr>
 <tr>
 <td>Pipeline v1</td>

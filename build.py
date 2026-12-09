@@ -50,10 +50,12 @@ PROJECTS = [
      "demo": "https://lean-waste-classifier.streamlit.app/"},
     {"slug": "responsible-ai-kit", "num": "05",
      "name": "Responsible AI Evaluation Kit",
-     "value": "Evaluation sets, model cards and a risk checklist applied to the other four projects.",
-     "technique": "Evaluations & model cards",
+     "value": "Repeat-run evaluations, a checked AI judge, model cards and a risk checklist for the other four projects. It changed two of my own conclusions.",
+     "technique": "Evaluation design and model cards",
      "demo": None},
 ]
+
+PROJECTS_BY_SLUG = {p['slug']: p for p in PROJECTS}
 
 
 def v(rel):
@@ -115,6 +117,9 @@ def card(p, live):
             links.append(f'<a href="projects/{slug}-demo.html">Try it</a>')
         elif p["demo"]:
             links.append(f'<a href="{p["demo"]}">Live demo</a>')
+        elif slug == "responsible-ai-kit":
+            links += ['<a href="projects/kit-results.html">Results</a>',
+                      '<a href="projects/kit-model-cards.html">Model cards</a>']
         links += [f'<a href="{GH}/{slug}/blob/main/docs/prd.md">PRD</a>',
                   f'<a href="{GH}/{slug}">Code</a>']
         foot = f'<div class="links">{"".join(links)}</div>'
@@ -141,7 +146,26 @@ def build_projects(available):
     (ROOT / "projects.html").write_text(page("Projects | Topaz Montague", body, "work"))
 
 
+KIT_CARD = {"capacity-forecaster": "capacity-forecaster", "discovery-copilot": "discovery-copilot",
+            "acceptance-criteria-reviewer": "acceptance-criteria-reviewer", "lean-waste-classifier": "lean-waste-analyzer"}
+
+
+def _kit_links(src):
+    """Point links to the kit's docs at their pages on this site."""
+    src = re.sub(r"\]\((?:\.\./)?results\.md\)", "](kit-results.html)", src)
+    src = re.sub(r"\]\((?:\.\./)?ai-risk-checklist\.md\)", "](kit-checklist.html)", src)
+    src = re.sub(r"\]\((?:\.\./)?model-cards/?\)", "](kit-model-cards.html)", src)
+    src = re.sub(r"\]\((?:\.\./)?(?:model-cards/)?([a-z-]+)\.md\)",
+                 lambda m: f"](kit-model-card-{m.group(1)}.html)" if m.group(1) in KIT_CARD.values() else m.group(0), src)
+    return src
+
+
 def _md_to_html(src, slug):
+    src = _kit_links(src)
+    if slug in KIT_CARD:
+        src = src.replace("Model card: see the Responsible AI Evaluation Kit.",
+                          f"Model card: [{PROJECTS_BY_SLUG[slug]['name']}](kit-model-card-{KIT_CARD[slug]}.html), "
+                          "part of the [Responsible AI Evaluation Kit](responsible-ai-kit.html).")
     src = re.sub(r"\]\(images/", f"](../assets/{slug}/", src)
     src = re.sub(r"\]\((prd\.md|ai-log\.md|evaluation\.json)\)",
                  lambda m: f"]({GH}/{slug}/blob/main/docs/{m.group(1)})", src)
@@ -181,6 +205,8 @@ def build_case_study(slug):
         demo_btn = f'<a class="btn btn-primary" href="{slug}-demo.html">Try it instantly →</a>'
     elif p["demo"]:
         demo_btn = f'<a class="btn btn-primary" href="{p["demo"]}">Try the live demo →</a>'
+    elif slug == "responsible-ai-kit":
+        demo_btn = '<a class="btn btn-primary" href="kit-results.html">See the results →</a>'
     else:
         demo_btn = ""
     body = f"""<section class="cs-hero dark"><div class="wrap narrow">
@@ -203,6 +229,43 @@ def build_case_study(slug):
     out.parent.mkdir(exist_ok=True)
     out.write_text(page(f"{p['name']} | Topaz Montague", body, "work", depth=1,
                         extra_head=mermaid, description=p["value"]))
+
+
+def build_kit_pages():
+    """Results, model cards and checklist of the Responsible AI Evaluation Kit (content/kit/)."""
+    kit = ROOT / "content" / "kit"
+    if not kit.exists():
+        return
+    pages = [("results.md", "kit-results.html", "Evaluation results"),
+             ("ai-risk-checklist.md", "kit-checklist.html", "AI risk checklist")]
+    cards = sorted((kit / "model-cards").glob("*.md"))
+    pages += [(f"model-cards/{c.name}", f"kit-model-card-{c.stem}.html", None) for c in cards]
+    nav = ('<p class="kit-nav"><a href="responsible-ai-kit.html">Kit case study</a> · <a href="kit-results.html">Results</a> · '
+           '<a href="kit-model-cards.html">Model cards</a> · <a href="kit-checklist.html">Risk checklist</a></p>')
+
+    def render(h, title, out):
+        body = f"""<section class="cs-hero dark"><div class="wrap narrow">
+  <a class="back" href="responsible-ai-kit.html">← Responsible AI Evaluation Kit</a>
+  <p class="eyebrow" style="margin-top:22px">Project 05 · Responsible AI Evaluation Kit</p>
+  <h1>{title}</h1>
+</div></section>
+<article><div class="wrap narrow">{nav}
+{h}
+</div></article>"""
+        (ROOT / "projects" / out).write_text(page(f"{re.sub('<[^>]+>', '', title)} | Topaz Montague", body, "work", depth=1))
+
+    for src, out, title in pages:
+        h = _md_to_html((kit / src).read_text(encoding="utf-8"), "responsible-ai-kit")
+        m = re.match(r"\s*<h1>(.*?)</h1>", h, flags=re.S)
+        if m:
+            title = title or m.group(1)
+            h = h[m.end():]
+        render(h, title, out)
+    items = "".join(
+        f'<li><a href="kit-model-card-{c.stem}.html">{re.sub(r"^# Model card: ", "", c.read_text().splitlines()[0])}</a></li>'
+        for c in cards)
+    render(f"<p>One card per product: what it is for, what it isn't for, how it was evaluated, its limits and "
+           f"risks, and where a person decides.</p><ul class='kit-list'>{items}</ul>", "Model cards", "kit-model-cards.html")
 
 
 def build_demo(slug):
@@ -269,5 +332,6 @@ if __name__ == "__main__":
         build_case_study(slug)
     for t in sorted((ROOT / "templates").glob("*-demo.html")):
         build_demo(t.name.removesuffix("-demo.html"))
+    build_kit_pages()
     build_about()
     print(f"Built index, about, and {len(available)} case study page(s): {', '.join(sorted(available))}")

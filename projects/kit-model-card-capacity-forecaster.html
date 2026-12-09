@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model card: Implementation Capacity Forecaster | Topaz Montague</title>
+<meta name="description" content="AI product management portfolio of Topaz Montague, PMI-CPMAI: five AI products taken from discovery to iteration.">
+<meta property="og:title" content="Model card: Implementation Capacity Forecaster | Topaz Montague">
+<meta property="og:description" content="AI product management portfolio of Topaz Montague, PMI-CPMAI: five AI products taken from discovery to iteration.">
+<meta name="theme-color" content="#0B1430">
+
+<link rel="stylesheet" href="../assets/site.css?v=999b9eae">
+
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="brand-mark">TM</span>Topaz Montague</a>
+  <nav class="nav-links">
+    <a href="../index.html">About</a>
+    <a href="../projects.html" class="active">Projects</a>
+    <a class="hide-xs" href="https://www.linkedin.com/in/topaz-montague/" aria-label="LinkedIn">LinkedIn</a>
+    <a class="btn btn-primary btn-sm hide-xs" href="../assets/Topaz-Montague-Resume.pdf">Resume</a>
+  </nav>
+</div></header>
+<main>
+<section class="cs-hero dark"><div class="wrap narrow">
+  <a class="back" href="responsible-ai-kit.html">← Responsible AI Evaluation Kit</a>
+  <p class="eyebrow" style="margin-top:22px">Project 05 · Responsible AI Evaluation Kit</p>
+  <h1>Model card: Implementation Capacity Forecaster</h1>
+</div></section>
+<article><div class="wrap narrow"><p class="kit-nav"><a href="responsible-ai-kit.html">Kit case study</a> · <a href="kit-results.html">Results</a> · <a href="kit-model-cards.html">Model cards</a> · <a href="kit-checklist.html">Risk checklist</a></p>
+
+<blockquote>
+<p>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
+</blockquote>
+<table>
+
+<tbody>
+<tr>
+<td><strong>Version</strong></td>
+<td>v2 (shared-season Poisson regression), December 2026</td>
+</tr>
+<tr>
+<td><strong>Type</strong></td>
+<td>Classical, explainable forecasting model; no LLM, no API cost</td>
+</tr>
+<tr>
+<td><strong>Owner</strong></td>
+<td>Topaz Montague</td>
+</tr>
+<tr>
+<td><strong>Links</strong></td>
+<td><a href="https://portfolio.lean6.org/projects/capacity-forecaster.html">Case study</a> · <a href="https://github.com/tfmontague/capacity-forecaster">Code</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Intended use</h2>
+<ul>
+<li><strong>Who:</strong> implementation leaders planning consultant headcount for software go-lives.</li>
+<li><strong>What:</strong> forecast monthly go-lives by work type for the next 6 months, convert to consultant hours with editable assumptions, and show the staffing gap as a range.</li>
+<li><strong>Decision it supports:</strong> whether to hire or bring in contractors before a demand peak. A person makes that decision.</li>
+</ul>
+<h2>Out of scope</h2>
+<ul>
+<li>Individual performance or utilization reviews of named consultants.</li>
+<li>Forecasts beyond 6 months, or for work types not in the training data.</li>
+<li>Any real company's data without re-validation.</li>
+</ul>
+<h2>How it works</h2>
+<p>Poisson regression with a linear trend per work type and one seasonal calendar shared across work types, trained offline on 4 years of synthetic monthly go-lives. The 80% range for total hours is an exact convolution of the per-type forecasts, so the app and the site demo show identical numbers.</p>
+<h2>Data</h2>
+<p>Synthetic only: a generator script with trend, seasonality and noise for four work types (New client, Expansion, Amendment, Add-on service). No real clients, facilities or figures.</p>
+<h2>Evaluation (synthetic data)</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rolling backtest, 4 windows, error in consultant hours (WAPE)</td>
+<td>17.9% vs. 19.3% for "same month last year"</td>
+</tr>
+<tr>
+<td>Share of that error that is pure randomness (noise floor)</td>
+<td>11.5%</td>
+</tr>
+<tr>
+<td>80% range coverage on the backtest</td>
+<td>84% (target 75 to 85%)</td>
+</tr>
+<tr>
+<td>First single holdout (v1)</td>
+<td>14.8%, a "win" that disappeared on the rolling backtest</td>
+</tr>
+</tbody>
+</table>
+<h2>Limitations</h2>
+<ul>
+<li>The synthetic data has the shape the model assumes, so real data will fit less well.</li>
+<li>Monthly totals hide within-month peaks.</li>
+<li>With 4 years of history, rare shocks (a large client signing) are not predictable.</li>
+</ul>
+<h2>Risks and mitigations</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leaders treat the forecast as certain and under-staff</td>
+<td>The app plans to the high end of the 80% range by default and says "short about 1 month in 10"</td>
+</tr>
+<tr>
+<td>Hours assumptions are wrong for a team</td>
+<td>Every assumption is editable and shown next to the result</td>
+</tr>
+<tr>
+<td>Forecast used to judge individuals</td>
+<td>Out of scope; the output is team-level hours only</td>
+</tr>
+</tbody>
+</table>
+<h2>Human oversight</h2>
+<p>The leader edits the assumptions and decides on hiring; the model only sizes the gap.</p>
+<h2>Monitoring (if deployed)</h2>
+<p>Monthly: forecast vs. actual hours error and range coverage; retrain when coverage leaves 75 to 85% for two quarters.</p>
+</div></article>
+</main>
+<footer><div class="wrap">
+  <span>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</span>
+  <span><a href="mailto:tmontague@lean6.org">tmontague@lean6.org</a> · <a href="https://www.linkedin.com/in/topaz-montague/">LinkedIn</a> · <a href="https://github.com/tfmontague">GitHub</a></span>
+</div></footer>
+</body>
+</html>

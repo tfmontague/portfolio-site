@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsible AI Evaluation Kit | Topaz Montague</title>
+<meta name="description" content="Repeat-run evaluations, a checked AI judge, model cards and a risk checklist for the other four projects. It changed two of my own conclusions.">
+<meta property="og:title" content="Responsible AI Evaluation Kit | Topaz Montague">
+<meta property="og:description" content="Repeat-run evaluations, a checked AI judge, model cards and a risk checklist for the other four projects. It changed two of my own conclusions.">
+<meta name="theme-color" content="#0B1430">
+
+<link rel="stylesheet" href="../assets/site.css?v=999b9eae">
+<script src="../assets/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="brand-mark">TM</span>Topaz Montague</a>
+  <nav class="nav-links">
+    <a href="../index.html">About</a>
+    <a href="../projects.html" class="active">Projects</a>
+    <a class="hide-xs" href="https://www.linkedin.com/in/topaz-montague/" aria-label="LinkedIn">LinkedIn</a>
+    <a class="btn btn-primary btn-sm hide-xs" href="../assets/Topaz-Montague-Resume.pdf">Resume</a>
+  </nav>
+</div></header>
+<main>
+<section class="cs-hero dark"><div class="wrap narrow">
+  <a class="back" href="../projects.html">← All projects</a>
+  <p class="eyebrow" style="margin-top:22px">Project 05 · Evaluation design and model cards</p>
+  <h1>Responsible AI Evaluation Kit</h1>
+  <p class="tagline">The evaluation and governance layer for the four products: repeat runs, a checked judge, model cards and a risk checklist.</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="kit-results.html">See the results →</a>
+    <a class="btn btn-ghost" href="https://github.com/tfmontague/responsible-ai-kit/blob/main/docs/prd.md">Read the PRD</a>
+    <a class="btn btn-ghost" href="https://github.com/tfmontague/responsible-ai-kit">Code</a>
+  </div>
+</div></section>
+<article><div class="wrap narrow">
+
+<table>
+
+<tbody>
+<tr>
+<td><strong>Role</strong></td>
+<td>Product manager (solo build with AI assistance)</td>
+</tr>
+<tr>
+<td><strong>Timeline</strong></td>
+<td>December 2026, about half a day</td>
+</tr>
+<tr>
+<td><strong>AI technique</strong></td>
+<td>Evaluation design, LLM-as-judge with human spot checks, model cards</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Python, Claude Haiku 5.5 and Sonnet 5.5, Claude Sheets</td>
+</tr>
+<tr>
+<td><strong>Links</strong></td>
+<td><a href="kit-results.html">Results</a> · <a href="kit-model-cards.html">Model cards</a> · <a href="kit-checklist.html">Risk checklist</a> · <a href="https://github.com/tfmontague/responsible-ai-kit/blob/main/docs/prd.md">PRD</a> · <a href="https://github.com/tfmontague/responsible-ai-kit">Code</a></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
+</blockquote>
+<h2>Summary</h2>
+<ul>
+<li><strong>Problem:</strong> each product was judged on one evaluation run per version, and one used an AI judge no person had checked.</li>
+<li><strong>Solution:</strong> repeat every evaluation 3 times, test the judge for consistency and have a person check its verdicts, and document each product in a model card and a shared risk checklist.</li>
+<li><strong>Result (evaluation on invented data):</strong> repeating the runs changed two of my own conclusions. The Criteria Reviewer's improvement was real but smaller than reported, and the Lean Waste Analyzer's label "improvement" was noise. Both case studies were corrected.</li>
+</ul>
+<h2>Discover &amp; Define</h2>
+<h3>Problem and opportunity</h3>
+<p>The four products were built fast, each with an evaluation, and each case study reported one run per version. For a model that answers differently every time, one run is one draw. A product manager deciding whether v2 is better than v1, or a customer deciding whether to trust the tool, needs to know how much the number moves on its own.</p>
+<p>The Discovery Copilot also used an AI judge to decide which planted risks the copilot found. A judge can be consistent and still wrong, so it needs two checks: does it agree with itself, and does it agree with a person?</p>
+<h3>Discovery</h3>
+<p><strong>Method:</strong> a retrospective on my own four builds, not interviews. I looked for every claim in the case studies that rested on one run or an unchecked grader.</p>
+<p><strong>What I found:</strong></p>
+<ol>
+<li>Three products reported a "v2 is better" result from single runs.</li>
+<li>The Discovery Copilot's judge had never been checked.</li>
+<li>In the Lean Waste Analyzer, every automated check passed while the output was still wrong; reading the outputs found it.</li>
+</ol>
+<p><strong>Personas:</strong> a product manager who needs to know if a change is real; a security or compliance reviewer approving a launch; a customer's IT lead asking for evidence.</p>
+<h3>Goals and success criteria</h3>
+<p><strong>Problem statement:</strong> AI product decisions need numbers that hold up, from graders that have been checked.</p>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Know the variation</td>
+<td>Every LLM product metric reported with a 3-run range</td>
+</tr>
+<tr>
+<td>Trust the grader</td>
+<td>Judge verdicts unchanged across runs; human agreement ≥ 90%</td>
+</tr>
+<tr>
+<td>Reviewable products</td>
+<td>A model card and checklist for all 4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Out of scope:</strong> a general evaluation platform; demographic fairness testing (none of the products classify people).</p>
+<h2>Decide</h2>
+<h3>Options and decision</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Effort</th>
+<th>Risk</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keep single runs</td>
+<td>Low</td>
+<td>None</td>
+<td>Wrong conclusions</td>
+<td>Rejected</td>
+</tr>
+<tr>
+<td><strong>Repeat runs, judge checks, cards, checklist</strong></td>
+<td>High</td>
+<td>Low</td>
+<td>About $1 to $2 of runs (estimate)</td>
+<td><strong>Chosen</strong></td>
+</tr>
+<tr>
+<td>Third-party evaluation platform</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Setup, cost</td>
+<td>Not needed at this scale</td>
+</tr>
+</tbody>
+</table>
+<h3>Requirements</h3>
+<ol>
+<li>Given a product's evaluation, the kit runs it 3 times per version and reports min, max and mean.</li>
+<li>Given saved outputs, the judge re-scores them 3 times and any changed verdict is listed; a person marks each verdict Agree, Disagree or Unsure.</li>
+<li>Each product has a model card covering intended use, out of scope, data, evaluation, limits, risks, human oversight and monitoring.</li>
+</ol>
+<h2>Develop</h2>
+<h3>Design</h3>
+<p>The kit's output is reading material, so it lives as pages: a <a href="kit-results.html">results page</a>, four <a href="kit-model-cards.html">model cards</a> and the <a href="kit-checklist.html">risk checklist</a>, linked from each product's case study. The judge spot check is a shared sheet with a dropdown per verdict, so a reviewer can work through it in ten minutes.</p>
+<h3>Build</h3>
+<pre class="mermaid">flowchart LR
+  A[Each product's test set] --&gt; B[repeat_runs.py: 3 runs per version]
+  B --&gt; C[Ranges: min, max, mean]
+  D[Saved Copilot interviews] --&gt; E[Judge re-scores 3 times]
+  E --&gt; F[Changed verdicts listed]
+  E --&gt; G[Human spot check sheet]
+  C --&gt; H[Results page + corrected case studies]
+  F --&gt; H
+  G --&gt; H
+</pre>
+<table>
+<thead>
+<tr>
+<th>Repeat-run results (3 runs each)</th>
+<th>v1</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Criteria Reviewer: false alarms, original sets</td>
+<td>4 to 7 (5.7)</td>
+<td>1 to 3 (1.7)</td>
+</tr>
+<tr>
+<td>Criteria Reviewer: false alarms, held-out sets</td>
+<td>5 to 9 (6.7)</td>
+<td>3 to 4 (3.3)</td>
+</tr>
+<tr>
+<td>Lean Waste Analyzer: labels, original 37</td>
+<td>34 to 35 (34.3)</td>
+<td>34 to 35 (34.7)</td>
+</tr>
+<tr>
+<td>Lean Waste Analyzer: labels, held-out 20</td>
+<td>19 to 20 (19.7)</td>
+<td>18 to 19 (18.7)</td>
+</tr>
+<tr>
+<td>Discovery Copilot judge: verdicts changed across 3 runs</td>
+<td></td>
+<td>0 of 17</td>
+</tr>
+</tbody>
+</table>
+<h2>Launch</h2>
+<p><strong>Rollout:</strong> the checklist goes into two gates for every AI feature: Decide (before building) and Launch. Repeat runs are part of every release.</p>
+<p><strong>Pitch to a reviewer:</strong> "Here is what each AI feature is for, what it isn't for, how often it's wrong on a test set it never saw, and where a person decides." <strong>Main objection:</strong> "Your test data is invented." Agreed: the kit shows whether versions differ and where products fail, not real-world accuracy, and each card says so.</p>
+<p><strong>Enablement:</strong> a 20-minute walkthrough of one model card and the checklist, for product managers writing their first card.</p>
+<h2>Measure</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Metric</th>
+<th>Target</th>
+<th>Result (evaluation)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coverage</td>
+<td>LLM product metrics with a range</td>
+<td>3 of 3</td>
+<td>3 of 3</td>
+</tr>
+<tr>
+<td>Coverage</td>
+<td>Products with a card and checklist</td>
+<td>4 of 4</td>
+<td>4 of 4</td>
+</tr>
+<tr>
+<td>Trust</td>
+<td>Judge verdicts changed across runs</td>
+<td>0</td>
+<td>0 of 17</td>
+</tr>
+<tr>
+<td>Trust</td>
+<td>Human agreement with the judge</td>
+<td>≥ 90%</td>
+<td>In progress [Peppa: add the rate]</td>
+</tr>
+</tbody>
+</table>
+<h2>Responsible AI</h2>
+<ol>
+<li><strong>Over-trusting the evaluation itself.</strong> Three runs show variation but can't detect small differences; the results page reports ranges, not winners.</li>
+<li><strong>The judge and the reviewer share a blind spot.</strong> A second human reviewer is the next step.</li>
+<li><strong>Stale documentation.</strong> A model card is updated in the same change as its prompt or model.</li>
+</ol>
+<h2>Iterate</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>What changed</th>
+<th>Why (evidence)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before the kit</td>
+<td>One run per version</td>
+<td>Speed</td>
+<td>Two improvements overstated</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>3 runs per version; judge consistency and human check; cards; checklist</td>
+<td>Single runs can't separate change from noise</td>
+<td>Criteria Reviewer gain confirmed but smaller; Lean labels gain was noise; a malformed-output bug found and fixed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Next cycle:</strong> more runs for close calls; a second human reviewer; check that each product's stated confidence matches its error rate.</p>
+<h2>Retrospective</h2>
+<p><strong>What worked:</strong> running the evaluations again cost little and changed real conclusions. Being able to say "my own result didn't hold up, and here's how I found out" is worth more than a clean table.</p>
+<p><strong>What I'd change:</strong> build repeat runs and a human check into each product from the start, instead of adding them at the end.</p>
+<p><strong>Next iterations:</strong> calibration checks; a second reviewer; the checklist as a template in the PRD.</p>
+<h2>How I used AI to build this</h2>
+<ul>
+<li><strong>Stages:</strong> Claude wrote the repeat-run script, ran the evaluations, drafted the model cards and checklist; I set what the checklist must cover and reviewed every card against the products.</li>
+<li><strong>A finding the AI surfaced that I kept:</strong> the Lean Waste Analyzer labels v1 and v2 were equal within variation. The easy story was "v2 is better"; the repeat runs said otherwise, and the case study now says so.</li>
+<li><strong>Where a person stays in charge:</strong> the judge's 17 verdicts are checked by me, not by another model.</li>
+<li><strong>Time:</strong> about 3 hours (estimate), versus an estimated 2 days without AI.</li>
+</ul>
+<div class="cs-next"><p>See the other projects, or get in touch.</p>
+  <span><a class="btn btn-ghost btn-sm" href="../index.html">About me</a>
+  <a class="btn btn-primary btn-sm" href="../projects.html">All projects</a></span></div>
+</div></article>
+</main>
+<footer><div class="wrap">
+  <span>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</span>
+  <span><a href="mailto:tmontague@lean6.org">tmontague@lean6.org</a> · <a href="https://www.linkedin.com/in/topaz-montague/">LinkedIn</a> · <a href="https://github.com/tfmontague">GitHub</a></span>
+</div></footer>
+</body>
+</html>
