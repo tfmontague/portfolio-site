@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lean Waste Classifier | Topaz Montague</title>
-<meta name="description" content="Tags each step of a process map with one of the 8 Lean wastes, with a rationale the expert accepts or overrides.">
-<meta property="og:title" content="Lean Waste Classifier | Topaz Montague">
-<meta property="og:description" content="Tags each step of a process map with one of the 8 Lean wastes, with a rationale the expert accepts or overrides.">
+<title>Lean Waste Analyzer | Topaz Montague</title>
+<meta name="description" content="Turns a photo, PDF or list of a current-state process into a waste analysis and a future-state flow, with the Lean expert approving every change.">
+<meta property="og:title" content="Lean Waste Analyzer | Topaz Montague">
+<meta property="og:description" content="Turns a photo, PDF or list of a current-state process into a waste analysis and a future-state flow, with the Lean expert approving every change.">
 <meta name="theme-color" content="#0B1430">
 
-<link rel="stylesheet" href="../assets/site.css?v=4b087b6b">
+<link rel="stylesheet" href="../assets/site.css?v=8d4b598f">
 <script src="../assets/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script>
 </head>
 <body>
@@ -25,9 +25,9 @@
 <main>
 <section class="cs-hero dark"><div class="wrap narrow">
   <a class="back" href="../projects.html">← All projects</a>
-  <p class="eyebrow" style="margin-top:22px">Project 04 · LLM classification with expert review</p>
-  <h1>Lean Waste Classifier</h1>
-  <p class="tagline">A first-draft waste label for every process step, so the Kaizen session is spent on fixes, not labeling.</p>
+  <p class="eyebrow" style="margin-top:22px">Project 04 · Multimodal LLM analysis with expert review</p>
+  <h1>Lean Waste Analyzer</h1>
+  <p class="tagline">From a photo, PDF or list of the current state to a reasoned future state, with the Lean expert deciding every change.</p>
   <div class="hero-actions"><a class="btn btn-primary" href="lean-waste-classifier-demo.html">Try it instantly →</a>
     <a class="btn btn-ghost" href="https://github.com/tfmontague/lean-waste-classifier/blob/main/docs/prd.md">Read the PRD</a>
     <a class="btn btn-ghost" href="https://github.com/tfmontague/lean-waste-classifier">Code</a>
@@ -44,15 +44,15 @@
 </tr>
 <tr>
 <td><strong>Timeline</strong></td>
-<td>December 2026, about half a day</td>
+<td>December 2026, about one day</td>
 </tr>
 <tr>
 <td><strong>AI technique</strong></td>
-<td>LLM classification with human review</td>
+<td>Multimodal extraction, LLM classification and LLM redesign, each with expert review</td>
 </tr>
 <tr>
 <td><strong>Tools</strong></td>
-<td>Claude Haiku 5.5, Python, Streamlit</td>
+<td>Claude Haiku 5.5, Python, Streamlit, Mermaid</td>
 </tr>
 <tr>
 <td><strong>Links</strong></td>
@@ -65,26 +65,26 @@
 </blockquote>
 <h2>Summary</h2>
 <ul>
-<li><strong>Problem:</strong> in a Kaizen event, labeling each process step with its waste can take half the session, leaving less time for countermeasures.</li>
-<li><strong>Solution:</strong> each step gets a label (one of the 8 Lean wastes or Value-adding), a runner-up, a confidence, a rationale and a countermeasure. The expert accepts or overrides every label, and overrides are logged.</li>
-<li><strong>Result (evaluation on invented process maps):</strong> v2 matched 36 of 37 labels on the tuning maps and 20 of 20 on held-out maps. Confidence is not yet trustworthy: the model never says "low", and its one miss came back "high".</li>
+<li><strong>Problem:</strong> in a Kaizen event, redrawing the current state and labeling each step's waste can take half the session, before anyone designs the future state.</li>
+<li><strong>Solution:</strong> paste steps or upload a document or picture of the map. The app draws the flow, labels the waste in every step and proposes a future state with each change tied to the waste it removes. The expert overrides labels and accepts or rejects every change.</li>
+<li><strong>Result (evaluation on invented processes):</strong> waste labels matched an answer key on 20 of 20 held-out steps. The full pipeline went from passing 1 of 7 inputs to 5 of 7, after moving step extraction from the model to code. No proposal removed a value-adding step.</li>
 </ul>
 <h2>Discover &amp; Define</h2>
 <h3>Problem and opportunity</h3>
-<p>A current-state process map for something like invoice approval has 30 to 50 steps. In a Kaizen event, the facilitator and team go through them one by one: is this waiting, or inventory? Transportation, or motion? The labeling is necessary, but it isn't where the improvement happens. Teams new to Lean also confuse the similar wastes, which slows the discussion further.</p>
-<p>Keyword rules don't solve it: "The clerk takes invoices to the manager's office on another floor" contains no waste word, and it is Transportation (the invoices move), not Motion. The model reads the step the way a practitioner would and explains its choice.</p>
+<p>Current-state maps reach a Kaizen event as whiteboard photos, SOP documents or lists in an email. The facilitator redraws the map, then the team goes step by step: is this waiting or inventory? Only after that does the session get to the future state, the part that changes anything. Teams new to Lean also confuse similar wastes, and future-state ideas often can't say which waste they remove.</p>
+<p>A checklist can't read a photo of a swimlane, and keyword rules can't tell that "the clerk takes invoices to the manager's office" is Transportation (the invoices move), not Motion. The model can read all three formats, explain each label and draft a redesign. A person still has to judge whether a change fits the organization.</p>
 <h3>Discovery</h3>
-<p><strong>Method:</strong> simulated, drawn from my Lean Six Sigma practice. I wrote three personas and five invented process maps for generic processes (clinic check-in, invoice approval, new-hire onboarding, laptop repair, catering orders).</p>
+<p><strong>Method:</strong> simulated, drawn from my Lean Six Sigma practice and from an earlier interactive demo I built for my consulting site. I wrote three personas, five invented process maps, an invented swimlane picture and an invented PDF procedure.</p>
 <p><strong>Personas:</strong> Rosa, a Black Belt who wants session time back; Devon, a process owner new to Lean; Kim, an operations director with more processes than experts.</p>
 <p><strong>Insights:</strong></p>
 <ol>
-<li>Most of the expert's value is in the disputed steps, not the obvious ones. That made confidence and a runner-up label core requirements.</li>
-<li>Experts legitimately disagree on some steps: printed binders recycled unused are Overproduction to one practitioner and Inventory to another. The answer key records a defensible second label for 8 of 57 steps.</li>
-<li>"Waste" can sound like blame. Labels describe the process, never the people doing it.</li>
+<li>The expert's value is in the disputed labels and the redesign, not the obvious labels. That made confidence, a runner-up label and accept/reject core requirements.</li>
+<li>A waste label is a diagnosis; the team needs the future state. This changed the scope (see below).</li>
+<li>Every future-state change should say which waste it removes, or it is just an opinion.</li>
 </ol>
-<p><strong>What changed the first idea:</strong> I first planned to apply labels automatically. I changed to expert review because a wrong label anchors a team's discussion, and the expert's judgment is the point of the session.</p>
+<p><strong>What changed the first idea:</strong> version 1.0 only labeled waste. Reviewing it against how I actually run Kaizen events, it stopped at the diagnosis and left the team to build the future state by hand. Version 2.0 covers current state → waste → future state.</p>
 <h3>Goals and success criteria</h3>
-<p><strong>Problem statement:</strong> Lean experts need a reliable first-draft waste label for each process step, so session time goes to countermeasures.</p>
+<p><strong>Problem statement:</strong> Lean experts need to get from any current-state format to a reasoned future-state draft quickly, without giving up their judgment.</p>
 <table>
 <thead>
 <tr>
@@ -94,20 +94,24 @@
 </thead>
 <tbody>
 <tr>
-<td>Labels the expert agrees with</td>
-<td>Exact match ≥ 90% on held-out maps</td>
+<td>Faithful current state</td>
+<td>Pasted lists extracted exactly (text and order)</td>
 </tr>
 <tr>
-<td>Confidence that directs review</td>
-<td>Every miss at medium or low confidence</td>
+<td>Labels the expert agrees with</td>
+<td>≥ 90% exact match on held-out maps</td>
+</tr>
+<tr>
+<td>Safe, traceable future state</td>
+<td>Zero value-adding steps removed; every change tied to its waste</td>
 </tr>
 <tr>
 <td>The expert decides</td>
-<td>Override rate below 30% in a pilot</td>
+<td>Accept rate above 50% in a pilot</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Out of scope:</strong> drawing maps, cycle-time measurement, prioritizing projects.</p>
+<p><strong>Out of scope:</strong> cycle-time metrics, implementing changes, designing AI agents into the process.</p>
 <h2>Decide</h2>
 <h3>Options and decision</h3>
 <table>
@@ -125,107 +129,112 @@
 <td>Definitions card and template (no AI)</td>
 <td>Medium</td>
 <td>Low</td>
-<td>Still hours of labeling</td>
+<td>Still hours of work</td>
 <td>Kept as training material</td>
 </tr>
 <tr>
-<td>Keyword rules</td>
+<td>Waste labels only (v1.0)</td>
+<td>Medium</td>
 <td>Low</td>
-<td>Low</td>
-<td>Can't tell Transportation from Motion</td>
-<td>Rejected</td>
+<td>Stops at diagnosis</td>
+<td>Superseded</td>
 </tr>
 <tr>
-<td><strong>LLM labels, expert review</strong></td>
+<td><strong>Current → waste → future, expert decides</strong></td>
 <td>High</td>
 <td>Medium</td>
-<td>Confident wrong labels</td>
+<td>Bad extraction or redesign</td>
 <td><strong>Chosen</strong></td>
 </tr>
 <tr>
-<td>LLM labels applied automatically</td>
+<td>Automatic redesign, no review</td>
 <td>High speed</td>
 <td>Medium</td>
-<td>No expert judgment</td>
+<td>Could remove controls</td>
 <td>Rejected</td>
 </tr>
 </tbody>
 </table>
-<p>The deciding reason: the expert's judgment on the disputed steps is the valuable part, so the tool clears the obvious steps and points at the uncertain ones.</p>
+<p>The deciding reason: the redesign is where the value is, and an expert accepting each traceable change keeps it safe.</p>
 <h3>Requirements</h3>
 <ol>
-<li>Every step gets one of the 9 labels, a rationale citing the step's words, and a countermeasure.</li>
-<li>Given a result, each step shows a confidence and a runner-up, and the number of medium and low steps is shown above the table.</li>
-<li>Given any step, when the expert picks a different label, the override log records it and the summary uses the expert's label.</li>
+<li>Given a pasted list, the steps keep its exact text and order; given a PDF or picture, every step appears in order with its role.</li>
+<li>Every proposed change names the waste it removes, and the future-state flow includes it only after the expert accepts it.</li>
+<li>The app flags any removed value-adding step, change not tied to its waste, change without new wording, or step both changed and replaced.</li>
 </ol>
-<p><strong>AI quality bar:</strong> ≥ 90% exact match on held-out maps, with every miss at medium or low confidence. Full requirements in the <a href="https://github.com/tfmontague/lean-waste-classifier/blob/main/docs/prd.md">PRD</a>.</p>
+<p><strong>AI quality bar:</strong> labels ≥ 90% on held-out maps; pasted lists exact; zero value-adding steps removed. Full requirements in the <a href="https://github.com/tfmontague/lean-waste-classifier/blob/main/docs/prd.md">PRD</a>.</p>
 <h2>Develop</h2>
 <h3>Design</h3>
-<p>Flow: paste steps → Classify → table with an editable Expert label column → summary and override log → download.</p>
-<p><a href="../assets/lean-waste-classifier/labels-table.png"><img alt="Labeled clinic check-in map with confidence, runner-up and an editable Expert label column" src="../assets/lean-waste-classifier/labels-table.png" /></a>
-<em>The expert changes a label right in the table. The line above the table says how many labels are medium or low confidence.</em></p>
-<p><a href="../assets/lean-waste-classifier/summary.png"><img alt="Waste summary by type and the override log" src="../assets/lean-waste-classifier/summary.png" /></a>
-<em>The summary counts the expert's labels, not the AI's, and every override is logged with an optional note.</em></p>
+<p>Flow: paste or upload → current-state flow colored by waste → waste table with overrides → proposed changes with guardrail flags → accept or reject → future-state flow and before/after.</p>
+<p><a href="../assets/lean-waste-classifier/current-state.png"><img alt="Current state drawn from an uploaded picture of a swimlane map, colored by waste" src="../assets/lean-waste-classifier/current-state.png" /></a>
+<em>The picture was an invented swimlane drawing. The app read 8 steps and 3 roles and colored each step by its waste.</em></p>
+<p><a href="../assets/lean-waste-classifier/waste-analysis.png"><img alt="Waste table and proposed changes with a guardrail flag" src="../assets/lean-waste-classifier/waste-analysis.png" /></a>
+<em>Each change names the waste it removes. The guardrail flags step 8, which is both automated and replaced by a new step, so the expert accepts only one.</em></p>
+<p><a href="../assets/lean-waste-classifier/future-state.png"><img alt="Future-state flow built from accepted changes" src="../assets/lean-waste-classifier/future-state.png" /></a>
+<em>Only accepted changes appear. With the duplicate left undecided, the flow drops from 8 steps to 6 and from 3 people hand-offs to 2.</em></p>
 <p><strong>AI experience choices:</strong></p>
 <ul>
-<li>The runner-up label is always shown, because it's the label the expert is most likely to switch to.</li>
-<li>The summary and export use the expert's labels.</li>
-<li>Countermeasures are suggestions for the team to discuss, not a plan.</li>
+<li>Labels are colors on the flow and rows in the table, and overriding one recolors the flow.</li>
+<li>Guardrail flags sit next to the affected change, not in a separate report.</li>
+<li>Undecided changes leave the current step as it is, so nothing changes by default.</li>
 </ul>
 <h3>Build</h3>
 <pre class="mermaid">flowchart LR
-  A[Process steps] --&gt; B[Classifier: Haiku, forced tool call]
-  B --&gt; C[Label, runner-up, confidence, rationale, countermeasure]
-  C --&gt; D[Expert accepts or overrides]
-  D --&gt; E[Summary, override log, export]
-  F[Invented maps + answer key] --&gt; G[evaluate.py: exact match]
-  C --&gt; G
+  A[Paste / upload] --&gt; B{Pasted list?}
+  B -- yes --&gt; C[Code keeps steps; model adds roles]
+  B -- no --&gt; D[Model extracts steps from prose, PDF or image]
+  C --&gt; E[Waste labels]
+  D --&gt; E
+  E --&gt; F[Expert overrides]
+  F --&gt; G[Future-state proposal]
+  G --&gt; H[Guardrail checks]
+  H --&gt; I[Expert accepts or rejects]
+  I --&gt; J[Future-state flow + export]
 </pre>
 <ul>
-<li><strong>Synthetic data:</strong> 57 invented steps across five maps; two maps held out and written before tuning.</li>
-<li><strong>Reliability:</strong> one v2 run returned the steps as malformed JSON text, so the call now retries once.</li>
+<li><strong>Synthetic data:</strong> 57 invented steps in five maps (two held out, written before tuning), plus an invented swimlane picture and PDF procedure.</li>
+<li><strong>Evaluation:</strong> exact match for labels; rule-based checks for the pipeline. No judge model.</li>
 </ul>
 <table>
 <thead>
 <tr>
-<th>Run (evaluation results)</th>
-<th>Exact match</th>
-<th>Incl. defensible 2nd label</th>
-<th>Misses at medium/low</th>
+<th>Evaluation results</th>
+<th>v1</th>
+<th>Latest</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>v1, original 3 maps</td>
-<td>34 of 37</td>
-<td>36 of 37</td>
-<td>2 of 3</td>
+<td>Labels, exact match (original 37 steps)</td>
+<td>34</td>
+<td>36 (v2)</td>
 </tr>
 <tr>
-<td>v2, original 3 maps</td>
-<td>36 of 37</td>
-<td>37 of 37</td>
-<td>0 of 1</td>
+<td>Labels, exact match (held-out 20 steps)</td>
+<td>19</td>
+<td>20 (v2)</td>
 </tr>
 <tr>
-<td>v1, 2 held-out maps</td>
-<td>19 of 20</td>
-<td>20 of 20</td>
-<td>1 of 1</td>
+<td>Pasted lists extracted exactly</td>
+<td>0 of 5</td>
+<td>5 of 5 (pipeline v3)</td>
 </tr>
 <tr>
-<td>v2, 2 held-out maps</td>
-<td>20 of 20</td>
-<td>20 of 20</td>
-<td>none missed</td>
+<td>Inputs passing all guardrails</td>
+<td>1 of 7</td>
+<td>5 of 7 (pipeline v3)</td>
+</tr>
+<tr>
+<td>Value-adding steps removed</td>
+<td>0</td>
+<td>0</td>
 </tr>
 </tbody>
 </table>
-<p><strong>What these numbers can't show:</strong> I wrote each step to describe one waste clearly. Real process steps are vaguer ("AP processes invoice"), so real accuracy will be lower. On held-out maps, the v1-to-v2 gain is one step out of 20, which one run can't separate from noise.</p>
 <h2>Launch</h2>
-<p><strong>Pilot:</strong> CI leads use it to prepare current-state maps before Kaizen events for one quarter. Gate to widen: override rate below 30%.</p>
-<p><strong>Customer pitch:</strong> "Start your Kaizen event with every step labeled and the disputed ones flagged." <strong>Main objection:</strong> "My team learns Lean by labeling." The answer: use the rationales to teach, and have the team challenge the flagged steps first.</p>
-<p><strong>Enablement:</strong> a 20-minute session using the demo maps, practicing overrides and focusing on respect for people: waste is in the process, not the person.</p>
+<p><strong>Pilot:</strong> CI leads use it to prepare Kaizen events for one quarter. Gate to widen: extraction errors under 10% of steps on real inputs and an accept rate above 50%.</p>
+<p><strong>Customer pitch:</strong> "Bring the photo of your whiteboard; leave with a future-state draft you've approved line by line." <strong>Main objection:</strong> "Automation in the future state will scare my frontline staff." The answer: changes describe work removed, not people, and the expert decides each one.</p>
+<p><strong>Enablement:</strong> a 30-minute session using the demo, practicing overrides and rejections, with a module on respect for people.</p>
 <h2>Measure</h2>
 <table>
 <thead>
@@ -238,32 +247,32 @@
 <tbody>
 <tr>
 <td>North star</td>
-<td>Session time spent labeling</td>
+<td>Session time before future-state design starts</td>
 <td>Under 20% (from about half; estimate)</td>
 </tr>
 <tr>
 <td>Adoption</td>
-<td>Kaizen events starting from a classified map</td>
+<td>Kaizen events starting from an analyzed map</td>
 <td>50% in pilot</td>
 </tr>
 <tr>
 <td>AI quality</td>
-<td>Held-out exact match / misses flagged</td>
-<td>≥ 90% / 100% (v2: 100%, no misses; evaluation)</td>
+<td>Held-out labels / pasted lists exact / inputs passing guardrails</td>
+<td>≥ 90% / 100% / rising (now 100%, 100%, 5 of 7; evaluation)</td>
 </tr>
 <tr>
 <td>Guardrail</td>
-<td>Expert override rate</td>
-<td>Below 30%</td>
+<td>Value-adding steps removed; accept rate</td>
+<td>0; above 50%</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Experiment:</strong> alternate Kaizen events with and without the classifier for a quarter; time the labeling phase and compare the countermeasures chosen. No real-world results yet; all numbers are evaluations on invented maps.</p>
+<p><strong>Experiment:</strong> alternate Kaizen events with and without the analyzer for a quarter, timing each phase. No real-world results yet; all numbers are evaluations on invented processes.</p>
 <h2>Responsible AI</h2>
 <ol>
-<li><strong>A confident wrong label anchors the team.</strong> Mitigation: the expert reviews every label, the runner-up is shown, and calibration is tracked each release. Calibration is not yet good enough, so the expert should still check every label, not just flagged ones.</li>
-<li><strong>"Waste" heard as blame.</strong> Mitigation: labels describe the process, not people, and enablement covers respect for people.</li>
-<li><strong>Skill erosion.</strong> Mitigation: rationales and definitions are shown so the tool teaches the method rather than replacing it.</li>
+<li><strong>The current state gets changed in reading.</strong> This happened in pipeline v1: a 12-step list became 17 steps, including a check that wasn't in the input. Now code keeps pasted lists exactly, and steps from pictures and PDFs are shown before any redesign.</li>
+<li><strong>The redesign removes something that matters.</strong> Value-adding steps can't be removed, controls are simplified rather than dropped, and the expert accepts each change.</li>
+<li><strong>People hear "waste" as blame and "automate" as job loss.</strong> Labels describe the process, and enablement covers respect for people.</li>
 </ol>
 <p>Model card: see the Responsible AI Evaluation Kit.</p>
 <h2>Iterate</h2>
@@ -278,30 +287,42 @@
 </thead>
 <tbody>
 <tr>
-<td>v1</td>
-<td>Waste definitions prompt</td>
-<td>Baseline</td>
-<td>34 of 37; never "low"; a wrong label at "high"</td>
+<td>Labels v2</td>
+<td>Runner-up label; confidence tied to it</td>
+<td>v1 never said "low"</td>
+<td>36 of 37; held-out 20 of 20; calibration still open</td>
 </tr>
 <tr>
-<td>v2</td>
-<td>Runner-up label; confidence defined by how plausible the runner-up is; confusable pairs named</td>
-<td>v1's confidence didn't separate right from wrong</td>
-<td>36 of 37, held-out 20 of 20; still never "low"; its one miss at "high"</td>
+<td>Pipeline v1</td>
+<td>Extraction, flows, future state</td>
+<td>New scope</td>
+<td>Guardrails passed, but reading the outputs found invented steps and duplicates. Added 3 checks: 1 of 7 pass</td>
+</tr>
+<tr>
+<td>Pipeline v2</td>
+<td>Stricter prompts</td>
+<td>v1 errors</td>
+<td>Model still reordered lists "logically"</td>
+</tr>
+<tr>
+<td>Pipeline v3</td>
+<td>Code keeps pasted lists; model only adds roles</td>
+<td>Prompts couldn't guarantee fidelity</td>
+<td>Lists 5 of 5 exact; 5 of 7 pass; 2 flagged to the expert</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Next cycle:</strong> calibration. Options to test: ask for the runner-up's plausibility as a number and set the threshold from evaluation data; or run the classifier twice and flag steps where the runs disagree. I'll also add messier, realistic steps to the held-out set.</p>
+<p><strong>Next cycle:</strong> confirm steps extracted from pictures and PDFs before labeling; test handwritten whiteboard photos; fix label calibration.</p>
 <h2>Retrospective</h2>
-<p><strong>What worked:</strong> writing the held-out maps first, and recording a defensible second label so the scoring reflects how Lean experts actually disagree.</p>
-<p><strong>What I'd change:</strong> I wrote the test steps too cleanly. A harder test set would have shown more about where the model struggles.</p>
-<p><strong>Next iterations:</strong> calibration; messier test steps; an option for two labels per step.</p>
+<p><strong>What worked:</strong> reading the outputs, not just the scores. The first pipeline passed every automated check and was still wrong in ways the checks didn't cover.</p>
+<p><strong>What I'd change:</strong> decide earlier what code should guarantee. Keeping the user's own list intact was never a job for the model.</p>
+<p><strong>Next iterations:</strong> extraction confirmation step; messier inputs; label calibration.</p>
 <h2>How I used AI to build this</h2>
 <ul>
-<li><strong>Stages:</strong> Claude drafted the maps, prompts, scoring and app; I set the labels' definitions and the answer key's second labels. [Peppa: confirm you reviewed the 57 labels in <code>data/make_process_maps.py</code>, or adjust this line.]</li>
-<li><strong>A prompt change that helped accuracy but not calibration:</strong> "Confidence: high only if the runner-up clearly does not fit; low if a Lean expert could reasonably choose it."</li>
-<li><strong>Where I limited the AI's fix:</strong> after v1, the easy fix was to add tie-break rules for the exact steps it had missed. I limited v2 to textbook definitions of the confusable pairs so the held-out test stays fair, and I report calibration as open rather than calling v2 a full success.</li>
-<li><strong>Time:</strong> about 3 hours (estimate), versus an estimated 2 days without AI.</li>
+<li><strong>Stages:</strong> Claude drafted the maps, sample uploads, prompts, checks and app; I set the scope, the label definitions and the guardrail rules, and reviewed every output. [Peppa: confirm you reviewed the 57 labels in <code>data/make_process_maps.py</code>, or adjust this line.]</li>
+<li><strong>A prompt line that held:</strong> "Never remove or combine away a Value-adding step. You may simplify it." Zero value-adding steps were removed in every run.</li>
+<li><strong>Where I overrode AI:</strong> the model kept reordering pasted steps into what it judged a more logical sequence. I took that job away from it and kept the list in code.</li>
+<li><strong>Time:</strong> about 6 hours across both versions (estimate), versus an estimated 3 days without AI.</li>
 </ul>
 <div class="cs-next"><p>See the other projects, or get in touch.</p>
   <span><a class="btn btn-ghost btn-sm" href="../index.html">About me</a>

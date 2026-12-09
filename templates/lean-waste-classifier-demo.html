@@ -1,31 +1,38 @@
 <section class="cs-hero dark"><div class="wrap">
   <a class="back" href="lean-waste-classifier.html">← Case study</a>
   <p class="eyebrow" style="margin-top:22px">Instant demo · Project 04</p>
-  <h1>Lean Waste Classifier</h1>
-  <p class="tagline">Every step of an invented process map has a first-draft waste label. You're the expert: check the flagged ones, override anything you disagree with, and watch the summary and override log update.</p>
-  <div class="scenarios" id="maps" role="group" aria-label="Example process maps"></div>
+  <h1>Lean Waste Analyzer</h1>
+  <p class="tagline">Current state → waste → future state. You're the Lean expert: override any waste label, then accept or reject each proposed change and watch the future-state flow build.</p>
+  <div class="scenarios" id="examples" role="group" aria-label="Example processes"></div>
+  <p class="scenario-note" id="ex-note"></p>
   <p class="demo-disclaimer">Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
 </div></section>
 
 <section class="demo"><div class="wrap">
-  <div class="lw-grid">
-    <div>
-      <div class="lw-bar panel" id="flag-note"></div>
-      <div id="steps"></div>
-    </div>
-    <aside class="lw-side">
-      <div class="panel">
-        <div class="lw-stats">
-          <div><span class="m-label">Value-adding</span><span class="lw-num" id="va"></span></div>
-          <div><span class="m-label">Overrides</span><span class="lw-num" id="ov"></span></div>
-        </div>
-        <h3>Waste by type</h3>
-        <div id="bars"></div>
-        <p class="hint">Counts use your labels, not the AI's.</p>
-      </div>
-      <div class="panel"><h3>Override log</h3><div id="log"><p class="hint">No overrides yet. Change a label to record one.</p></div></div>
-    </aside>
+  <h2 class="la-h">1 · Current state</h2>
+  <div id="source"></div>
+  <div class="la-legend" id="legend"></div>
+  <div class="panel la-flow" id="flow-current"></div>
+
+  <h2 class="la-h">2 · Waste analysis</h2>
+  <p class="hint" id="flag-note"></p>
+  <div class="panel la-table-wrap"><table class="la-table">
+    <thead><tr><th>#</th><th>Step</th><th>Role</th><th>Waste (change to override)</th><th>Confidence</th></tr></thead>
+    <tbody id="labels"></tbody></table></div>
+
+  <h2 class="la-h">3 · Future state</h2>
+  <p class="la-summary" id="summary"></p>
+  <div id="guard"></div>
+  <p class="hint">Each change names the waste it removes. Undecided changes leave the current step as it is. This saved proposal was based on the AI's labels; the live app uses your overrides.</p>
+  <div id="changes"></div>
+  <div class="panel ar-score">
+    <div><span class="m-label">Steps</span><span class="ar-big" id="m-steps"></span></div>
+    <div><span class="m-label">Hand-offs between people</span><span class="ar-big" id="m-hand"></span></div>
+    <div><span class="m-label">Changes accepted</span><span class="ar-dec" id="m-acc"></span></div>
   </div>
-  <p class="foot-note">Saved result from prompt v2 (Claude Haiku); no AI calls on this page. <a href="https://lean-waste-classifier.streamlit.app/">Classify your own steps live →</a></p>
+  <div class="la-legend"><span style="background:#BFD7FF">Changed</span><span style="background:#2EC4B6">New</span><span style="background:#E8ECF6">Unchanged</span></div>
+  <div class="panel la-flow" id="flow-future"></div>
+  <p class="foot-note">Saved results from the pipeline (Claude Haiku); no AI calls on this page. <a href="https://lean-waste-classifier.streamlit.app/">Analyze your own process live, including uploads →</a></p>
 </div></section>
+<script src="../assets/mermaid.min.js"></script>
 <script src="../assets/lean-waste-classifier/demo.js"></script>
