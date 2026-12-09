@@ -6,39 +6,53 @@
   const ACT = { keep: "Keep", remove: "Remove", simplify: "Simplify", automate: "Automate", combine: "Combine", move: "Move to another role" };
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  let data, ex, labels = {}, dec = {}, renderSeq = 0;
-  mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "base", flowchart: { htmlLabels: true, wrappingWidth: 400 } });
+  let data, ex, labels = {}, dec = {};
 
-  // ---- same logic as process.py ----
-  function q(s, width = 30, limit = 95) {
-    s = s.length > limit ? s.slice(0, limit).replace(/\s+\S*$/, "") + "…" : s;
+  // ---- horizontal swimlane, same layout as process.py swimlane_svg() ----
+  const x = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function wrap(t, width, max) {
     const out = []; let line = "";
-    s.replace(/"/g, "'").replace(/#/g, "no.").split(/\s+/).forEach((w) => {
-      if (line && line.length + w.length > width) { out.push(line); line = w; } else line = (line + " " + w).trim();
-    });
-    out.push(line); return out.join("<br/>");
+    t.split(/\s+/).forEach((w) => { if (line && line.length + 1 + w.length > width) { out.push(line); line = w; } else line = (line + " " + w).trim(); });
+    out.push(line);
+    if (out.length > max) { out.length = max; out[max - 1] = out[max - 1].slice(0, width - 1).trim() + "…"; }
+    return out;
   }
-  function mermaidCode(seq, labs, future) {
-    const L = ["flowchart TD"], roles = [...new Set(seq.map((s) => s.role || "Unassigned"))];
-    roles.forEach((r, ri) => {
-      L.push(`  subgraph L${ri}["${q(r, 40)}"]`);
-      seq.forEach((s, i) => {
-        if ((s.role || "Unassigned") !== r) return;
-        const t = q(`${s.n ?? i + 1}. ${s.text}`);
-        L.push(s.kind === "decision" ? `    s${i}{{"${t}"}}` : `    s${i}["${t}"]`);
-      });
-      L.push("  end");
+  function swimlane(seq, labs, future) {
+    const LL = 150, PAD = 18, COL = 170, BW = 146, BH = 86, LH = 134;
+    const roles = [...new Set(seq.map((s) => s.role || "Unassigned"))];
+    const W = LL + PAD * 2 + COL * seq.length - (COL - BW), H = LH * roles.length;
+    const o = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Figtree, Helvetica, Arial, sans-serif" role="img" aria-label="Swimlane process map">`,
+      `<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8492B8"/></marker></defs>`,
+      `<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="12" fill="#fff" stroke="#E3E8F2"/>`];
+    roles.forEach((r, i) => {
+      const y = i * LH;
+      if (i % 2) o.push(`<rect x="1" y="${y}" width="${W - 2}" height="${LH}" fill="#F7F9FD"/>`);
+      if (i) o.push(`<line x1="1" y1="${y}" x2="${W - 1}" y2="${y}" stroke="#E3E8F2"/>`);
+      const ls = wrap(r.toUpperCase(), 17, 3);
+      ls.forEach((ln, k) => o.push(`<text x="14" y="${y + LH / 2 + 4 + (k - 0.5 * (ls.length - 1)) * 14}" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1" fill="#2F66E6">${x(ln)}</text>`));
     });
-    seq.slice(1).forEach((_, i) => L.push(`  s${i} --> s${i + 1}`));
-    Object.entries(COLORS).forEach(([w, c]) => L.push(`  classDef ${w.replace(/[ -]/g, "")} fill:${c},stroke:#081026,color:#081026`));
-    L.push("  classDef kept fill:#E8ECF6,stroke:#8492B8,color:#081026", "  classDef changed fill:#BFD7FF,stroke:#2F66E6,color:#081026",
-      "  classDef added fill:#2EC4B6,stroke:#1A8F86,color:#081026");
+    o.push(`<line x1="${LL}" y1="1" x2="${LL}" y2="${H - 1}" stroke="#E3E8F2"/>`);
+    const pos = seq.map((s, i) => [LL + PAD + i * COL, roles.indexOf(s.role || "Unassigned") * LH + (LH - BH) / 2 - 8]);
+    for (let i = 0; i < seq.length - 1; i++) {
+      const [x1, y1] = pos[i], [x2, y2] = pos[i + 1], a = [x1 + BW, y1 + BH / 2], b = [x2, y2 + BH / 2];
+      if (a[1] === b[1]) o.push(`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0] - 1}" y2="${b[1]}" stroke="#8492B8" stroke-width="1.4" marker-end="url(#arr)"/>`);
+      else { const xm = a[0] + (COL - BW) / 2; o.push(`<path d="M${a[0]},${a[1]} H${xm} V${b[1]} H${b[0] - 1}" fill="none" stroke="#8492B8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr)"/>`); }
+    }
     seq.forEach((s, i) => {
-      const cls = future ? ({ kept: "kept", new: "added" }[s.status] || "changed") : (labs[s.n] || "").replace(/[ -]/g, "");
-      if (cls) L.push(`  class s${i} ${cls}`);
+      const [bx, by] = pos[i];
+      let fill, note, nc = "#5B6785";
+      if (future) { const st = s.status || "kept"; fill = { kept: "#E8ECF6", new: "#2EC4B6" }[st] || "#BFD7FF"; note = { kept: "", new: "new step" }[st] ?? st; }
+      else { const lab = labs[s.n] || ""; fill = COLORS[lab] || "#fff"; note = lab; if (lab === "Waiting") nc = "#B7791F"; }
+      if (s.kind === "decision") { const c = 12; o.push(`<polygon points="${bx + c},${by} ${bx + BW - c},${by} ${bx + BW},${by + BH / 2} ${bx + BW - c},${by + BH} ${bx + c},${by + BH} ${bx},${by + BH / 2}" fill="${fill}" stroke="#5B6785"/>`); }
+      else o.push(`<rect x="${bx}" y="${by}" width="${BW}" height="${BH}" rx="8" fill="${fill}" stroke="#5B6785"/>`);
+      const ls = wrap(`${future ? i + 1 : s.n}. ${s.text}`, s.kind === "decision" ? 19 : 23, 5), top = by + BH / 2 - (ls.length - 1) * 7 + 4;
+      o.push(`<text text-anchor="middle" font-size="11.5" fill="#081026">${ls.map((ln, k) => `<tspan x="${bx + BW / 2}" y="${top + k * 14}">${x(ln)}</tspan>`).join("")}</text>`);
+      if (note) o.push(`<text x="${bx + BW / 2}" y="${by + BH + 15}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="${nc}">${x(note)}</text>`);
     });
-    return L.join("\n");
+    o.push("</svg>");
+    return o.join("");
   }
+
   function applyChanges(steps, p) {
     const ch = Object.fromEntries(p.changes.map((c) => [c.n, c])), merged = {};
     p.changes.forEach((c) => { if (dec["c" + c.n] === "accept" && c.action === "combine" && c.combine_with) merged[c.combine_with] = c; });
@@ -58,11 +72,7 @@
   }
   const handoffs = (seq) => { const r = seq.map((s) => s.role || "").filter((x) => x.toLowerCase() !== "system"); return r.slice(1).filter((x, i) => x !== r[i]).length; };
 
-  async function draw(el, code) {
-    const id = "m" + (++renderSeq);
-    try { const { svg } = await mermaid.render(id, code); $(el).innerHTML = svg; }
-    catch (e) { $(el).innerHTML = `<p class="hint">Diagram could not be drawn.</p>`; }
-  }
+  function draw(el, svg) { $(el).innerHTML = svg; }
 
   function renderLabels() {
     const lab = Object.fromEntries(ex.labels.map((l) => [l.n, l]));
@@ -76,7 +86,7 @@
           ${over ? `<div class="lw-over">overridden · AI: ${esc(l.label)}</div>` : `<div class="lw-ru">runner-up: ${esc(l.runner_up)}</div>`}</td>
         <td>${esc(l.confidence)} ${l.confidence !== "high" ? '<span class="lw-flag">check</span>' : ""}</td></tr>`;
     }).join("");
-    draw("flow-current", mermaidCode(ex.steps, labels, false));
+    draw("flow-current", swimlane(ex.steps, labels, false));
   }
 
   function renderFuture() {
@@ -102,7 +112,7 @@
     $("m-steps").innerHTML = `${ex.steps.length} → ${fut.length}`;
     $("m-hand").innerHTML = `${handoffs(ex.steps)} → ${handoffs(fut)}`;
     $("m-acc").textContent = `${acc} of ${cards.length}`;
-    draw("flow-future", mermaidCode(fut, {}, true));
+    draw("flow-future", swimlane(fut, {}, true));
   }
 
   function pick(id) {

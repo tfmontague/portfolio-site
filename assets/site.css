@@ -406,3 +406,5 @@ table.data td.pos { color: var(--teal-ink); }
 .la-chip{font-size:12px;padding:1px 7px;border-radius:4px;color:#081026}
 #changes{margin-bottom:16px}
 @media (max-width:700px){.la-table th:nth-child(3),.la-table td:nth-child(3){display:none}}
+.la-flow{text-align:left;padding:0}
+.la-flow svg{max-width:none;display:block}
