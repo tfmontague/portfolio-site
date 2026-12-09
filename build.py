@@ -87,10 +87,10 @@ def page(title, body, active="", depth=0, extra_head="", description=None):
 <header class="nav"><div class="wrap">
   <a class="brand" href="{up}index.html"><span class="brand-mark">TM</span>Topaz Montague</a>
   <nav class="nav-links">
-    {nav_link("work", "index.html#work", "Work", "hide-xs")}
-    {nav_link("about", "about.html", "About")}
-    <a class="hide-sm" href="{LINKEDIN}">LinkedIn</a>
-    <a class="btn btn-primary btn-sm" href="{up}{RESUME}">Resume</a>
+    {nav_link("about", "index.html", "About")}
+    {nav_link("work", "projects.html", "Projects")}
+    <a class="hide-xs" href="{LINKEDIN}" aria-label="LinkedIn">LinkedIn</a>
+    <a class="btn btn-primary btn-sm hide-xs" href="{up}{RESUME}">Resume</a>
   </nav>
 </div></header>
 <main>
@@ -128,36 +128,16 @@ def card(p, live):
 </div>"""
 
 
-def phases_html():
-    out = []
-    for i, ph in enumerate(PHASES):
-        out.append(f'<li{" class=\"loop\"" if ph == "Iterate" else ""}>{ph}</li>')
-        if i < len(PHASES) - 1:
-            out.append('<li class="arrow" aria-hidden="true">→</li>')
-    return f'<ul class="phases" aria-label="Product lifecycle">{"".join(out)}</ul>'
-
-
-def build_index(available):
+def build_projects(available):
     cards = "\n".join(card(p, p["slug"] in available) for p in PROJECTS)
-    body = f"""<section class="hero dark"><div class="wrap">
-  <p class="eyebrow">AI Product Management Portfolio · PMI-CPMAI</p>
-  <h1>Five AI products, from <span class="grad-text">problem to iteration</span>.</h1>
-  <p class="lede">I lead implementation, PMO and optimization for healthcare workforce technology. These projects show how I find where AI earns its place, define it precisely, build it, measure it honestly, and improve it.</p>
-  <div class="hero-actions">
-    <a class="btn btn-primary" href="#work">See the work →</a>
-    <a class="btn btn-ghost" href="about.html">About me</a>
-  </div>
-  {phases_html()}
-  <p class="phases-note">Every project follows the same six phases. Iterate loops back to Discover &amp; Define, and each case study shows at least one real iteration.</p>
-</div></section>
-<section class="light" id="work"><div class="wrap">
-  <p class="eyebrow">Work</p>
-  <h2 class="section-title">Five projects, one method</h2>
+    body = f"""<section class="projects-page dark"><div class="wrap">
+  <h1>Projects</h1>
+  <p class="lede">Five AI projects. Each has a short case study, a demo you can try and the code.</p>
   <div class="grid">
 {cards}
   </div>
 </div></section>"""
-    (ROOT / "index.html").write_text(page("Topaz Montague | AI Product Management Portfolio", body, "work"))
+    (ROOT / "projects.html").write_text(page("Projects | Topaz Montague", body, "work"))
 
 
 def _md_to_html(src, slug):
@@ -203,7 +183,7 @@ def build_case_study(slug):
     else:
         demo_btn = ""
     body = f"""<section class="cs-hero dark"><div class="wrap narrow">
-  <a class="back" href="../index.html#work">← All projects</a>
+  <a class="back" href="../projects.html">← All projects</a>
   <p class="eyebrow" style="margin-top:22px">Project {p["num"]} · {p["technique"]}</p>
   <h1>{title}</h1>
   <p class="tagline">{tagline}</p>
@@ -215,8 +195,8 @@ def build_case_study(slug):
 <article><div class="wrap narrow">
 {h}
 <div class="cs-next"><p>See the other projects, or get in touch.</p>
-  <span><a class="btn btn-ghost btn-sm" href="../index.html#work">All projects</a>
-  <a class="btn btn-primary btn-sm" href="../about.html">About me</a></span></div>
+  <span><a class="btn btn-ghost btn-sm" href="../index.html">About me</a>
+  <a class="btn btn-primary btn-sm" href="../projects.html">All projects</a></span></div>
 </div></article>"""
     out = ROOT / "projects" / f"{slug}.html"
     out.parent.mkdir(exist_ok=True)
@@ -239,82 +219,45 @@ def build_about():
   <div class="about-grid">
     <div class="headshot"><img src="assets/headshot.jpg" alt="Topaz Montague" width="240" height="240"></div>
     <div>
-      <p class="eyebrow">About</p>
-      <h1>Topaz Montague</h1>
-      <p class="creds-line">PMI-CPMAI · PMP · LSSBB · MS · MBA</p>
-      <p class="lede">AI product leader with 20+ years in healthcare and SaaS. I direct implementation and optimization for healthcare workforce technology, and I use AI every day to discover, define and ship better products.</p>
+      <h1>About me</h1>
+      <p class="lede">I'm Topaz. I'm passionate about AI and data, and I love turning them into products people actually use.</p>
+      <p class="lede">I've spent my career where healthcare, technology and operations meet: clinical labs, blood services, and now healthcare workforce technology, where I lead implementation and optimization. The projects here are things I built to explore how AI can make that work better.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="{RESUME}">Download resume</a>
+        <a class="btn btn-primary" href="projects.html">View projects →</a>
+        <a class="btn btn-ghost" href="{RESUME}">Resume</a>
         <a class="btn btn-ghost" href="{LINKEDIN}">LinkedIn</a>
-        <a class="btn btn-ghost" href="mailto:{EMAIL}">Email me</a>
       </div>
     </div>
   </div>
 </div></section>
 
-<section class="light"><div class="wrap">
-  <p class="eyebrow">Certified in managing AI</p>
-  <h2 class="section-title">Credentials</h2>
+<section class="light creds"><div class="wrap">
   <div class="badge-grid">
     <a class="badge featured" href="{CPMAI}">
       <span class="abbr">PMI-CPMAI™</span>
-      <span class="full">Certified Professional in Managing AI, Project Management Institute. The CPMAI method takes AI use cases from business understanding through data, model development, evaluation and operationalization. It is the backbone of the six-phase lifecycle every project in this portfolio follows.</span>
-      <span class="meta">Earned 2026 · Verify on Credly ↗</span>
+      <span class="full">Certified Professional in Managing AI · Project Management Institute</span>
+      <span class="meta">Verify on Credly ↗</span>
     </a>
     <a class="badge" href="{PMP}">
       <span class="abbr">PMP</span>
-      <span class="full">Project Management Professional, Project Management Institute</span>
-      <span class="meta">Since 2011 · Verify on Credly ↗</span>
+      <span class="full">Project Management Professional · PMI</span>
+      <span class="meta">Verify on Credly ↗</span>
     </a>
-    <div class="badge">
-      <span class="abbr">LSSBB</span>
-      <span class="full">Lean Six Sigma Black Belt</span>
-      <span class="meta">Since 2014</span>
-    </div>
-    <div class="badge">
-      <span class="abbr">DAP</span>
-      <span class="full">Data Analytics Professional</span>
-      <span class="meta">Since 2022</span>
-    </div>
-  </div>
-</div></section>
-
-<section class="light" style="padding-top:0"><div class="wrap">
-  <p class="eyebrow">What I bring</p>
-  <h2 class="section-title">From the voice of the customer to measurable AI adoption</h2>
-  <div class="two-col">
-    <div class="panel">
-      <h3>Product and AI practice</h3>
-      <ul>
-        <li>Built and led a Product &amp; Project Management department: discovery, roadmaps and delivery standards.</li>
-        <li>Run discovery with healthcare administrators, staffing agencies and clinical stakeholders, and turn workflow pain points into requirements.</li>
-        <li>Use LLMs and agentic tools daily for discovery synthesis, product briefs, acceptance criteria, data analysis and prototyping.</li>
-        <li>Apply PMI-CPMAI methods to move AI use cases from idea to measurable, responsible adoption.</li>
-      </ul>
-    </div>
-    <div class="panel">
-      <h3>Rigor and domain</h3>
-      <ul>
-        <li>Built an optimization program on a modified DMAIC framework that baselines performance and measures adoption and impact.</li>
-        <li>Designed portfolio management with value-based prioritization across an implementation portfolio.</li>
-        <li>Led healthcare technology in FDA, AABB and CLIA-regulated settings.</li>
-        <li>MS in Data Science &amp; Analytics; MBA in Project Management; US Air Force veteran.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="panel"><span class="stat grad-text">20+</span><p>years in healthcare and SaaS</p></div>
-    <div class="panel"><span class="stat grad-text">24%</span><p>fewer client escalations through structured stakeholder discovery</p></div>
-    <div class="panel"><span class="stat grad-text">17%</span><p>faster project delivery after championing Agile adoption</p></div>
+    <div class="badge"><span class="abbr">LSSBB</span><span class="full">Lean Six Sigma Black Belt</span></div>
+    <div class="badge"><span class="abbr">DAP</span><span class="full">Data Analytics Professional</span></div>
   </div>
 </div></section>"""
-    (ROOT / "about.html").write_text(page("About | Topaz Montague, PMI-CPMAI", body, "about",
-                                          description="Topaz Montague, PMI-CPMAI: AI product leader with 20+ years in healthcare and SaaS."))
+    (ROOT / "index.html").write_text(page("Topaz Montague", body, "about",
+        description="Topaz Montague, PMI-CPMAI: passionate about AI and data, and turning them into products people use."))
+    # keep the old About link working
+    (ROOT / "about.html").write_text(
+        '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=index.html">'
+        '<link rel="canonical" href="index.html"><title>Topaz Montague</title><a href="index.html">Topaz Montague</a>')
 
 
 if __name__ == "__main__":
     available = {p.stem for p in (ROOT / "content").glob("*.md")}
-    build_index(available)
+    build_projects(available)
     for slug in sorted(available):
         build_case_study(slug)
     for t in sorted((ROOT / "templates").glob("*-demo.html")):

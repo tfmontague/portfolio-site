@@ -271,3 +271,17 @@ table.data td.pos { color: var(--teal-ink); }
   #controls:not(.collapsed) .controls-body { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-light); }
   #controls { padding: 16px 18px; }
 }
+
+/* minimal structure: About landing + Projects page */
+.about-hero { padding: 96px 0 88px; }
+.about-hero h1 { margin: 0 0 18px; }
+.about-hero .lede { margin: 0 0 14px; max-width: 58ch; }
+.about-hero .hero-actions { margin-top: 26px; }
+.creds { padding: 56px 0 72px; }
+.projects-page { padding: 72px 0 96px; min-height: calc(100vh - 66px - 90px); }
+.projects-page h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); color: var(--paper); margin: 14px 0 10px; }
+.projects-page .lede { margin: 0 0 36px; }
+.projects-page .card { border-color: var(--navy-700); }
+.projects-page .card p { color: var(--ink-2); }
+.badge-grid { grid-template-columns: repeat(3, 1fr); }
+.card h3, .projects-page .card h3 { color: var(--ink); }
