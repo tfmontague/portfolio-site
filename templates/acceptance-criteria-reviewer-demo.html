@@ -1,0 +1,30 @@
+<section class="cs-hero dark"><div class="wrap">
+  <a class="back" href="acceptance-criteria-reviewer.html">← Case study</a>
+  <p class="eyebrow" style="margin-top:22px">Instant demo · Project 03</p>
+  <h1>Acceptance Criteria Reviewer</h1>
+  <p class="tagline">These stories were written by a person, with deliberate flaws. The reviewer flagged problems and suggested fixes. You decide: accept or reject each one and watch the score and the revised stories change.</p>
+  <div class="scenarios" id="sets" role="group" aria-label="Example story sets"></div>
+  <p class="scenario-note" id="set-note"></p>
+  <p class="demo-disclaimer">Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
+</div></section>
+
+<section class="demo"><div class="wrap">
+  <div class="panel ar-score">
+    <div><span class="m-label">Quality score</span><span class="ar-big" id="score-before"></span></div>
+    <div class="ar-arrow" aria-hidden="true">→</div>
+    <div><span class="m-label">After your accepted fixes</span><span class="ar-big" id="score-after"></span></div>
+    <div><span class="m-label">Your decisions</span><span class="ar-dec" id="decisions"></span></div>
+    <div class="ar-actions">
+      <button type="button" class="ar-reset" id="reset">Reset decisions</button>
+    </div>
+  </div>
+  <p class="hint">Score: 100 per story, minus 25, 12 or 5 for each open high, medium or low finding; averaged across stories.</p>
+  <div class="ar-tabs seg" role="tablist">
+    <input type="radio" name="view" id="view-review" checked><label for="view-review">Review</label>
+    <input type="radio" name="view" id="view-revised"><label for="view-revised">Revised stories</label>
+  </div>
+  <div id="review"></div>
+  <div id="revised" hidden></div>
+  <p class="foot-note">Saved review from prompt v2 (Claude Haiku); no AI calls on this page. <a href="https://acceptance-criteria-reviewer.streamlit.app/">Review your own stories live →</a></p>
+</div></section>
+<script src="../assets/acceptance-criteria-reviewer/demo.js"></script>

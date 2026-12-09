@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acceptance Criteria Reviewer | Topaz Montague</title>
+<meta name="description" content="Reviews human-written user stories against a quality rubric and suggests fixes the author accepts or rejects.">
+<meta property="og:title" content="Acceptance Criteria Reviewer | Topaz Montague">
+<meta property="og:description" content="Reviews human-written user stories against a quality rubric and suggests fixes the author accepts or rejects.">
+<meta name="theme-color" content="#0B1430">
+
+<link rel="stylesheet" href="../assets/site.css?v=6167c64a">
+<script src="../assets/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="brand-mark">TM</span>Topaz Montague</a>
+  <nav class="nav-links">
+    <a href="../index.html">About</a>
+    <a href="../projects.html" class="active">Projects</a>
+    <a class="hide-xs" href="https://www.linkedin.com/in/topaz-montague/" aria-label="LinkedIn">LinkedIn</a>
+    <a class="btn btn-primary btn-sm hide-xs" href="../assets/Topaz-Montague-Resume.pdf">Resume</a>
+  </nav>
+</div></header>
+<main>
+<section class="cs-hero dark"><div class="wrap narrow">
+  <a class="back" href="../projects.html">← All projects</a>
+  <p class="eyebrow" style="margin-top:22px">Project 03 · LLM rubric evaluation, human decisions</p>
+  <h1>Acceptance Criteria Reviewer</h1>
+  <p class="tagline">You write the stories; it finds what a tester couldn't test, and you decide what to change.</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="acceptance-criteria-reviewer-demo.html">Try it instantly →</a>
+    <a class="btn btn-ghost" href="https://github.com/tfmontague/acceptance-criteria-reviewer/blob/main/docs/prd.md">Read the PRD</a>
+    <a class="btn btn-ghost" href="https://github.com/tfmontague/acceptance-criteria-reviewer">Code</a>
+  </div>
+</div></section>
+<article><div class="wrap narrow">
+
+<table>
+
+<tbody>
+<tr>
+<td><strong>Role</strong></td>
+<td>Product manager (solo build with AI assistance)</td>
+</tr>
+<tr>
+<td><strong>Timeline</strong></td>
+<td>December 2026, about half a day</td>
+</tr>
+<tr>
+<td><strong>AI technique</strong></td>
+<td>LLM evaluation against a quality rubric, with human decisions</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Claude Haiku 5.5 (reviewer), Python, Streamlit</td>
+</tr>
+<tr>
+<td><strong>Links</strong></td>
+<td><a href="https://acceptance-criteria-reviewer.streamlit.app/">Demo</a> · <a href="https://github.com/tfmontague/acceptance-criteria-reviewer/blob/main/docs/prd.md">PRD</a> · <a href="https://github.com/tfmontague/acceptance-criteria-reviewer">Code</a></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
+</blockquote>
+<h2>Summary</h2>
+<ul>
+<li><strong>Problem:</strong> criteria like "the dashboard loads fast" pass refinement because everyone reads their own meaning into them, and engineers find the gap mid-sprint.</li>
+<li><strong>Solution:</strong> a reviewer, not a generator. It checks human-written stories against a five-part rubric, quotes the phrase at fault and suggests a rewrite; the author accepts or rejects each one.</li>
+<li><strong>Result (evaluation on invented story sets):</strong> v1 caught 21 of 22 planted flaws but raised 6 false alarms on 3 well-written stories. v2 cut false alarms to 1 (3 on the held-out sets, from 7) for one more missed flaw.</li>
+</ul>
+<h2>Discover &amp; Define</h2>
+<h3>Problem and opportunity</h3>
+<p>Acceptance criteria are where a product team's intent becomes something a tester can check. When a criterion says "handles opt-outs appropriately", the engineer decides what "appropriately" means, usually mid-sprint and often differently from the product manager. Today the check is a careful reviewer in refinement, and how careful depends on the meeting.</p>
+<p>A word list would catch "fast" and "easy". It would miss "The payment should be correct", which contains no banned word but is still untestable, and it can't tell that an expense rejection with no reason is a missing edge case. That context is what the model adds.</p>
+<h3>Discovery</h3>
+<p><strong>Method:</strong> simulated, drawn from my experience delivering software projects. I wrote three personas and five invented story sets for generic products (clinic appointment reminders, expense approval, library holds, pharmacy refills, parking permits).</p>
+<p><strong>Personas:</strong> Priya, a product manager who can't see her own ambiguity; Marcus, a QA lead who finds untestable criteria at test time; Lena, an engineering lead tired of edge cases decided ad hoc.</p>
+<p><strong>Insights:</strong></p>
+<ol>
+<li>The flaws cluster in five patterns: vague words, no pass/fail outcome, missing edge cases, no Given/When/Then structure, oversized stories. These became the rubric.</li>
+<li>Authors resist tools that write for them, because the story is their thinking. This set the positioning.</li>
+<li>A reviewer that nitpicks gets ignored. This one came from the v1 evaluation (see Iterate), and it became the main design constraint.</li>
+</ol>
+<p><strong>What changed the first idea:</strong> the first version of this idea was an AI that drafts stories from a feature brief. I dropped it: it removes the thinking a product manager is accountable for, and generated criteria tend to be generic. Reviewing keeps the author in charge and still saves the time.</p>
+<h3>Goals and success criteria</h3>
+<p><strong>Problem statement:</strong> story authors need a fast, low-noise check that their acceptance criteria are testable before refinement.</p>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Catch what a careful reviewer would</td>
+<td>Planted-flaw recall ≥ 85% on held-out sets</td>
+</tr>
+<tr>
+<td>Don't waste the author's time</td>
+<td>≤ 1 high/medium false alarm per clean story</td>
+</tr>
+<tr>
+<td>Keep the author in control</td>
+<td>100% of changes accepted by the author; accept rate above 50% in a pilot</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Out of scope:</strong> writing stories, estimating, backlog tool integration.</p>
+<h2>Decide</h2>
+<h3>Options and decision</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Effort</th>
+<th>Risk</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checklist and word list (no AI)</td>
+<td>Medium</td>
+<td>Low</td>
+<td>Misses context</td>
+<td>Rejected; the words became rubric examples</td>
+</tr>
+<tr>
+<td>AI writes the stories</td>
+<td>High apparent speed</td>
+<td>Medium</td>
+<td>Generic output; unclear ownership</td>
+<td>Rejected</td>
+</tr>
+<tr>
+<td><strong>AI reviewer with human decisions</strong></td>
+<td>High</td>
+<td>Medium</td>
+<td>Noise erodes trust</td>
+<td><strong>Chosen</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The deciding reason: the author stays accountable for the story, and the tool's job is to make their own work testable.</p>
+<h3>Requirements</h3>
+<ol>
+<li>Every finding names one rubric category and shows the exact phrase at fault, the issue and a suggested rewrite.</li>
+<li>Given a finding, it starts Undecided, and the revised set includes its rewrite only if the author chose Accept.</li>
+<li>The score is 100 per story minus 25/12/5 per open high/medium/low finding, so accepting a fix moves it immediately.</li>
+</ol>
+<p><strong>AI quality bar:</strong> ≥ 85% recall and ≤ 1 high/medium false alarm per clean story, on held-out sets. Full requirements in the <a href="https://github.com/tfmontague/acceptance-criteria-reviewer/blob/main/docs/prd.md">PRD</a>.</p>
+<h2>Develop</h2>
+<h3>Design</h3>
+<p>Flow: paste stories → Review → findings by story → Accept or Reject each → score updates → download revised stories (Markdown) and the review log (CSV).</p>
+<p><a href="../assets/acceptance-criteria-reviewer/review-overview.png"><img alt="Review of the clinic reminder set: score before and after, and the first finding" src="../assets/acceptance-criteria-reviewer/review-overview.png" /></a>
+<em>Each finding quotes the phrase at fault and suggests a testable rewrite. The projected score only moves when the author accepts.</em></p>
+<p><a href="../assets/acceptance-criteria-reviewer/review-decisions.png"><img alt="Accept and reject decisions on two stories" src="../assets/acceptance-criteria-reviewer/review-decisions.png" /></a>
+<em>A well-covered story (R-2) gets a single low-severity suggestion; a vague one (R-3) gets five findings. The author decides on each.</em></p>
+<p><strong>AI experience choices:</strong></p>
+<ul>
+<li>Severity is defined by consequence: high means a tester couldn't test it as written.</li>
+<li>Story-level fixes (split this story) are listed as to-dos rather than applied, because only the author can split a story.</li>
+<li>A clean story says so plainly: "No problems found."</li>
+</ul>
+<h3>Build</h3>
+<pre class="mermaid">flowchart LR
+  A[Author's stories] --&gt; B[Reviewer: Haiku, forced tool call]
+  B --&gt; C[Findings: category, severity, phrase, rewrite]
+  C --&gt; D[Author accepts or rejects]
+  D --&gt; E[Revised stories + review log]
+  F[Invented sets + answer key] --&gt; G[evaluate.py: rule-based scoring]
+  C --&gt; G
+</pre>
+<ul>
+<li><strong>Synthetic data:</strong> 18 invented stories with 32 planted flaws and 5 clean stories. The two held-out sets were written before the first prompt ran. Project 2 taught me that writing them after tuning hides overfitting.</li>
+<li><strong>Scoring without a judge model:</strong> a planted vague or untestable phrase counts as found when a finding quotes at least half its words; story-level flaws count when the category matches. This makes evaluation repeatable and cheap: about $0.04 per full run (estimate).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Run (evaluation results)</th>
+<th>Planted flaws found</th>
+<th>False alarms on clean stories</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1, original 3 sets</td>
+<td>21 of 22</td>
+<td>6 (3 stories)</td>
+</tr>
+<tr>
+<td>v2, original 3 sets</td>
+<td>20 of 22</td>
+<td>1 (3 stories)</td>
+</tr>
+<tr>
+<td>v1, 2 held-out sets</td>
+<td>10 of 10</td>
+<td>7 (2 stories)</td>
+</tr>
+<tr>
+<td>v2, 2 held-out sets</td>
+<td>9 of 10</td>
+<td>3 (2 stories)</td>
+</tr>
+</tbody>
+</table>
+<h2>Launch</h2>
+<p><strong>Pilot:</strong> authors on two scrum teams use it before refinement for four sprints. Gate to widen: accept rate above 50% and no rise in mid-sprint clarifications.</p>
+<p><strong>Customer pitch:</strong> "Find out what your tester can't test before the sprint starts." <strong>Main objection:</strong> "Will it rewrite my stories?" No: it suggests, and nothing changes until you accept.</p>
+<p><strong>Enablement:</strong> a 15-minute demo using the deliberately flawed sets, focused on rejecting suggestions as well as accepting them.</p>
+<h2>Measure</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Metric</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North star</td>
+<td>Stories sent back for clarification mid-sprint</td>
+<td>Down 40% in pilot</td>
+</tr>
+<tr>
+<td>Adoption</td>
+<td>Share of refined stories reviewed first</td>
+<td>60%</td>
+</tr>
+<tr>
+<td>AI quality</td>
+<td>Held-out recall / false alarms per clean story</td>
+<td>≥ 85% / ≤ 1 (v2: 90%, 1.5; evaluation)</td>
+</tr>
+<tr>
+<td>Guardrail</td>
+<td>Share of suggestions accepted</td>
+<td>Above 50%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Experiment:</strong> two pilot teams compared with two teams working as today, over four sprints. No real-world results yet; all numbers are evaluations on invented stories.</p>
+<h2>Responsible AI</h2>
+<ol>
+<li><strong>Noise</strong> wastes authors' time and teaches them to ignore findings. It is tracked as false alarms each release, plus the accept rate.</li>
+<li><strong>Over-reliance:</strong> "the AI passed it" is not a sign-off. A clean review is labeled as a check, and refinement still happens.</li>
+<li><strong>Changed intent:</strong> a rewrite can change what the author meant. Nothing is applied without Accept, and the CSV keeps every decision.</li>
+</ol>
+<p>Model card: see the Responsible AI Evaluation Kit.</p>
+<h2>Iterate</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>What changed</th>
+<th>Why (evidence)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1</td>
+<td>Rubric prompt</td>
+<td>Baseline</td>
+<td>21 of 22 found; 6 false alarms on clean stories ("lowercase replies aren't covered")</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>Severity defined by consequence; flag an edge case only if it changes what gets built; at most one low finding on a well-covered story</td>
+<td>v1's noise</td>
+<td>20 of 22, 1 false alarm; held-out 9 of 10, 3 false alarms (v1: 7)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Human spot check:</strong> of v2's 3 held-out false alarms, one (no criterion for accepting a parking-space offer) is a real gap I missed when writing the answer key. I kept the key unchanged so the versions stay comparable.</p>
+<p><strong>Next cycle:</strong> v2 is still above the false-alarm target on held-out sets (1.5 per clean story vs. ≤ 1). Next I'll test a two-pass review that drops findings below a confidence threshold, and check that accepted rewrites actually pass a second review.</p>
+<h2>Retrospective</h2>
+<p><strong>What worked:</strong> writing held-out sets first, and scoring with rules instead of a judge, which made each iteration take minutes.</p>
+<p><strong>What I'd change:</strong> run each version several times; one run per version can't separate real change from run-to-run variation.</p>
+<p><strong>Next iterations:</strong> a confidence threshold; re-reviewing accepted rewrites; team-specific rubric items.</p>
+<h2>How I used AI to build this</h2>
+<ul>
+<li><strong>Stages:</strong> Claude drafted the rubric, schema, story sets and scoring script; I chose the flaws, the positioning and the precision rule.</li>
+<li><strong>A prompt line that changed the results:</strong> "Before you flag a missing edge case, check whether the criteria already cover the main error and boundary cases. If they do, the story is well written." This took false alarms from 6 to 1 on the original sets.</li>
+<li><strong>Where I overrode AI:</strong> the first idea was a story generator. I reframed it as a reviewer, which also changed the success metric from output volume to precision.</li>
+<li><strong>Time:</strong> about 3 hours (estimate), versus an estimated 2 days without AI.</li>
+</ul>
+<div class="cs-next"><p>See the other projects, or get in touch.</p>
+  <span><a class="btn btn-ghost btn-sm" href="../index.html">About me</a>
+  <a class="btn btn-primary btn-sm" href="../projects.html">All projects</a></span></div>
+</div></article>
+</main>
+<footer><div class="wrap">
+  <span>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</span>
+  <span><a href="mailto:tmontague@lean6.org">tmontague@lean6.org</a> · <a href="https://www.linkedin.com/in/topaz-montague/">LinkedIn</a> · <a href="https://github.com/tfmontague">GitHub</a></span>
+</div></footer>
+</body>
+</html>
