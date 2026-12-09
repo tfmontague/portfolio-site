@@ -19,6 +19,7 @@ GH = "https://github.com/tfmontague"
 LINKEDIN = "https://www.linkedin.com/in/topaz-montague/"
 CPMAI = "https://www.credly.com/badges/a8628392-1d24-4c93-b459-cc3a0995add9"
 PMP = "https://www.credly.com/badges/248c0794-a16d-430a-bf4c-95d878c6ca70"
+GOOGLE_DA = "https://www.coursera.org/account/accomplishments/professional-cert/TPT5MZZRWQW4"
 RESUME = "assets/Topaz-Montague-Resume.pdf"
 EMAIL = "tmontague@lean6.org"
 DISCLAIMER = ("Independent portfolio project built with synthetic data. "
@@ -221,7 +222,7 @@ def build_about():
     <div>
       <h1>About me</h1>
       <p class="lede">I'm Topaz. I'm passionate about AI and data, and I love turning them into products people actually use.</p>
-      <p class="lede">I've spent my career where healthcare, technology and operations meet: clinical labs, blood services, and now healthcare workforce technology, where I lead implementation and optimization. The projects here are things I built to explore how AI can make that work better.</p>
+      <p class="lede">I've spent my career where healthcare, technology and operations meet: medical labs, biopharmaceutical manufacturing, and now healthcare workforce technology, where I lead implementation and optimization. The projects here are things I built to explore how AI can make that work better.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="projects.html">View projects →</a>
         <a class="btn btn-ghost" href="{RESUME}">Resume</a>
@@ -244,7 +245,13 @@ def build_about():
       <span class="meta">Verify on Credly ↗</span>
     </a>
     <div class="badge"><span class="abbr">LSSBB</span><span class="full">Lean Six Sigma Black Belt</span></div>
-    <div class="badge"><span class="abbr">DAP</span><span class="full">Data Analytics Professional</span></div>
+    <a class="badge" href="{GOOGLE_DA}">
+      <span class="abbr">Google DA</span>
+      <span class="full">Google Data Analytics Professional</span>
+      <span class="meta">Verify on Coursera ↗</span>
+    </a>
+    <div class="badge"><span class="abbr">MS</span><span class="full">Data Science &amp; Analytics</span></div>
+    <div class="badge"><span class="abbr">MBA</span><span class="full">Project Management</span></div>
   </div>
 </div></section>"""
     (ROOT / "index.html").write_text(page("Topaz Montague", body, "about",
