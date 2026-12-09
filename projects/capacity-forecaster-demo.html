@@ -9,7 +9,7 @@
 <meta property="og:description" content="Try it instantly: Forecasts go-live demand six months out and shows the staffing gap as a range, so leaders hire before the peak, not during it.">
 <meta name="theme-color" content="#0B1430">
 
-<link rel="stylesheet" href="../assets/site.css?v=eb769094">
+<link rel="stylesheet" href="../assets/site.css?v=ec92b700">
 
 </head>
 <body>
@@ -39,7 +39,12 @@
 </div></section>
 
 <section class="demo"><div class="wrap demo-grid">
-  <aside id="controls" class="panel">
+  <aside id="controls" class="panel collapsed">
+    <button type="button" id="controls-toggle" class="controls-toggle" aria-expanded="false" aria-controls="controls-body">
+      <span><strong>Adjust assumptions</strong><span id="controls-summary" class="controls-summary"></span></span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div id="controls-body" class="controls-body">
     <h3>Your team</h3>
     <div class="slider">
       <div class="slider-top"><span>Implementation consultants</span><output id="headcount-out"></output></div>
@@ -60,6 +65,7 @@
     <p class="hint">Busy month = the high end of the 80% range: short-staffed about 1 month in 10.</p>
     <h3>Work types</h3>
     <div id="type-inputs" class="chips"></div>
+    </div>
   </aside>
 
   <div id="results">
@@ -87,7 +93,7 @@
     <p class="hint foot-note">Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client. Runs in your browser; nothing is sent anywhere. · <a href="https://capacity-forecaster.streamlit.app/">Full Streamlit app</a> · <a href="https://github.com/tfmontague/capacity-forecaster">Code</a></p>
   </div>
 </div></section>
-<script src="../assets/capacity-forecaster/demo.js?v=4ba3419e"></script>
+<script src="../assets/capacity-forecaster/demo.js?v=51bf5e50"></script>
 
 </main>
 <footer><div class="wrap">

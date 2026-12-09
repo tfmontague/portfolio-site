@@ -14,7 +14,12 @@
 </div></section>
 
 <section class="demo"><div class="wrap demo-grid">
-  <aside id="controls" class="panel">
+  <aside id="controls" class="panel collapsed">
+    <button type="button" id="controls-toggle" class="controls-toggle" aria-expanded="false" aria-controls="controls-body">
+      <span><strong>Adjust assumptions</strong><span id="controls-summary" class="controls-summary"></span></span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div id="controls-body" class="controls-body">
     <h3>Your team</h3>
     <div class="slider">
       <div class="slider-top"><span>Implementation consultants</span><output id="headcount-out"></output></div>
@@ -35,6 +40,7 @@
     <p class="hint">Busy month = the high end of the 80% range: short-staffed about 1 month in 10.</p>
     <h3>Work types</h3>
     <div id="type-inputs" class="chips"></div>
+    </div>
   </aside>
 
   <div id="results">

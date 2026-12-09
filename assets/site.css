@@ -214,7 +214,6 @@ details.acc table { margin-top: 12px; }
 }
 table.data td:first-child { white-space: nowrap; }
 .brand { white-space: nowrap; }
-@media (max-width: 900px) { #results { order: -1; } }
 
 /* demo v2: scenarios, sliders, toggles, tooltip */
 .scenarios { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
@@ -259,3 +258,16 @@ table.data td.pos { color: var(--teal-ink); }
 #controls .panel, #controls { padding: 22px; }
 .tip[hidden] { display: none; }
 @media (max-width: 480px) { .nav-links .hide-xs { display: none; } .brand { font-size: 1.1rem; } .nav-links { gap: 14px; } }
+
+/* collapsible controls: phones only */
+.controls-toggle { display: none; }
+@media (max-width: 900px) {
+  .controls-toggle { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; background: none; border: 0; padding: 0; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+  .controls-toggle strong { display: block; font-family: var(--f-display); font-size: 1.1rem; }
+  .controls-summary { display: block; font-size: 13px; color: var(--mist-2); margin-top: 2px; }
+  .chev { font-size: 18px; color: var(--blue-ink); transition: transform .2s; }
+  #controls:not(.collapsed) .chev { transform: rotate(180deg); }
+  #controls.collapsed .controls-body { display: none; }
+  #controls:not(.collapsed) .controls-body { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-light); }
+  #controls { padding: 16px 18px; }
+}

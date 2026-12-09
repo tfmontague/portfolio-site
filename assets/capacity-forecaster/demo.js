@@ -112,6 +112,11 @@
       schedule();
     }));
     document.querySelectorAll("#scenarios button").forEach((b) => b.addEventListener("click", () => applyScenario(b.dataset.s)));
+    // On phones the controls start collapsed above the results.
+    $("controls-toggle").addEventListener("click", () => {
+      const open = $("controls").classList.toggle("collapsed") === false;
+      $("controls-toggle").setAttribute("aria-expanded", String(open));
+    });
   }
 
   let timer; function schedule() { clearTimeout(timer); timer = setTimeout(render, 60); }
@@ -133,6 +138,7 @@
     const inp = readInputs();
     $("headcount-out").textContent = inp.headcount;
     $("hpc-out").textContent = inp.hpc;
+    $("controls-summary").textContent = `${inp.headcount} consultants · ${inp.hpc} h/month · ${inp.planHigh ? "busy month" : "expected"} · ${inp.types.length} of ${D.model.types.length} work types`;
     if (!inp.types.length) { $("results").classList.add("empty"); $("empty-msg").hidden = false; return; }
     $("results").classList.remove("empty"); $("empty-msg").hidden = true;
     const rows = capacity(inp);
