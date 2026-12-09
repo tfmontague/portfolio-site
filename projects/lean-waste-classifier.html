@@ -8,8 +8,11 @@
 <meta property="og:title" content="Lean Waste Analyzer | Topaz Montague">
 <meta property="og:description" content="Turns a photo, PDF or list of a current-state process into a waste analysis and a future-state flow, with the Lean expert approving every change.">
 <meta name="theme-color" content="#0B1430">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 
-<link rel="stylesheet" href="../assets/site.css?v=999b9eae">
+<link rel="stylesheet" href="../assets/site.css?v=4ae1ec0e">
 <script src="../assets/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script>
 </head>
 <body>
@@ -33,9 +36,13 @@
     <a class="btn btn-ghost" href="https://github.com/tfmontague/lean-waste-classifier">Code</a>
   </div>
 </div></section>
-<article><div class="wrap narrow">
-
-<table>
+<section class="cs-overview"><div class="wrap">
+  <h2 class="ov-title">Case study overview</h2>
+  <div class="ov-grid">
+    <div class="ov-shots"><figure><a href="../assets/lean-waste-classifier/current-state.png"><img src="../assets/lean-waste-classifier/current-state.png" alt="The picture was an invented swimlane drawing. The app read 8 steps and 3 roles and redrew them as horizontal swimlanes: roles as rows, steps left to right, dashed lines for hand-offs, each step colored by its waste." loading="lazy"></a><figcaption>The picture was an invented swimlane drawing. The app read 8 steps and 3 roles and redrew them as horizontal swimlanes: roles as rows, steps left to right, dashed lines for hand-offs, each step colored by its waste.</figcaption></figure><figure><a href="../assets/lean-waste-classifier/waste-analysis.png"><img src="../assets/lean-waste-classifier/waste-analysis.png" alt="Each change names the waste it removes. The guardrail flags step 8, which is both automated and replaced by a new step, so the expert accepts only one." loading="lazy"></a><figcaption>Each change names the waste it removes. The guardrail flags step 8, which is both automated and replaced by a new step, so the expert accepts only one.</figcaption></figure></div>
+    <div class="ov-main">
+      <h3>Key details</h3>
+      <div class="ov-details"><table>
 
 <tbody>
 <tr>
@@ -56,19 +63,34 @@
 </tr>
 <tr>
 <td><strong>Links</strong></td>
-<td><a href="https://lean-waste-classifier.streamlit.app/">Demo</a> · <a href="https://github.com/tfmontague/lean-waste-classifier/blob/main/docs/prd.md">PRD</a> · <a href="https://github.com/tfmontague/lean-waste-classifier">Code</a></td>
+<td><a href="https://portfolio.lean6.org/projects/lean-waste-classifier-demo.html">Try it</a> · <a href="https://lean-waste-classifier.streamlit.app/">Live app</a> · <a href="https://github.com/tfmontague/lean-waste-classifier/blob/main/docs/prd.md">PRD</a> · <a href="https://github.com/tfmontague/lean-waste-classifier">Code</a> · <a href="https://github.com/tfmontague/lean-waste-classifier/blob/main/docs/case-study.md">Full case study</a></td>
 </tr>
 </tbody>
-</table>
-<blockquote>
-<p>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
-</blockquote>
-<h2>Summary</h2>
-<ul>
+</table></div>
+      <p class="ov-disclaimer">Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
+      <h3>Summary</h3>
+      <div class="ov-summary"><ul>
 <li><strong>Problem:</strong> in a Kaizen event, redrawing the current state and labeling each step's waste can take half the session, before anyone designs the future state.</li>
 <li><strong>Solution:</strong> paste steps or upload a document or picture of the map. The app draws the flow, labels the waste in every step and proposes a future state with each change tied to the waste it removes. The expert overrides labels and accepts or rejects every change.</li>
 <li><strong>Result (evaluation on invented processes):</strong> waste labels matched an answer key on about 19 of 20 held-out steps (3 runs). The full pipeline went from passing 1 of 7 inputs to 5 of 7, after moving step extraction from the model to code. No proposal removed a value-adding step.</li>
-</ul>
+</ul></div>
+    </div>
+    <div class="ov-road">
+      <h3>Roadmap highlights</h3>
+      <div class="ov-roadmap"><ul>
+<li><strong>Discover &amp; Define:</strong> Kaizen teams spend half a session redrawing and labeling the current state. The first version stopped at waste labels, but the team needs the future state.</li>
+<li><strong>Decide:</strong> Current state, waste and future state, with the expert deciding at each stage, beat labels alone and a fully automatic redesign.</li>
+<li><strong>Develop:</strong> Paste or upload text, a PDF or a picture: the app draws horizontal swimlanes, labels each step's waste and proposes changes tied to the waste they remove.</li>
+<li><strong>Launch:</strong> A one-quarter pilot preparing Kaizen events, gated on low extraction errors and an accept rate above 50%.</li>
+<li><strong>Measure:</strong> About 94% of held-out labels matched the answer key, 5 of 7 inputs passed every guardrail, and no value-adding step was ever removed (evaluation).</li>
+<li><strong>Iterate:</strong> Automated checks passed while the model was inventing steps; moving list handling from the model into code made extraction exact on 5 of 5 lists.</li>
+</ul></div>
+    </div>
+  </div>
+</div></section>
+<article><div class="wrap narrow">
+<p class="eyebrow full-cs">Full case study</p>
+
 <h2>Discover &amp; Define</h2>
 <h3>Problem and opportunity</h3>
 <p>Current-state maps reach a Kaizen event as whiteboard photos, SOP documents or lists in an email. The facilitator redraws the map, then the team goes step by step: is this waiting or inventory? Only after that does the session get to the future state, the part that changes anything. Teams new to Lean also confuse similar wastes, and future-state ideas often can't say which waste they remove.</p>

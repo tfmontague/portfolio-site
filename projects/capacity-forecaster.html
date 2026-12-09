@@ -8,8 +8,11 @@
 <meta property="og:title" content="Implementation Capacity Forecaster | Topaz Montague">
 <meta property="og:description" content="Forecasts go-live demand six months out and shows the staffing gap as a range, so leaders hire before the peak, not during it.">
 <meta name="theme-color" content="#0B1430">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 
-<link rel="stylesheet" href="../assets/site.css?v=999b9eae">
+<link rel="stylesheet" href="../assets/site.css?v=4ae1ec0e">
 <script src="../assets/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script>
 </head>
 <body>
@@ -33,9 +36,13 @@
     <a class="btn btn-ghost" href="https://github.com/tfmontague/capacity-forecaster">Code</a>
   </div>
 </div></section>
-<article><div class="wrap narrow">
-
-<table>
+<section class="cs-overview"><div class="wrap">
+  <h2 class="ov-title">Case study overview</h2>
+  <div class="ov-grid">
+    <div class="ov-shots"><figure><a href="../assets/capacity-forecaster/forecast-overview.png"><img src="../assets/capacity-forecaster/forecast-overview.png" alt="The recommendation comes first; the chart shows the forecast against the team line, with the 80% range shaded." loading="lazy"></a><figcaption>The recommendation comes first; the chart shows the forecast against the team line, with the 80% range shaded.</figcaption></figure><figure><a href="../assets/capacity-forecaster/explanation-and-accuracy.png"><img src="../assets/capacity-forecaster/explanation-and-accuracy.png" alt="Every forecast comes with its drivers and its track record, so Olivia can defend it and Marcus can challenge it." loading="lazy"></a><figcaption>Every forecast comes with its drivers and its track record, so Olivia can defend it and Marcus can challenge it.</figcaption></figure></div>
+    <div class="ov-main">
+      <h3>Key details</h3>
+      <div class="ov-details"><table>
 
 <tbody>
 <tr>
@@ -56,19 +63,34 @@
 </tr>
 <tr>
 <td><strong>Links</strong></td>
-<td><a href="https://capacity-forecaster.streamlit.app/">Try the demo</a> · <a href="https://github.com/tfmontague/capacity-forecaster/blob/main/docs/prd.md">PRD</a> · <a href="https://github.com/tfmontague/capacity-forecaster">Code</a></td>
+<td><a href="https://portfolio.lean6.org/projects/capacity-forecaster-demo.html">Try it</a> · <a href="https://capacity-forecaster.streamlit.app/">Live app</a> · <a href="https://github.com/tfmontague/capacity-forecaster/blob/main/docs/prd.md">PRD</a> · <a href="https://github.com/tfmontague/capacity-forecaster">Code</a> · <a href="https://github.com/tfmontague/capacity-forecaster/blob/main/docs/case-study.md">Full case study</a></td>
 </tr>
 </tbody>
-</table>
-<blockquote>
-<p>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
-</blockquote>
-<h2>Summary</h2>
-<ul>
+</table></div>
+      <p class="ov-disclaimer">Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
+      <h3>Summary</h3>
+      <div class="ov-summary"><ul>
 <li><strong>Problem:</strong> implementation teams staff from last year's spreadsheet. Go-lives bunch up in January and July, and leaders see the shortfall after dates are committed.</li>
 <li><strong>Solution:</strong> a forecast of consultant need for the next six months, shown as a range against the current team, with the reasons in plain language.</li>
 <li><strong>Result:</strong> on a rolling backtest the model cut error in consultant hours to 17.9%, against 19.3% for "same month last year". The bigger finding was that 11.5% of the error is pure randomness, which changed the product from a single number to range-based planning. <em>(Evaluation on synthetic data.)</em></li>
 </ul>
+</div>
+    </div>
+    <div class="ov-road">
+      <h3>Roadmap highlights</h3>
+      <div class="ov-roadmap"><ul>
+<li><strong>Discover &amp; Define:</strong> Leaders decide headcount in consultant hours, not go-live counts, and won't act on a number they can't explain. The goal: see a shortfall 8 weeks ahead and beat "same month last year".</li>
+<li><strong>Decide:</strong> Of four options, one calendar shared across work types won: the lowest error in hours, and a forecast that explains itself in two sentences.</li>
+<li><strong>Develop:</strong> A synthetic 4-year dataset, a Poisson model with an exact 80% range, and an app that leads with the recommendation and keeps every assumption editable.</li>
+<li><strong>Launch:</strong> A two-quarter pilot with 2 teams against 2 control teams, widened only if staffing accuracy improves by 15 points without more overtime.</li>
+<li><strong>Measure:</strong> Error in consultant hours fell to 17.9% against 19.3% for the baseline, and the 80% range held 84% of the time (evaluation on synthetic data).</li>
+<li><strong>Iterate:</strong> A first "win" vanished on a rolling backtest, and 11.5% of the error proved to be pure randomness, which turned the product from one number into range-based planning.</li>
+</ul></div>
+    </div>
+  </div>
+</div></section>
+<article><div class="wrap narrow">
+<p class="eyebrow full-cs">Full case study</p>
 
 <h2>Discover &amp; Define</h2>
 <h3>Problem and opportunity</h3>

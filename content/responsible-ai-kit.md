@@ -8,7 +8,7 @@
 | **Timeline** | December 2026, about half a day |
 | **AI technique** | Evaluation design, LLM-as-judge with human spot checks, model cards |
 | **Tools** | Python, Claude Haiku 5.5 and Sonnet 5.5, Claude Sheets |
-| **Links** | [Results](results.md) · [Model cards](model-cards/) · [Risk checklist](ai-risk-checklist.md) · [PRD](prd.md) · [Code](https://github.com/tfmontague/responsible-ai-kit) |
+| **Links** | [Results](results.md) · [Model cards](model-cards/) · [Risk checklist](ai-risk-checklist.md) · [PRD](prd.md) · [Code](https://github.com/tfmontague/responsible-ai-kit) · [Full case study](https://github.com/tfmontague/responsible-ai-kit/blob/main/docs/case-study.md) |
 
 > Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.
 
@@ -17,6 +17,15 @@
 - **Problem:** each product was judged on one evaluation run per version, and one used an AI judge no person had checked.
 - **Solution:** repeat every evaluation 3 times, test the judge for consistency and have a person check its verdicts, and document each product in a model card and a shared risk checklist.
 - **Result (evaluation on invented data):** repeating the runs changed two of my own conclusions. The Criteria Reviewer's improvement was real but smaller than reported, and the Lean Waste Analyzer's label "improvement" was noise. Both case studies were corrected.
+
+## Roadmap highlights
+
+- **Discover & Define:** Each product was judged on one evaluation run per version, and one relied on an AI judge nobody had checked.
+- **Decide:** Repeat runs, a judge consistency check, a human spot check, model cards and a checklist cost about $1 to $2 and beat trusting single runs.
+- **Develop:** A script reruns each evaluation 3 times; the outputs are a results page, four model cards and a reusable risk checklist.
+- **Launch:** The checklist becomes a gate at Decide and Launch for every AI feature, and repeat runs become part of every release.
+- **Measure:** All three LLM products now report ranges, and the judge changed 0 of 17 verdicts across 3 runs (evaluation).
+- **Iterate:** Repeat runs corrected two of my own claims: one gain was smaller than first reported, and another was noise.
 
 ## Discover & Define
 

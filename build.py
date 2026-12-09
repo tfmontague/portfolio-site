@@ -82,6 +82,9 @@ def page(title, body, active="", depth=0, extra_head="", description=None):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta name="theme-color" content="#0B1430">
+<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{up}assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 {FONTS}
 <link rel="stylesheet" href="{up}assets/site.css?v={v('assets/site.css')}">
 {extra_head}
@@ -112,16 +115,18 @@ def card(p, live):
     slug = p["slug"]
     title = f'<a href="projects/{slug}.html">{p["name"]}</a>' if live else p["name"]
     if live:
-        links = [f'<a href="projects/{slug}.html">Case study</a>']
+        links = []
         if (ROOT / "templates" / f"{slug}-demo.html").exists():
             links.append(f'<a href="projects/{slug}-demo.html">Try it</a>')
-        elif p["demo"]:
-            links.append(f'<a href="{p["demo"]}">Live demo</a>')
         elif slug == "responsible-ai-kit":
-            links += ['<a href="projects/kit-results.html">Results</a>',
-                      '<a href="projects/kit-model-cards.html">Model cards</a>']
-        links += [f'<a href="{GH}/{slug}/blob/main/docs/prd.md">PRD</a>',
+            links.append('<a href="projects/kit-results.html">Results</a>')
+        links += [f'<a href="projects/{slug}.html">Case Study</a>',
+                  f'<a href="{GH}/{slug}/blob/main/docs/prd.md">PRD</a>',
                   f'<a href="{GH}/{slug}">Code</a>']
+        if p["demo"]:
+            links.append(f'<a href="{p["demo"]}">Live app</a>')
+        elif slug == "responsible-ai-kit":
+            links.append('<a href="projects/kit-model-cards.html">Model cards</a>')
         foot = f'<div class="links">{"".join(links)}</div>'
     else:
         foot = '<div class="status">Case study in progress</div>'
@@ -189,9 +194,65 @@ def _md_to_html(src, slug):
     return h
 
 
+OVERVIEW_IMAGES = {  # projects whose case study has no screenshots of an app
+    "responsible-ai-kit": [("results.png", "Evaluation results across the four products"),
+                           ("checklist.png", "The risk checklist: where each project stands")],
+}
+
+
+def _section(src, heading):
+    """Return (text of '## heading' section, src without it)."""
+    m = re.search(rf"^## {re.escape(heading)}\s*\n(.*?)(?=^## |\Z)", src, flags=re.S | re.M)
+    if not m:
+        return "", src
+    return m.group(1).strip(), src[:m.start()] + src[m.end():]
+
+
+def _split_overview(src, slug):
+    """Lift key details, disclaimer, summary, roadmap highlights and two screenshots
+    into the white overview band at the top of the case study page."""
+    table = re.search(r"^\| \| \|\n\| --- \| --- \|\n(?:\|.*\|\n?)+", src, flags=re.M)
+    details = table.group(0) if table else ""
+    if table:
+        src = src[:table.start()] + src[table.end():]
+    disc = re.search(r"^> Independent portfolio project.*$", src, flags=re.M)
+    disclaimer = disc.group(0)[2:] if disc else DISCLAIMER
+    if disc:
+        src = src[:disc.start()] + src[disc.end():]
+    summary, src = _section(src, "Summary")
+    roadmap, src = _section(src, "Roadmap highlights")
+    src = re.sub(r"^---\s*$", "", src, count=1, flags=re.M)
+    imgs = re.findall(r"!\[([^\]]*)\]\(images/([^)]+)\)\s*\n\*([^*]+)\*", src)[:2]
+    shots = [(f, cap) for alt, f, cap in imgs] or OVERVIEW_IMAGES.get(slug, [])
+    shots_html = "".join(
+        f'<figure><a href="../assets/{slug}/{f}"><img src="../assets/{slug}/{f}" alt="{html.escape(cap)}" loading="lazy"></a>'
+        f'<figcaption>{html.escape(cap)}</figcaption></figure>' for f, cap in shots)
+    md = lambda t: _md_to_html(t, slug)
+    overview = f"""<section class="cs-overview"><div class="wrap">
+  <h2 class="ov-title">Case study overview</h2>
+  <div class="ov-grid">
+    <div class="ov-shots">{shots_html}</div>
+    <div class="ov-main">
+      <h3>Key details</h3>
+      <div class="ov-details">{md(details)}</div>
+      <p class="ov-disclaimer">{html.escape(disclaimer)}</p>
+      <h3>Summary</h3>
+      <div class="ov-summary">{md(summary)}</div>
+    </div>
+    <div class="ov-road">
+      <h3>Roadmap highlights</h3>
+      <div class="ov-roadmap">{md(roadmap)}</div>
+    </div>
+  </div>
+</div></section>"""
+    return overview, src
+
+
 def build_case_study(slug):
     p = next(x for x in PROJECTS if x["slug"] == slug)
-    h = _md_to_html((ROOT / "content" / f"{slug}.md").read_text(encoding="utf-8"), slug)
+    src = (ROOT / "content" / f"{slug}.md").read_text(encoding="utf-8")
+    overview, src = _split_overview(src, slug)
+    h = _md_to_html(src, slug)
     # lift the title and tagline into the dark header band
     m = re.match(r"\s*<h1>(.*?)</h1>\s*<p><strong>(.*?)</strong></p>", h, flags=re.S)
     title, tagline = (m.group(1), m.group(2)) if m else (p["name"], p["value"])
@@ -219,7 +280,9 @@ def build_case_study(slug):
     <a class="btn btn-ghost" href="{GH}/{slug}">Code</a>
   </div>
 </div></section>
+{overview}
 <article><div class="wrap narrow">
+<p class="eyebrow full-cs">Full case study</p>
 {h}
 <div class="cs-next"><p>See the other projects, or get in touch.</p>
   <span><a class="btn btn-ghost btn-sm" href="../index.html">About me</a>
@@ -285,7 +348,7 @@ def build_about():
     <div>
       <h1>About me</h1>
       <p class="lede">I'm Topaz. I'm passionate about AI and data, and I love turning them into products people actually use.</p>
-      <p class="lede">I've spent my career where healthcare, technology and operations meet: medical labs, biopharmaceutical manufacturing, and now healthcare workforce technology, where I lead implementation and optimization. The projects here are things I built to explore how AI can make that work better.</p>
+      <p class="lede">I've spent 20+ years in my career where healthcare, technology and operations meet: medical labs, biopharmaceutical manufacturing, and now healthcare workforce technology, where I lead implementation and optimization. The projects here are things I built to explore how AI can make that work better.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="projects.html">View projects →</a>
         <a class="btn btn-ghost" href="{RESUME}">Resume</a>
@@ -293,36 +356,22 @@ def build_about():
       </div>
     </div>
   </div>
-</div></section>
-
-<section class="light creds"><div class="wrap">
-  <div class="badge-grid">
-    <a class="badge featured" href="{CPMAI}">
-      <span class="abbr">PMI-CPMAI™</span>
-      <span class="full">Certified Professional in Managing AI · Project Management Institute</span>
-      <span class="meta">Verify on Credly ↗</span>
-    </a>
-    <a class="badge" href="{PMP}">
-      <span class="abbr">PMP</span>
-      <span class="full">Project Management Professional · PMI</span>
-      <span class="meta">Verify on Credly ↗</span>
-    </a>
-    <div class="badge"><span class="abbr">LSSBB</span><span class="full">Lean Six Sigma Black Belt</span></div>
-    <a class="badge" href="{GOOGLE_DA}">
-      <span class="abbr">Google DA</span>
-      <span class="full">Google Data Analytics Professional</span>
-      <span class="meta">Verify on Coursera ↗</span>
-    </a>
-    <div class="badge"><span class="abbr">MS</span><span class="full">Data Science &amp; Analytics</span></div>
-    <div class="badge"><span class="abbr">MBA</span><span class="full">Project Management</span></div>
+  <div class="cred-row">
+    <a class="cred" href="{CPMAI}"><span class="abbr">PMI-CPMAI</span><span class="full">Certified Professional in Managing AI</span></a>
+    <a class="cred" href="{PMP}"><span class="abbr">PMP</span><span class="full">Project Management Professional</span></a>
+    <div class="cred"><span class="abbr">LSSBB</span><span class="full">Lean Six Sigma Black Belt</span></div>
+    <a class="cred" href="{GOOGLE_DA}"><span class="abbr">Google DA</span><span class="full">Google Data Analytics Professional</span></a>
+    <div class="cred"><span class="abbr">MS</span><span class="full">Data Science &amp; Analytics</span></div>
+    <div class="cred"><span class="abbr">MBA</span><span class="full">Project Management</span></div>
   </div>
-</div></section>"""
+</div></section>
+"""
     (ROOT / "index.html").write_text(page("Topaz Montague", body, "about",
         description="Topaz Montague, PMI-CPMAI: passionate about AI and data, and turning them into products people use."))
     # keep the old About link working
     (ROOT / "about.html").write_text(
         '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=index.html">'
-        '<link rel="canonical" href="index.html"><title>Topaz Montague</title><a href="index.html">Topaz Montague</a>')
+        '<link rel="canonical" href="index.html"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><title>Topaz Montague</title><a href="index.html">Topaz Montague</a>')
 
 
 if __name__ == "__main__":

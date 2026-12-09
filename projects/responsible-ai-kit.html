@@ -8,8 +8,11 @@
 <meta property="og:title" content="Responsible AI Evaluation Kit | Topaz Montague">
 <meta property="og:description" content="Repeat-run evaluations, a checked AI judge, model cards and a risk checklist for the other four projects. It changed two of my own conclusions.">
 <meta name="theme-color" content="#0B1430">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 
-<link rel="stylesheet" href="../assets/site.css?v=999b9eae">
+<link rel="stylesheet" href="../assets/site.css?v=4ae1ec0e">
 <script src="../assets/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script>
 </head>
 <body>
@@ -33,9 +36,13 @@
     <a class="btn btn-ghost" href="https://github.com/tfmontague/responsible-ai-kit">Code</a>
   </div>
 </div></section>
-<article><div class="wrap narrow">
-
-<table>
+<section class="cs-overview"><div class="wrap">
+  <h2 class="ov-title">Case study overview</h2>
+  <div class="ov-grid">
+    <div class="ov-shots"><figure><a href="../assets/responsible-ai-kit/results.png"><img src="../assets/responsible-ai-kit/results.png" alt="Evaluation results across the four products" loading="lazy"></a><figcaption>Evaluation results across the four products</figcaption></figure><figure><a href="../assets/responsible-ai-kit/checklist.png"><img src="../assets/responsible-ai-kit/checklist.png" alt="The risk checklist: where each project stands" loading="lazy"></a><figcaption>The risk checklist: where each project stands</figcaption></figure></div>
+    <div class="ov-main">
+      <h3>Key details</h3>
+      <div class="ov-details"><table>
 
 <tbody>
 <tr>
@@ -56,19 +63,34 @@
 </tr>
 <tr>
 <td><strong>Links</strong></td>
-<td><a href="kit-results.html">Results</a> · <a href="kit-model-cards.html">Model cards</a> · <a href="kit-checklist.html">Risk checklist</a> · <a href="https://github.com/tfmontague/responsible-ai-kit/blob/main/docs/prd.md">PRD</a> · <a href="https://github.com/tfmontague/responsible-ai-kit">Code</a></td>
+<td><a href="kit-results.html">Results</a> · <a href="kit-model-cards.html">Model cards</a> · <a href="kit-checklist.html">Risk checklist</a> · <a href="https://github.com/tfmontague/responsible-ai-kit/blob/main/docs/prd.md">PRD</a> · <a href="https://github.com/tfmontague/responsible-ai-kit">Code</a> · <a href="https://github.com/tfmontague/responsible-ai-kit/blob/main/docs/case-study.md">Full case study</a></td>
 </tr>
 </tbody>
-</table>
-<blockquote>
-<p>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
-</blockquote>
-<h2>Summary</h2>
-<ul>
+</table></div>
+      <p class="ov-disclaimer">Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
+      <h3>Summary</h3>
+      <div class="ov-summary"><ul>
 <li><strong>Problem:</strong> each product was judged on one evaluation run per version, and one used an AI judge no person had checked.</li>
 <li><strong>Solution:</strong> repeat every evaluation 3 times, test the judge for consistency and have a person check its verdicts, and document each product in a model card and a shared risk checklist.</li>
 <li><strong>Result (evaluation on invented data):</strong> repeating the runs changed two of my own conclusions. The Criteria Reviewer's improvement was real but smaller than reported, and the Lean Waste Analyzer's label "improvement" was noise. Both case studies were corrected.</li>
-</ul>
+</ul></div>
+    </div>
+    <div class="ov-road">
+      <h3>Roadmap highlights</h3>
+      <div class="ov-roadmap"><ul>
+<li><strong>Discover &amp; Define:</strong> Each product was judged on one evaluation run per version, and one relied on an AI judge nobody had checked.</li>
+<li><strong>Decide:</strong> Repeat runs, a judge consistency check, a human spot check, model cards and a checklist cost about $1 to $2 and beat trusting single runs.</li>
+<li><strong>Develop:</strong> A script reruns each evaluation 3 times; the outputs are a results page, four model cards and a reusable risk checklist.</li>
+<li><strong>Launch:</strong> The checklist becomes a gate at Decide and Launch for every AI feature, and repeat runs become part of every release.</li>
+<li><strong>Measure:</strong> All three LLM products now report ranges, and the judge changed 0 of 17 verdicts across 3 runs (evaluation).</li>
+<li><strong>Iterate:</strong> Repeat runs corrected two of my own claims: one gain was smaller than first reported, and another was noise.</li>
+</ul></div>
+    </div>
+  </div>
+</div></section>
+<article><div class="wrap narrow">
+<p class="eyebrow full-cs">Full case study</p>
+
 <h2>Discover &amp; Define</h2>
 <h3>Problem and opportunity</h3>
 <p>The four products were built fast, each with an evaluation, and each case study reported one run per version. For a model that answers differently every time, one run is one draw. A product manager deciding whether v2 is better than v1, or a customer deciding whether to trust the tool, needs to know how much the number moves on its own.</p>

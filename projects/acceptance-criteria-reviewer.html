@@ -8,8 +8,11 @@
 <meta property="og:title" content="Acceptance Criteria Reviewer | Topaz Montague">
 <meta property="og:description" content="Reviews human-written user stories against a quality rubric and suggests fixes the author accepts or rejects.">
 <meta name="theme-color" content="#0B1430">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 
-<link rel="stylesheet" href="../assets/site.css?v=999b9eae">
+<link rel="stylesheet" href="../assets/site.css?v=4ae1ec0e">
 <script src="../assets/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script>
 </head>
 <body>
@@ -33,9 +36,13 @@
     <a class="btn btn-ghost" href="https://github.com/tfmontague/acceptance-criteria-reviewer">Code</a>
   </div>
 </div></section>
-<article><div class="wrap narrow">
-
-<table>
+<section class="cs-overview"><div class="wrap">
+  <h2 class="ov-title">Case study overview</h2>
+  <div class="ov-grid">
+    <div class="ov-shots"><figure><a href="../assets/acceptance-criteria-reviewer/review-overview.png"><img src="../assets/acceptance-criteria-reviewer/review-overview.png" alt="Each finding quotes the phrase at fault and suggests a testable rewrite. The projected score only moves when the author accepts." loading="lazy"></a><figcaption>Each finding quotes the phrase at fault and suggests a testable rewrite. The projected score only moves when the author accepts.</figcaption></figure><figure><a href="../assets/acceptance-criteria-reviewer/review-decisions.png"><img src="../assets/acceptance-criteria-reviewer/review-decisions.png" alt="A well-covered story (R-2) gets a single low-severity suggestion; a vague one (R-3) gets five findings. The author decides on each." loading="lazy"></a><figcaption>A well-covered story (R-2) gets a single low-severity suggestion; a vague one (R-3) gets five findings. The author decides on each.</figcaption></figure></div>
+    <div class="ov-main">
+      <h3>Key details</h3>
+      <div class="ov-details"><table>
 
 <tbody>
 <tr>
@@ -56,19 +63,34 @@
 </tr>
 <tr>
 <td><strong>Links</strong></td>
-<td><a href="https://acceptance-criteria-reviewer.streamlit.app/">Demo</a> · <a href="https://github.com/tfmontague/acceptance-criteria-reviewer/blob/main/docs/prd.md">PRD</a> · <a href="https://github.com/tfmontague/acceptance-criteria-reviewer">Code</a></td>
+<td><a href="https://portfolio.lean6.org/projects/acceptance-criteria-reviewer-demo.html">Try it</a> · <a href="https://acceptance-criteria-reviewer.streamlit.app/">Live app</a> · <a href="https://github.com/tfmontague/acceptance-criteria-reviewer/blob/main/docs/prd.md">PRD</a> · <a href="https://github.com/tfmontague/acceptance-criteria-reviewer">Code</a> · <a href="https://github.com/tfmontague/acceptance-criteria-reviewer/blob/main/docs/case-study.md">Full case study</a></td>
 </tr>
 </tbody>
-</table>
-<blockquote>
-<p>Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
-</blockquote>
-<h2>Summary</h2>
-<ul>
+</table></div>
+      <p class="ov-disclaimer">Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.</p>
+      <h3>Summary</h3>
+      <div class="ov-summary"><ul>
 <li><strong>Problem:</strong> criteria like "the dashboard loads fast" pass refinement because everyone reads their own meaning into them, and engineers find the gap mid-sprint.</li>
 <li><strong>Solution:</strong> a reviewer, not a generator. It checks human-written stories against a five-part rubric, quotes the phrase at fault and suggests a rewrite; the author accepts or rejects each one.</li>
 <li><strong>Result (evaluation on invented story sets, 3 runs each):</strong> v1 caught nearly every planted flaw but averaged about 6 false alarms on well-written stories. v2 cut false alarms by about two thirds (held-out: 6.7 → 3.3 per run) for about one more missed flaw.</li>
-</ul>
+</ul></div>
+    </div>
+    <div class="ov-road">
+      <h3>Roadmap highlights</h3>
+      <div class="ov-roadmap"><ul>
+<li><strong>Discover &amp; Define:</strong> Vague criteria like "loads fast" pass refinement and surface mid-sprint. Authors want their stories checked, not written for them.</li>
+<li><strong>Decide:</strong> A reviewer with human decisions beat a word list, which misses context, and a story generator, which removes the author's thinking.</li>
+<li><strong>Develop:</strong> A five-part rubric returns each finding with the exact phrase, a severity and a suggested rewrite; the author accepts or rejects each one and the score updates.</li>
+<li><strong>Launch:</strong> A four-sprint pilot on two scrum teams, gated on an accept rate above 50% and fewer mid-sprint clarifications.</li>
+<li><strong>Measure:</strong> Over 3 runs, v2 averaged 1.7 false alarms on well-written stories against 5.7 for v1, while still catching most planted flaws (evaluation).</li>
+<li><strong>Iterate:</strong> v1's nitpicking was the real product risk, so v2 defined severity by consequence; repeat runs showed the gain was real but smaller than the first run suggested.</li>
+</ul></div>
+    </div>
+  </div>
+</div></section>
+<article><div class="wrap narrow">
+<p class="eyebrow full-cs">Full case study</p>
+
 <h2>Discover &amp; Define</h2>
 <h3>Problem and opportunity</h3>
 <p>Acceptance criteria are where a product team's intent becomes something a tester can check. When a criterion says "handles opt-outs appropriately", the engineer decides what "appropriately" means, usually mid-sprint and often differently from the product manager. Today the check is a careful reviewer in refinement, and how careful depends on the meeting.</p>
