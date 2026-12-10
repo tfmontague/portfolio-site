@@ -105,7 +105,7 @@ def page(title, body, active="", depth=0, extra_head="", description=None):
 </main>
 <footer><div class="wrap">
   <span>{DISCLAIMER}</span>
-  <span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{GH}">GitHub</a></span>
+  <span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{GH}" target="_blank" rel="noopener">GitHub</a></span>
 </div></footer>
 </body>
 </html>
