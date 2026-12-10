@@ -492,3 +492,15 @@ footer a:link, footer a:visited { color: var(--mist); }
 .links a:link, .links a:visited { color: var(--blue-ink); }
 .ov-details a:link, .ov-details a:visited, .foot-note a:link, .foot-note a:visited { color: var(--blue-ink); }
 .cred:link, .cred:visited { color: var(--paper); }
+/* credentials: equal spacing between items, sized to their content */
+.cred-row { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 28px; }
+.cred { flex: 0 1 auto; max-width: 175px; }
+@media (max-width: 980px) { .cred-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .cred { max-width: none; } }
+@media (max-width: 560px) { .cred-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* credentials: six equal columns, each centered, so items sit at an even rhythm */
+.cred-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+.cred { max-width: none; align-items: center; text-align: center; }
+.cred .abbr { justify-content: center; }
+.cred .full { padding-left: 0; max-width: 170px; }
+@media (max-width: 980px) { .cred-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cred-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
