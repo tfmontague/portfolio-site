@@ -514,3 +514,6 @@ footer a:link, footer a:visited { color: var(--mist); }
 .resume-actions a:link, .resume-actions a:visited { color: var(--paper); }
 .resume-close { background: none; border: 0; color: var(--paper); font-size: 28px; line-height: 1; cursor: pointer; padding: 0 2px; }
 .resume-panel iframe { flex: 1; width: 100%; border: 0; background: #525659; }
+/* credentials: keep each abbreviation on one line */
+.cred .abbr { white-space: nowrap; justify-content: center; font-size: clamp(1.05rem, 1.6vw, 1.35rem); }
+.cred .full { padding-left: 0; }
