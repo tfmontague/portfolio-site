@@ -359,7 +359,7 @@ def build_about():
     <div>
       <h1>About me</h1>
       <p class="lede">I'm Topaz. I'm passionate about AI and data, and I love turning them into products people actually use.</p>
-      <p class="lede">I've spent 20+ years in healthcare, technology and operations, from medical labs and biopharmaceutical manufacturing to healthcare workforce technology, where I lead implementation and optimization today. The five projects here are complete AI products: a PRD, a working demo, an evaluation and an iteration driven by the results.</p>
+      <p class="lede">I've spent 20+ years in healthcare, technology and operations, from medical labs and biopharmaceutical manufacturing to healthcare workforce technology, where I lead implementation and optimization today. The products here are things I built to explore how AI can make that work better.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="projects.html">View projects →</a>
         <a class="btn btn-ghost" href="{RESUME}">Resume</a>
