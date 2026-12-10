@@ -96,7 +96,7 @@ def page(title, body, active="", depth=0, extra_head="", description=None):
   <nav class="nav-links">
     {nav_link("about", "index.html", "About")}
     {nav_link("work", "projects.html", "Projects")}
-    <a class="hide-xs" href="{LINKEDIN}" aria-label="LinkedIn">LinkedIn</a>
+    <a class="hide-xs" href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
     <a class="btn btn-primary btn-sm hide-xs" href="{up}{RESUME}">Resume</a>
   </nav>
 </div></header>
@@ -105,7 +105,7 @@ def page(title, body, active="", depth=0, extra_head="", description=None):
 </main>
 <footer><div class="wrap">
   <span>{DISCLAIMER}</span>
-  <span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{LINKEDIN}">LinkedIn</a> · <a href="{GH}">GitHub</a></span>
+  <span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{GH}">GitHub</a></span>
 </div></footer>
 </body>
 </html>
@@ -363,15 +363,15 @@ def build_about():
       <div class="hero-actions">
         <a class="btn btn-primary" href="projects.html">View projects →</a>
         <a class="btn btn-ghost" href="{RESUME}">Resume</a>
-        <a class="btn btn-ghost" href="{LINKEDIN}">LinkedIn</a>
+        <a class="btn btn-ghost" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
   </div>
   <div class="cred-row">
-    <a class="cred" href="{CPMAI}"><span class="abbr">PMI-CPMAI</span><span class="full">Certified Professional in Managing AI</span></a>
-    <a class="cred" href="{PMP}"><span class="abbr">PMP</span><span class="full">Project Management Professional</span></a>
+    <a class="cred" href="{CPMAI}" target="_blank" rel="noopener"><span class="abbr">PMI-CPMAI</span><span class="full">Certified Professional in Managing AI</span></a>
+    <a class="cred" href="{PMP}" target="_blank" rel="noopener"><span class="abbr">PMP</span><span class="full">Project Management Professional</span></a>
     <div class="cred"><span class="abbr">LSSBB</span><span class="full">Lean Six Sigma Black Belt</span></div>
-    <a class="cred" href="{GOOGLE_DA}"><span class="abbr">Google DA</span><span class="full">Google Data Analytics Professional</span></a>
+    <a class="cred" href="{GOOGLE_DA}" target="_blank" rel="noopener"><span class="abbr">Google DA</span><span class="full">Google Data Analytics Professional</span></a>
     <div class="cred"><span class="abbr">MS</span><span class="full">Data Science &amp; Analytics</span></div>
     <div class="cred"><span class="abbr">MBA</span><span class="full">Project Management</span></div>
   </div>
