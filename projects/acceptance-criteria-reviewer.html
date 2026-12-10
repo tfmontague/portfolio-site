@@ -12,8 +12,8 @@
 <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 
-<link rel="stylesheet" href="../assets/site.css?v=4ae1ec0e">
-<script src="../assets/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script>
+<link rel="stylesheet" href="../assets/site.css?v=0231006e">
+<script src="../assets/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script><script defer src="../assets/lightbox.js?v=0abbe90a"></script>
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -36,7 +36,7 @@
     <a class="btn btn-ghost" href="https://github.com/tfmontague/acceptance-criteria-reviewer">Code</a>
   </div>
 </div></section>
-<section class="cs-overview"><div class="wrap">
+<section class="cs-overview"><div class="wrap wide">
   <h2 class="ov-title">Case study overview</h2>
   <div class="ov-grid">
     <div class="ov-shots"><figure><a href="../assets/acceptance-criteria-reviewer/review-overview.png"><img src="../assets/acceptance-criteria-reviewer/review-overview.png" alt="Each finding quotes the phrase at fault and suggests a testable rewrite. The projected score only moves when the author accepts." loading="lazy"></a><figcaption>Each finding quotes the phrase at fault and suggests a testable rewrite. The projected score only moves when the author accepts.</figcaption></figure><figure><a href="../assets/acceptance-criteria-reviewer/review-decisions.png"><img src="../assets/acceptance-criteria-reviewer/review-decisions.png" alt="A well-covered story (R-2) gets a single low-severity suggestion; a vague one (R-3) gets five findings. The author decides on each." loading="lazy"></a><figcaption>A well-covered story (R-2) gets a single low-severity suggestion; a vague one (R-3) gets five findings. The author decides on each.</figcaption></figure></div>
@@ -77,14 +77,12 @@
     </div>
     <div class="ov-road">
       <h3>Roadmap highlights</h3>
-      <div class="ov-roadmap"><ul>
-<li><strong>Discover &amp; Define:</strong> Vague criteria like "loads fast" pass refinement and surface mid-sprint. Authors want their stories checked, not written for them.</li>
-<li><strong>Decide:</strong> A reviewer with human decisions beat a word list, which misses context, and a story generator, which removes the author's thinking.</li>
-<li><strong>Develop:</strong> A five-part rubric returns each finding with the exact phrase, a severity and a suggested rewrite; the author accepts or rejects each one and the score updates.</li>
-<li><strong>Launch:</strong> A four-sprint pilot on two scrum teams, gated on an accept rate above 50% and fewer mid-sprint clarifications.</li>
-<li><strong>Measure:</strong> Over 3 runs, v2 averaged 1.7 false alarms on well-written stories against 5.7 for v1, while still catching most planted flaws (evaluation).</li>
-<li><strong>Iterate:</strong> v1's nitpicking was the real product risk, so v2 defined severity by consequence; repeat runs showed the gain was real but smaller than the first run suggested.</li>
-</ul></div>
+      <div class="ov-roadmap"><p>The project began in <strong>Discover &amp; Define</strong>, with a familiar problem: vague criteria like "loads fast" pass refinement and only surface mid-sprint. Authors want their stories checked, not written for them.</p>
+<p>In the <strong>Decide</strong> phase, a reviewer with human decisions beat a word list, which misses context, and a story generator, which removes the author's thinking.</p>
+<p>During <strong>Develop</strong>, I built a five-part rubric that returns each finding with the exact phrase, a severity and a suggested rewrite, so the author can accept or reject each one and watch the score update.</p>
+<p>For <strong>Launch</strong>, the plan is a four-sprint pilot on two scrum teams, gated on an accept rate above 50% and fewer mid-sprint clarifications.</p>
+<p>When it came to <strong>Measure</strong>, v2 averaged 1.7 false alarms on well-written stories over three runs, against 5.7 for v1, while still catching most planted flaws (evaluation).</p>
+<p>Finally, in <strong>Iterate</strong>, v1's nitpicking proved to be the real product risk, so v2 defined severity by consequence. Repeat runs showed the gain was real but smaller than the first run suggested.</p></div>
     </div>
   </div>
 </div></section>

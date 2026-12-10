@@ -20,12 +20,17 @@
 
 ## Roadmap highlights
 
-- **Discover & Define:** Each product was judged on one evaluation run per version, and one relied on an AI judge nobody had checked.
-- **Decide:** Repeat runs, a judge consistency check, a human spot check, model cards and a checklist cost about $1 to $2 and beat trusting single runs.
-- **Develop:** A script reruns each evaluation 3 times; the outputs are a results page, four model cards and a reusable risk checklist.
-- **Launch:** The checklist becomes a gate at Decide and Launch for every AI feature, and repeat runs become part of every release.
-- **Measure:** All three LLM products now report ranges, and the judge changed 0 of 17 verdicts across 3 runs (evaluation).
-- **Iterate:** Repeat runs corrected two of my own claims: one gain was smaller than first reported, and another was noise.
+The project began in **Discover & Define**, with an uncomfortable finding: each product had been judged on one evaluation run per version, and one relied on an AI judge nobody had checked.
+
+In the **Decide** phase, repeat runs, a judge consistency check, a human spot check, model cards and a checklist cost about $1 to $2, and beat trusting single runs.
+
+During **Develop**, I wrote a script that reruns each evaluation three times, and turned the results into a results page, four model cards and a reusable risk checklist.
+
+For **Launch**, the checklist becomes a gate at Decide and Launch for every AI feature, and repeat runs become part of every release.
+
+When it came to **Measure**, all three LLM products now report ranges, and the judge changed 0 of 17 verdicts across three runs (evaluation).
+
+Finally, in **Iterate**, the repeat runs corrected two of my own claims: one gain was smaller than first reported, and another was noise.
 
 ## Discover & Define
 

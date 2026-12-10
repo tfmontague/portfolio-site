@@ -194,6 +194,8 @@ def _md_to_html(src, slug):
     return h
 
 
+LIGHTBOX = f'<script defer src="../assets/lightbox.js?v={v("assets/lightbox.js")}"></script>'
+
 OVERVIEW_IMAGES = {  # projects whose case study has no screenshots of an app
     "responsible-ai-kit": [("results.png", "Evaluation results across the four products"),
                            ("checklist.png", "The risk checklist: where each project stands")],
@@ -228,7 +230,7 @@ def _split_overview(src, slug):
         f'<figure><a href="../assets/{slug}/{f}"><img src="../assets/{slug}/{f}" alt="{html.escape(cap)}" loading="lazy"></a>'
         f'<figcaption>{html.escape(cap)}</figcaption></figure>' for f, cap in shots)
     md = lambda t: _md_to_html(t, slug)
-    overview = f"""<section class="cs-overview"><div class="wrap">
+    overview = f"""<section class="cs-overview"><div class="wrap wide">
   <h2 class="ov-title">Case study overview</h2>
   <div class="ov-grid">
     <div class="ov-shots">{shots_html}</div>
@@ -291,7 +293,7 @@ def build_case_study(slug):
     out = ROOT / "projects" / f"{slug}.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(page(f"{p['name']} | Topaz Montague", body, "work", depth=1,
-                        extra_head=mermaid, description=p["value"]))
+                        extra_head=mermaid + LIGHTBOX, description=p["value"]))
 
 
 def build_kit_pages():
@@ -315,7 +317,8 @@ def build_kit_pages():
 <article><div class="wrap narrow">{nav}
 {h}
 </div></article>"""
-        (ROOT / "projects" / out).write_text(page(f"{re.sub('<[^>]+>', '', title)} | Topaz Montague", body, "work", depth=1))
+        (ROOT / "projects" / out).write_text(page(f"{re.sub('<[^>]+>', '', title)} | Topaz Montague", body, "work", depth=1,
+                                                  extra_head=LIGHTBOX))
 
     for src, out, title in pages:
         h = _md_to_html((kit / src).read_text(encoding="utf-8"), "responsible-ai-kit")

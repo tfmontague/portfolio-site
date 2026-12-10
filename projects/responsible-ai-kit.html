@@ -12,8 +12,8 @@
 <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 
-<link rel="stylesheet" href="../assets/site.css?v=4ae1ec0e">
-<script src="../assets/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script>
+<link rel="stylesheet" href="../assets/site.css?v=0231006e">
+<script src="../assets/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script><script defer src="../assets/lightbox.js?v=0abbe90a"></script>
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -36,7 +36,7 @@
     <a class="btn btn-ghost" href="https://github.com/tfmontague/responsible-ai-kit">Code</a>
   </div>
 </div></section>
-<section class="cs-overview"><div class="wrap">
+<section class="cs-overview"><div class="wrap wide">
   <h2 class="ov-title">Case study overview</h2>
   <div class="ov-grid">
     <div class="ov-shots"><figure><a href="../assets/responsible-ai-kit/results.png"><img src="../assets/responsible-ai-kit/results.png" alt="Evaluation results across the four products" loading="lazy"></a><figcaption>Evaluation results across the four products</figcaption></figure><figure><a href="../assets/responsible-ai-kit/checklist.png"><img src="../assets/responsible-ai-kit/checklist.png" alt="The risk checklist: where each project stands" loading="lazy"></a><figcaption>The risk checklist: where each project stands</figcaption></figure></div>
@@ -77,14 +77,12 @@
     </div>
     <div class="ov-road">
       <h3>Roadmap highlights</h3>
-      <div class="ov-roadmap"><ul>
-<li><strong>Discover &amp; Define:</strong> Each product was judged on one evaluation run per version, and one relied on an AI judge nobody had checked.</li>
-<li><strong>Decide:</strong> Repeat runs, a judge consistency check, a human spot check, model cards and a checklist cost about $1 to $2 and beat trusting single runs.</li>
-<li><strong>Develop:</strong> A script reruns each evaluation 3 times; the outputs are a results page, four model cards and a reusable risk checklist.</li>
-<li><strong>Launch:</strong> The checklist becomes a gate at Decide and Launch for every AI feature, and repeat runs become part of every release.</li>
-<li><strong>Measure:</strong> All three LLM products now report ranges, and the judge changed 0 of 17 verdicts across 3 runs (evaluation).</li>
-<li><strong>Iterate:</strong> Repeat runs corrected two of my own claims: one gain was smaller than first reported, and another was noise.</li>
-</ul></div>
+      <div class="ov-roadmap"><p>The project began in <strong>Discover &amp; Define</strong>, with an uncomfortable finding: each product had been judged on one evaluation run per version, and one relied on an AI judge nobody had checked.</p>
+<p>In the <strong>Decide</strong> phase, repeat runs, a judge consistency check, a human spot check, model cards and a checklist cost about $1 to $2, and beat trusting single runs.</p>
+<p>During <strong>Develop</strong>, I wrote a script that reruns each evaluation three times, and turned the results into a results page, four model cards and a reusable risk checklist.</p>
+<p>For <strong>Launch</strong>, the checklist becomes a gate at Decide and Launch for every AI feature, and repeat runs become part of every release.</p>
+<p>When it came to <strong>Measure</strong>, all three LLM products now report ranges, and the judge changed 0 of 17 verdicts across three runs (evaluation).</p>
+<p>Finally, in <strong>Iterate</strong>, the repeat runs corrected two of my own claims: one gain was smaller than first reported, and another was noise.</p></div>
     </div>
   </div>
 </div></section>

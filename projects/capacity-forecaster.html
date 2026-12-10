@@ -12,8 +12,8 @@
 <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 
-<link rel="stylesheet" href="../assets/site.css?v=4ae1ec0e">
-<script src="../assets/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script>
+<link rel="stylesheet" href="../assets/site.css?v=0231006e">
+<script src="../assets/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script><script defer src="../assets/lightbox.js?v=0abbe90a"></script>
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -36,7 +36,7 @@
     <a class="btn btn-ghost" href="https://github.com/tfmontague/capacity-forecaster">Code</a>
   </div>
 </div></section>
-<section class="cs-overview"><div class="wrap">
+<section class="cs-overview"><div class="wrap wide">
   <h2 class="ov-title">Case study overview</h2>
   <div class="ov-grid">
     <div class="ov-shots"><figure><a href="../assets/capacity-forecaster/forecast-overview.png"><img src="../assets/capacity-forecaster/forecast-overview.png" alt="The recommendation comes first; the chart shows the forecast against the team line, with the 80% range shaded." loading="lazy"></a><figcaption>The recommendation comes first; the chart shows the forecast against the team line, with the 80% range shaded.</figcaption></figure><figure><a href="../assets/capacity-forecaster/explanation-and-accuracy.png"><img src="../assets/capacity-forecaster/explanation-and-accuracy.png" alt="Every forecast comes with its drivers and its track record, so Olivia can defend it and Marcus can challenge it." loading="lazy"></a><figcaption>Every forecast comes with its drivers and its track record, so Olivia can defend it and Marcus can challenge it.</figcaption></figure></div>
@@ -78,14 +78,12 @@
     </div>
     <div class="ov-road">
       <h3>Roadmap highlights</h3>
-      <div class="ov-roadmap"><ul>
-<li><strong>Discover &amp; Define:</strong> Leaders decide headcount in consultant hours, not go-live counts, and won't act on a number they can't explain. The goal: see a shortfall 8 weeks ahead and beat "same month last year".</li>
-<li><strong>Decide:</strong> Of four options, one calendar shared across work types won: the lowest error in hours, and a forecast that explains itself in two sentences.</li>
-<li><strong>Develop:</strong> A synthetic 4-year dataset, a Poisson model with an exact 80% range, and an app that leads with the recommendation and keeps every assumption editable.</li>
-<li><strong>Launch:</strong> A two-quarter pilot with 2 teams against 2 control teams, widened only if staffing accuracy improves by 15 points without more overtime.</li>
-<li><strong>Measure:</strong> Error in consultant hours fell to 17.9% against 19.3% for the baseline, and the 80% range held 84% of the time (evaluation on synthetic data).</li>
-<li><strong>Iterate:</strong> A first "win" vanished on a rolling backtest, and 11.5% of the error proved to be pure randomness, which turned the product from one number into range-based planning.</li>
-</ul></div>
+      <div class="ov-roadmap"><p>The project began in <strong>Discover &amp; Define</strong>, where it became clear that implementation leaders decide headcount in consultant hours, not go-live counts, and won't act on a number they can't explain. That set the goal: see a shortfall 8 weeks ahead and beat "same month last year".</p>
+<p>In the <strong>Decide</strong> phase, I compared four options, and one calendar shared across all work types won: it had the lowest error in hours and a forecast that explains itself in two sentences.</p>
+<p>During <strong>Develop</strong>, I built a synthetic 4-year dataset, a Poisson model with an exact 80% range, and an app that leads with the recommendation and keeps every assumption editable.</p>
+<p>For <strong>Launch</strong>, the plan is a two-quarter pilot with two teams against two control teams, widened only if staffing accuracy improves by 15 points without more overtime.</p>
+<p>When it came to <strong>Measure</strong>, error in consultant hours fell to 17.9% against 19.3% for the baseline, and the 80% range held 84% of the time (evaluation on synthetic data).</p>
+<p>Finally, in <strong>Iterate</strong>, a first "win" vanished on a rolling backtest, and 11.5% of the error turned out to be pure randomness. That finding turned the product from a single number into range-based planning.</p></div>
     </div>
   </div>
 </div></section>
