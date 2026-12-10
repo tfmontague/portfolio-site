@@ -12,7 +12,7 @@
 <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 
-<link rel="stylesheet" href="../assets/site.css?v=0231006e">
+<link rel="stylesheet" href="../assets/site.css?v=80827ca2">
 <script src="../assets/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script><script defer src="../assets/lightbox.js?v=0abbe90a"></script>
 </head>
 <body>
@@ -87,211 +87,7 @@
   </div>
 </div></section>
 <article><div class="wrap narrow">
-<p class="eyebrow full-cs">Full case study</p>
-
-<h2>Discover &amp; Define</h2>
-<h3>Problem and opportunity</h3>
-<p>Implementation leads at B2B software vendors run discovery with each new client: scope, integrations, data, people, timeline, readiness. Experienced leads know what clients don't volunteer, such as a go-live date picked for a board's fiscal year, or a "project lead" who has a few hours a week. Newer leads ask the obvious questions and miss those. The cost shows up later as change requests and slipped dates.</p>
-<p>A questionnaire makes discovery consistent but can't follow up. When a client says "we're targeting October 1", the valuable question is "does that overlap your busy season?", and that depends on the answer before it. That follow-up is what an LLM adds.</p>
-<h3>Discovery</h3>
-<p><strong>Method:</strong> simulated. I drew on my experience leading client implementations to write the personas and three invented clients, each with a hidden fact sheet and 3 to 4 planted risks. No real clients or internal material were used.</p>
-<p><strong>Personas:</strong> Maya, an implementation lead who wants every kickoff to start with the real risks; Andre, a new project manager who doesn't yet know what to probe; and the client's own lead, who is tired of repeated, unordered questions.</p>
-<p><strong>Insights:</strong></p>
-<ol>
-<li>The risks that matter are rarely in the first answer. In the Brightwater interview, the flu-season conflict only came out when the copilot asked whether October 1 overlapped the busy season.</li>
-<li>A score with no evidence doesn't get trusted. That made "evidence from the client's words" a requirement on every domain score.</li>
-<li>Coverage beats depth in a first call. This came from v1's failures (see Iterate).</li>
-</ol>
-<p><strong>What changed the first idea:</strong> I started with "summarize discovery notes". It was dropped because a summarizer can only report what was asked; the gap is in the asking.</p>
-<h3>Goals and success criteria</h3>
-<p><strong>Problem statement:</strong> implementation leads need a consistent way to surface the risks a client won't volunteer, before kickoff.</p>
-<table>
-<thead>
-<tr>
-<th>Goal</th>
-<th>Measure</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Find the risks a skilled lead would</td>
-<td>Planted-risk recall on held-out clients ≥ previous version</td>
-</tr>
-<tr>
-<td>Every interview produces a usable output</td>
-<td>100% of interviews end with top risks and a kickoff plan</td>
-</tr>
-<tr>
-<td>Every score is traceable</td>
-<td>Zero unsupported claims in human spot checks</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Out of scope:</strong> talking to clients without a person present; writing the statement of work; storing client data.</p>
-<h2>Decide</h2>
-<h3>Options and decision</h3>
-<table>
-<thead>
-<tr>
-<th>Option</th>
-<th>Value</th>
-<th>Effort</th>
-<th>Risk</th>
-<th>Decision</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Static questionnaire (no AI)</td>
-<td>Medium</td>
-<td>Low</td>
-<td>Can't follow up</td>
-<td>Rejected; its areas became the six domains</td>
-</tr>
-<tr>
-<td>Summarize call notes with an LLM</td>
-<td>Medium</td>
-<td>Low</td>
-<td>Only reports what was asked</td>
-<td>Rejected</td>
-</tr>
-<tr>
-<td><strong>Adaptive interview + structured risk scoring</strong></td>
-<td>High</td>
-<td>Medium</td>
-<td>Misses or invents risks</td>
-<td><strong>Chosen</strong></td>
-</tr>
-<tr>
-<td>Autonomous client-facing agent</td>
-<td>High</td>
-<td>High</td>
-<td>Client-facing errors</td>
-<td>Later, if accuracy holds</td>
-</tr>
-</tbody>
-</table>
-<p>The deciding reason: only the adaptive interview changes <em>what gets asked</em>, and a person still reviews everything.</p>
-<h3>Requirements</h3>
-<ol>
-<li>One question at a time, tagged with a domain and a reason (Given any answer, when the copilot responds, then it returns exactly one next question with a domain and a "why").</li>
-<li>All six domains scored 1 to 5 with confidence and evidence; unknown domains show low confidence rather than a guess.</li>
-<li>Final output: 3 to 5 top risks with mitigations, and a kickoff plan with week and owner role.</li>
-</ol>
-<p><strong>AI quality bar:</strong> held-out recall no worse than the previous version, and 100% completed interviews. Full requirements are in the <a href="https://github.com/tfmontague/discovery-copilot/blob/main/docs/prd.md">PRD</a>.</p>
-<h2>Develop</h2>
-<h3>Design</h3>
-<p>Flow: describe the client → answer questions → the risk panel updates after each answer → summary, kickoff plan and Markdown export.</p>
-<p><a href="../assets/discovery-copilot/demo-overview.png"><img alt="Demo mode: the interview on the left, risk by domain with evidence on the right" src="../assets/discovery-copilot/demo-overview.png" /></a>
-<em>Demo mode replays a saved interview. Each domain shows risk, confidence and the evidence behind it.</em></p>
-<p><a href="../assets/discovery-copilot/demo-summary.png"><img alt="Final summary with top risks and mitigations" src="../assets/discovery-copilot/demo-summary.png" /></a>
-<em>After eight questions: top risks with mitigations. The October 1 go-live and flu-season conflict is rated high only because the client confirmed it.</em></p>
-<p><strong>AI experience choices:</strong></p>
-<ul>
-<li>Low-confidence domains are shown as faded bars, so "not discussed yet" doesn't look like "low risk".</li>
-<li>Each question shows why it's being asked, which helps a newer lead learn what to probe.</li>
-<li>The lead can finish early at any point and still get a summary.</li>
-</ul>
-<h3>Build</h3>
-<pre class="mermaid">flowchart LR
-  A[Client profile + answers] --&gt; B[Copilot: Haiku, forced tool call]
-  B --&gt; C[Domain scores, top risks, next question, kickoff plan]
-  C --&gt; D[Streamlit app / site replay]
-  E[Simulated client: Sonnet + hidden fact sheet] --&gt;|answers| B
-  C --&gt; F[Judge: Sonnet checks planted risks]
-</pre>
-<ul>
-<li><strong>Synthetic data:</strong> five invented organizations (a community health network, a distributor, a university, a senior-living operator and a credit union), each with a fact sheet the simulated client draws from only when asked. 17 planted risks in total.</li>
-<li><strong>Model approach:</strong> Haiku with a forced <code>update_discovery</code> tool call, so every step returns valid structure. Sonnet plays the client and the judge.</li>
-<li><strong>Alternative tried:</strong> letting the copilot decide when it was done. It stopped after 4 or 5 questions, so v2 required all domains to be asked first.</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>Run (evaluation results)</th>
-<th>Planted risks found</th>
-<th>Avg. questions</th>
-<th>Kickoff plans</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>v1, original 3 clients</td>
-<td>7 of 11</td>
-<td>5.3</td>
-<td>0 of 3</td>
-</tr>
-<tr>
-<td>v2, original 3 clients</td>
-<td>8 of 11</td>
-<td>6.7</td>
-<td>0 of 3</td>
-</tr>
-<tr>
-<td>v3, original 3 clients</td>
-<td>11 of 11</td>
-<td>8.0</td>
-<td>3 of 3</td>
-</tr>
-<tr>
-<td>v1, 2 held-out clients</td>
-<td>5 of 6</td>
-<td>6.0</td>
-<td>0 of 2</td>
-</tr>
-<tr>
-<td>v3, 2 held-out clients</td>
-<td>5 of 6</td>
-<td>8.0</td>
-<td>2 of 2</td>
-</tr>
-</tbody>
-</table>
-<h2>Launch</h2>
-<p><strong>Pilot:</strong> run it on two implementation teams for one quarter, with the lead on every call. Gates: held-out recall at least matching the current version, and no unsupported claims in spot checks, before each wider step.</p>
-<p><strong>Customer pitch:</strong> "Your kickoff starts with the risks already on the table." <strong>Main objection:</strong> "Will it ask my client strange questions?" The answer: the lead sees each question and its reason first and decides whether to ask it.</p>
-<p><strong>Enablement:</strong> a 20-minute walkthrough using demo replays, showing how to challenge a score using its evidence.</p>
-<h2>Measure</h2>
-<table>
-<thead>
-<tr>
-<th>Type</th>
-<th>Metric</th>
-<th>Target</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>North star</td>
-<td>Risks found after kickoff that discovery should have caught</td>
-<td>Down 50% in pilot</td>
-</tr>
-<tr>
-<td>Adoption</td>
-<td>Share of discovery calls run with the copilot</td>
-<td>70% of pilot teams</td>
-</tr>
-<tr>
-<td>AI quality</td>
-<td>Held-out planted-risk recall</td>
-<td>≥ previous version (v3: 5 of 6, evaluation)</td>
-</tr>
-<tr>
-<td>Guardrail</td>
-<td>Unsupported claims in spot checks</td>
-<td>Zero</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Experiment:</strong> two pilot teams compared with two teams working as they do today, measuring post-kickoff risks and change requests. No real-world results yet; all numbers above are evaluations on invented clients.</p>
-<h2>Responsible AI</h2>
-<ol>
-<li><strong>A missed risk gets trusted.</strong> The summary is labeled as a draft, and the lead owns it.</li>
-<li><strong>An invented risk.</strong> Every score must cite what the client said, and spot checks look for unsupported claims.</li>
-<li><strong>A misleading metric.</strong> This happened: v3's perfect score came from tuning to the test clients. Every release is now also reported on held-out clients.</li>
-</ol>
-<p>Live mode asks users to enter invented details only and stores nothing. Model card: <a href="kit-model-card-discovery-copilot.html">Implementation Discovery Copilot</a>, part of the <a href="responsible-ai-kit.html">Responsible AI Evaluation Kit</a>.</p>
-<h2>Iterate</h2>
+<h2>Iteration log</h2>
 <table>
 <thead>
 <tr>
@@ -322,19 +118,8 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Judge check (Responsible AI Evaluation Kit):</strong> re-judging the same saved v3 interviews 3 times gave identical verdicts every time (11 of 11 and 5 of 6), so the judge is consistent. Whether it is <em>right</em> is a human question: I'm spot-checking all 17 of its verdicts by hand. [Peppa: add your agreement rate here, e.g. "I agreed with 16 of 17".]</p>
-<p><strong>Next cycle:</strong> add held-out clients, and test whether fewer questions with better follow-ups keep recall.</p>
-<h2>Retrospective</h2>
-<p><strong>What worked:</strong> planting risks in hidden fact sheets made "did it find what matters?" measurable within hours.</p>
-<p><strong>What I'd change:</strong> I wrote the held-out clients after tuning, which is when I discovered the overfitting. Next time, I'd write them before the first prompt.</p>
-<p><strong>Next iterations:</strong> a second human reviewer for the judge; a prep mode the lead uses before the call; weighting domains by client type.</p>
-<h2>How I used AI to build this</h2>
-<ul>
-<li><strong>Stages:</strong> Claude drafted the client fact sheets, prompts, simulator and judge; I chose the domains and the planted risks and reviewed every interview.</li>
-<li><strong>A prompt that held up:</strong> "Ask breadth first: cover every domain before going deep on any one. Clients rarely volunteer busy seasons, sponsor changes or part-time project leads; ask." Most of it was kept in v2.</li>
-<li><strong>Where I overrode AI:</strong> the first summary of v3 called it a success at 100%. I asked for held-out clients, which showed the gain didn't generalize, and I changed the story to reliability.</li>
-<li><strong>Time:</strong> about 4 hours (estimate), versus an estimated 2 days without AI.</li>
-</ul>
+<p><strong>Judge check (Responsible AI Evaluation Kit):</strong> re-judging the same saved v3 interviews 3 times gave identical verdicts every time (11 of 11 and 5 of 6), so the judge is consistent. Whether it is <em>right</em></p>
+<p class="full-cs-btn"><a class="btn btn-primary" href="https://github.com/tfmontague/discovery-copilot/blob/main/docs/case-study.md">Read the full case study →</a></p>
 <div class="cs-next"><p>See the other projects, or get in touch.</p>
   <span><a class="btn btn-ghost btn-sm" href="../index.html">About me</a>
   <a class="btn btn-primary btn-sm" href="../projects.html">All projects</a></span></div>

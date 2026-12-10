@@ -254,7 +254,15 @@ def build_case_study(slug):
     p = next(x for x in PROJECTS if x["slug"] == slug)
     src = (ROOT / "content" / f"{slug}.md").read_text(encoding="utf-8")
     overview, src = _split_overview(src, slug)
-    h = _md_to_html(src, slug)
+    # Only the evidence stays on the page: the iteration log table. The full write-up is on GitHub.
+    iterate, _ = _section(src, "Iterate")
+    t = re.search(r"(?:^\|.*\|\n?)+(?:\n\*[^\n]+\*\n?)?", iterate, flags=re.M)
+    log_md = t.group(0) if t else ""
+    full_url = f"{GH}/{slug}/blob/main/docs/case-study.md"
+    h = _md_to_html(src.split("\n## ", 1)[0], slug)  # title and tagline only
+    h += f"""<h2>Iteration log</h2>
+{_md_to_html(log_md, slug)}
+<p class="full-cs-btn"><a class="btn btn-primary" href="{full_url}">Read the full case study →</a></p>"""
     # lift the title and tagline into the dark header band
     m = re.match(r"\s*<h1>(.*?)</h1>\s*<p><strong>(.*?)</strong></p>", h, flags=re.S)
     title, tagline = (m.group(1), m.group(2)) if m else (p["name"], p["value"])
@@ -284,7 +292,6 @@ def build_case_study(slug):
 </div></section>
 {overview}
 <article><div class="wrap narrow">
-<p class="eyebrow full-cs">Full case study</p>
 {h}
 <div class="cs-next"><p>See the other projects, or get in touch.</p>
   <span><a class="btn btn-ghost btn-sm" href="../index.html">About me</a>
