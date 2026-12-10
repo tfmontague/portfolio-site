@@ -122,7 +122,7 @@ flowchart LR
 | Coverage | LLM product metrics with a range | 3 of 3 | 3 of 3 |
 | Coverage | Products with a card and checklist | 4 of 4 | 4 of 4 |
 | Trust | Judge verdicts changed across runs | 0 | 0 of 17 |
-| Trust | Human agreement with the judge | ≥ 90% | In progress [Peppa: add the rate] |
+| Trust | Human agreement with the judge | ≥ 90% | 17 of 17 (100%) |
 
 ## Responsible AI
 

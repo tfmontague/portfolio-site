@@ -60,10 +60,10 @@ A reusable checklist for an AI feature, from first idea to monitoring. Each item
 | 1.1 No-AI option scored | Yes | Yes | Yes | Yes |
 | 2.3 Held-out set | Rolling backtest | Yes, written after tuning | Yes, written before tuning | Yes, written before tuning |
 | 3.3 Repeated runs | Deterministic model | Judge: 3 runs | 3 runs | 3 runs (labels) |
-| 3.4 Grader checked by a person | No grader | Spot check in progress | Rule-based; one false alarm reviewed | Answer key review pending |
+| 3.4 Grader checked by a person | No grader | Yes: 17 of 17 verdicts agreed | Rule-based; one false alarm reviewed | Yes: all 57 answer-key labels reviewed |
 | 3.5 Outputs read, not just scored | Yes | Yes | Yes | Yes: found invented steps the checks missed |
 | 4.2 Worst failures blocked in code | Plans to high end by default | Evidence required per score (prompt only) | Nothing applied without Accept | Value-adding steps protected by a code check |
 | 5.3 Honest uncertainty | 80% range, 84% coverage | Confidence per domain (not yet checked) | Severity only | Not calibrated: open issue |
 | 6.2 Cost capped | No API cost | 10 calls per session | 5 reviews per session | 5 runs per session |
 
-The gaps in this table are the next cycle's work: judge accuracy (3.4), confidence calibration (5.3) and code-level checks for the Discovery Copilot (4.2).
+The gaps in this table are the next cycle's work: confidence calibration (5.3) and code-level checks for the Discovery Copilot (4.2).

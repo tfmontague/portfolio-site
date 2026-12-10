@@ -34,7 +34,7 @@ Repeat runs also exposed an intermittent malformed-output bug in the reviewer, n
 | v1, 2 held-out clients | 5 of 6 | 6.0 | 0 of 2 |
 | v3, 2 held-out clients | 5 of 6 | 8.0 | 2 of 2 |
 
-Judge (Claude Sonnet 5.5) re-run 3 times on the saved v3 interviews: 11 of 11 and 5 of 6 every time; no verdict changed. Human spot check of all 17 verdicts: in progress.
+Judge (Claude Sonnet 5.5) re-run 3 times on the saved v3 interviews: 11 of 11 and 5 of 6 every time; no verdict changed. Human spot check of all 17 verdicts: I agreed with 17 of 17.
 
 ## Acceptance Criteria Reviewer (3 runs each)
 

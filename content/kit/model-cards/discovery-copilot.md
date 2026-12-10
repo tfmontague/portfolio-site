@@ -33,11 +33,11 @@ One model call per answer returns a structured assessment through the `update_di
 | Planted risks found, held-out clients | v1 5 of 6, v3 5 of 6 (the recall gain didn't generalize) |
 | Interviews ending with a kickoff plan | v1 0 of 5 → v3 5 of 5 |
 | Judge consistency, same interviews judged 3 times | Identical verdicts every time (11 of 11; 5 of 6) |
-| Human spot check of the judge's 17 verdicts | In progress (see the spot-check sheet) |
+| Human spot check of the judge's 17 verdicts | Agreed with 17 of 17 |
 
 ## Limitations
 - Simulated clients answer more clearly than real ones.
-- The judge decides what counts as "found"; it is consistent, but its accuracy rests on the human spot check.
+- The judge decides what counts as "found"; it is consistent, and a human agreed with all 17 of its verdicts, but that is one reviewer.
 - 8 questions is a short interview; some risks need follow-up calls.
 
 ## Risks and mitigations

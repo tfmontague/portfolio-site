@@ -85,6 +85,7 @@ def page(title, body, active="", depth=0, extra_head="", description=None):
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{up}assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
+<script defer src="{up}assets/resume-modal.js?v={v('assets/resume-modal.js')}"></script>
 {FONTS}
 <link rel="stylesheet" href="{up}assets/site.css?v={v('assets/site.css')}">
 {extra_head}

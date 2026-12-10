@@ -41,7 +41,7 @@
 ## Limitations
 - Confidence isn't calibrated: the model rarely says "low", and wrong labels can come back "high".
 - Test steps are written more clearly than real ones; handwritten whiteboard photos are untested.
-- The answer key needs a second Lean expert's review.
+- The answer key was written and reviewed by one Lean expert (the author); a second expert's review is the next step.
 
 ## Risks and mitigations
 | Risk | Mitigation |
