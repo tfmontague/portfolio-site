@@ -470,3 +470,25 @@ html { background: #081026; }
 .lightbox-close { position: absolute; top: 16px; right: 22px; background: none; border: 0; color: var(--paper); font-size: 40px; line-height: 1; cursor: pointer; }
 .full-cs-btn { margin: 28px 0 8px; }
 article h2:first-of-type { border-top: 0; padding-top: 0; margin-top: .6em; }
+
+/* Link contrast: pin colors for every link state, on light and dark backgrounds */
+a:link, a:visited { color: var(--blue-ink); }
+a:hover, a:focus-visible { color: #1F4FC4; }
+.dark a:link, .dark a:visited { color: var(--paper); }
+.dark a:hover { color: var(--teal); }
+footer a:link, footer a:visited { color: var(--mist); }
+.nav-links a:link, .nav-links a:visited { color: var(--mist); }
+.nav-links a:hover, .nav-links a.active { color: var(--paper); }
+.brand:link, .brand:visited { color: var(--paper); }
+.back:link, .back:visited { color: var(--mist); }
+.btn:link, .btn:visited { text-decoration: none; }
+.btn-primary, .btn-primary:link, .btn-primary:visited { background: var(--blue-ink); color: var(--white) !important; }
+.btn-primary:hover { background: #2457CF; }
+.dark .btn-ghost:link, .dark .btn-ghost:visited { color: var(--paper); }
+.demo .btn-ghost, .panel .btn-ghost, article .btn-ghost { color: var(--ink) !important; border-color: var(--line-light); background: var(--white); }
+.demo .btn-ghost:hover, .panel .btn-ghost:hover { border-color: var(--blue); }
+.demo .btn-ghost:disabled { opacity: .45; }
+.card h3 a:link, .card h3 a:visited { color: var(--ink); }
+.links a:link, .links a:visited { color: var(--blue-ink); }
+.ov-details a:link, .ov-details a:visited, .foot-note a:link, .foot-note a:visited { color: var(--blue-ink); }
+.cred:link, .cred:visited { color: var(--paper); }
