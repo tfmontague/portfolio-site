@@ -47,7 +47,8 @@ PROJECTS = [
      "name": "Lean Waste Analyzer",
      "value": "Turns a photo, PDF or list of a current-state process into a waste analysis and a future-state flow, with the Lean expert approving every change.",
      "technique": "Multimodal LLM analysis with expert review",
-     "demo": "https://lean-waste-classifier.streamlit.app/"},
+     "demo": "https://lean-waste-classifier.streamlit.app/",
+     "app": "app/lean-waste-analyzer/"},
     {"slug": "responsible-ai-kit", "num": "05",
      "name": "Responsible AI Evaluation Kit",
      "value": "Repeat-run evaluations, a checked AI judge, model cards and a risk checklist for the other four projects. It changed two of my own conclusions.",
@@ -115,7 +116,13 @@ def page(title, body, active="", depth=0, extra_head="", description=None):
 def card(p, live):
     slug = p["slug"]
     title = f'<a href="projects/{slug}.html">{p["name"]}</a>' if live else p["name"]
-    if live:
+    if live and p.get("app"):
+        links = [f'<a href="{p["app"]}">Live app</a>',
+                 f'<a href="projects/{slug}.html">Case Study</a>',
+                 f'<a href="{GH}/{slug}/blob/main/docs/prd.md">PRD</a>',
+                 f'<a href="{GH}/{slug}">Code</a>']
+        foot = f'<div class="links">{"".join(links)}</div>'
+    elif live:
         links = []
         if (ROOT / "templates" / f"{slug}-demo.html").exists():
             links.append(f'<a href="projects/{slug}-demo.html">Try it</a>')
@@ -273,7 +280,9 @@ def build_case_study(slug):
                '<script>mermaid.initialize({startOnLoad:true, theme:"base", themeVariables:{'
                'primaryColor:"#FFFFFF", primaryBorderColor:"#3D7BFF", primaryTextColor:"#0B1430",'
                'lineColor:"#8492B8", fontFamily:"Figtree, Segoe UI, sans-serif"}});</script>')
-    if (ROOT / "templates" / f"{slug}-demo.html").exists():
+    if p.get("app"):
+        demo_btn = f'<a class="btn btn-primary" href="../{p["app"]}">Open the live app →</a>'
+    elif (ROOT / "templates" / f"{slug}-demo.html").exists():
         demo_btn = f'<a class="btn btn-primary" href="{slug}-demo.html">Try it instantly →</a>'
     elif p["demo"]:
         demo_btn = f'<a class="btn btn-primary" href="{p["demo"]}">Try the live demo →</a>'
@@ -342,8 +351,20 @@ def build_kit_pages():
            f"risks, and where a person decides.</p><ul class='kit-list'>{items}</ul>", "Model cards", "kit-model-cards.html")
 
 
+REDIRECT = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Moved</title>
+<meta http-equiv="refresh" content="0; url={url}"><link rel="canonical" href="{url}"></head>
+<body><p>This demo moved to <a href="{url}">the live app</a>.</p></body></html>
+"""
+
+
 def build_demo(slug):
-    """Wrap a hand-built instant demo (templates/<slug>-demo.html) in the site layout."""
+    """Wrap a hand-built instant demo (templates/<slug>-demo.html) in the site layout.
+    A project that has its own app gets a redirect from the old demo address instead."""
+    app = next((p.get("app") for p in PROJECTS if p["slug"] == slug), None)
+    if app:
+        (ROOT / "projects" / f"{slug}-demo.html").write_text(REDIRECT.format(url=f"../{app}"), encoding="utf-8")
+        return
     p = next(x for x in PROJECTS if x["slug"] == slug)
     body = (ROOT / "templates" / f"{slug}-demo.html").read_text(encoding="utf-8")
     body = body.replace(f'assets/{slug}/demo.js"', f'assets/{slug}/demo.js?v={v(f"assets/{slug}/demo.js")}"')
