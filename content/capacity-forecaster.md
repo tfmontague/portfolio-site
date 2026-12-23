@@ -8,7 +8,7 @@
 | **Timeline** | 2 days, December 2026 |
 | **AI technique** | Explainable machine-learning forecasting (Poisson regression with a shared seasonal pattern) |
 | **Tools** | Python, scikit-learn, statsmodels, Streamlit, Claude |
-| **Links** | [Try it](https://portfolio.lean6.org/projects/capacity-forecaster-demo.html) · [Live app](https://capacity-forecaster.streamlit.app/) · [PRD](prd.md) · [Code](https://github.com/tfmontague/capacity-forecaster) · [Full case study](https://github.com/tfmontague/capacity-forecaster/blob/main/docs/case-study.md) |
+| **Links** | [Live app](https://portfolio.lean6.org/app/capacity-forecaster/) · [PRD](prd.md) · [Code](https://github.com/tfmontague/capacity-forecaster) · [Full case study](https://github.com/tfmontague/capacity-forecaster/blob/main/docs/case-study.md) |
 
 > Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.
 

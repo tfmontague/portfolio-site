@@ -1,0 +1,28 @@
+/* need chart */
+.nc { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; height: 280px; margin-top: 16px; }
+.nc-y { display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 22px; font-size: 11.5px; color: var(--muted); text-align: right; }
+.nc-y span { transform: translateY(-50%); }
+.nc-y span:last-child { transform: none; }
+.nc-area { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; }
+.nc-col { display: flex; flex-direction: column; min-width: 0; }
+.nc-plot { position: relative; flex: 1; border-bottom: 1px solid var(--line2); }
+.nc-bar { position: absolute; left: 22%; right: 22%; bottom: 0; border-radius: 6px 6px 0 0; }
+.nc-wh { position: absolute; left: 50%; width: 2px; margin-left: -1px; background: #918EF4; }
+.nc-cap { position: absolute; left: 40%; right: 40%; border-top: 2px solid #918EF4; }
+.nc-lab { position: absolute; left: 0; right: 0; transform: translateY(-22px); text-align: center; font-size: 12px; font-weight: 600; color: var(--ink); }
+.nc-x { height: 22px; padding-top: 4px; text-align: center; font-size: 12.5px; color: var(--muted); }
+.nc-team { position: absolute; left: 0; right: 0; border-top: 2px dashed #2EC4B6; pointer-events: none; }
+.nc-team b { position: absolute; right: 0; top: -20px; font-size: 11.5px; font-weight: 600; color: var(--ok-ink); background: var(--card); padding: 0 4px; }
+/* season */
+.season { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; height: 120px; }
+.sz { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.sz-plot { flex: 1; width: 100%; position: relative; }
+.sz-plot::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line2); }
+.sz-plot span { position: absolute; left: 15%; right: 15%; border-radius: 3px; }
+.sz > span { font-size: 10.5px; color: var(--muted); }
+/* accuracy */
+.acc { display: grid; grid-template-columns: minmax(180px, 1.2fr) minmax(0, 2fr) 56px; gap: 14px; align-items: center; }
+.acc span:first-child { display: flex; flex-direction: column; font-size: 14px; color: var(--ink); }
+.acc small { font-size: 12px; color: var(--muted); }
+.acc > b { text-align: right; font-family: var(--f-display); font-size: 18px; }
+.ctl h2 { margin: 0; }
