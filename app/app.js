@@ -48,7 +48,7 @@
       '<a class="brand" href="' + esc(cfg.home) + '"><span class="brand-mark">' + esc(cfg.mark) + "</span>" + esc(cfg.name) + "</a>" +
       '<div class="ws">Workspace<span>Demo workspace (invented)</span></div>' +
       '<nav class="nav" aria-label="Main">' + nav + "</nav>" +
-      '<div class="side-foot"><div class="links"><a href="' + esc(cfg.site) + 'index.html">Portfolio</a><a href="' + esc(cfg.site) + 'projects.html">Projects</a><a href="' + esc(cfg.site) + 'assets/Topaz-Montague-Resume.pdf">Resume</a></div>' +
+      '<div class="side-foot"><div class="links"><a href="' + esc(cfg.site) + 'index.html">Portfolio</a><a href="' + esc(cfg.site) + 'projects.html">Projects</a><a href="' + esc(cfg.site) + 'assets/Topaz-Montague-Resume.pdf?v=7976500c">Resume</a></div>' +
       '<div class="user"><span class="avatar" aria-hidden="true">DU</span><span><b>Demo user</b><small>' + esc(cfg.role || "Reviewer") + "</small></span></div></div>" +
       "</aside>";
     var top =

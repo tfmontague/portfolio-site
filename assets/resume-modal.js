@@ -25,7 +25,7 @@
   }
   function close() { box.classList.remove("open"); document.body.style.overflow = ""; if (last) last.focus(); }
   document.addEventListener("click", function (e) {
-    var a = e.target.closest('a[href$="Topaz-Montague-Resume.pdf"]');
+    var a = e.target.closest('a[href*="Topaz-Montague-Resume.pdf"]');
     if (!a || a.hasAttribute("download") || touch || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     open(a.getAttribute("href"), a);

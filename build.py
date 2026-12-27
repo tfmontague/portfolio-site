@@ -101,7 +101,7 @@ def page(title, body, active="", depth=0, extra_head="", description=None):
     {nav_link("about", "index.html", "About")}
     {nav_link("work", "projects.html", "Projects")}
     <a class="hide-xs" href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
-    <a class="btn btn-primary btn-sm hide-xs" href="{up}{RESUME}">Resume</a>
+    <a class="btn btn-primary btn-sm hide-xs" href="{up}{RESUME}?v={v(RESUME)}">Resume</a>
   </nav>
 </div></header>
 <main>
@@ -416,7 +416,7 @@ def build_about():
       <p class="lede">I've spent 20+ years in healthcare, technology and operations, from medical labs and biopharmaceutical manufacturing to healthcare workforce technology, where I lead implementation and optimization today. The products here are things I built to explore how AI can make that work better.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="projects.html">View projects →</a>
-        <a class="btn btn-ghost" href="{RESUME}">Resume</a>
+        <a class="btn btn-ghost" href="{RESUME}?v={v(RESUME)}">Resume</a>
         <a class="btn btn-ghost" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
