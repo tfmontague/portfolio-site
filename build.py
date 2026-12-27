@@ -181,11 +181,9 @@ def card(p):
 
 def build_projects(available):
     cards = "\n".join(card(p) for p in PROJECTS)
-    phases = '<li aria-hidden="true">→</li>'.join(f"<li>{ph}</li>" for ph in PHASES)
     body = f"""<section class="projects-page dark"><div class="wrap">
   <h1>Projects</h1>
   <p class="lede">Five AI products, each taken from discovery and a PRD through a working prototype, evaluation and iteration.</p>
-  <ol class="pc-phases" aria-label="Product phases used in every project">{phases}</ol>
   <p class="pc-note">{EVAL_TAG}All results are evaluation results on synthetic data. None are real customer results.</p>
   <div class="pgrid">
 {cards}
