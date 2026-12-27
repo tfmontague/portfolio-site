@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script defer src="assets/resume-modal.js?v=fb45d3cd"></script>
 
-<link rel="stylesheet" href="assets/site.css?v=0729c180">
-
+<link rel="stylesheet" href="assets/site.css?v=f46bfc68">
+<script defer src="assets/clips.js?v=5946d14d"></script>
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -29,42 +29,121 @@
 <main>
 <section class="projects-page dark"><div class="wrap">
   <h1>Projects</h1>
-  <p class="lede">Five AI projects. Each has a short case study, a demo you can try and the code.</p>
-  <div class="grid">
-<div class="card live">
-  <span class="num">PROJECT 01</span>
-  <h3><a href="projects/capacity-forecaster.html">Implementation Capacity Forecaster</a></h3>
-  <span class="tag">Explainable ML forecasting</span>
-  <p>Forecasts go-live demand six months out and shows the staffing gap as a range, so leaders hire before the peak, not during it.</p>
-  <div class="links"><a href="app/capacity-forecaster/">Live app</a><a href="projects/capacity-forecaster.html">Case Study</a><a href="https://github.com/tfmontague/capacity-forecaster/blob/main/docs/prd.md">PRD</a><a href="https://github.com/tfmontague/capacity-forecaster">Code</a></div>
+  <p class="lede">Five AI products, each taken from discovery and a PRD through a working prototype, evaluation and iteration.</p>
+  <ol class="pc-phases" aria-label="Product phases used in every project"><li>Discover &amp; Define</li><li aria-hidden="true">→</li><li>Decide</li><li aria-hidden="true">→</li><li>Develop</li><li aria-hidden="true">→</li><li>Launch</li><li aria-hidden="true">→</li><li>Measure</li><li aria-hidden="true">→</li><li>Iterate</li></ol>
+  <p class="pc-note"><span class="eval" title="Evaluation result on synthetic data">eval</span>All results are evaluation results on synthetic data. None are real customer results.</p>
+  <div class="pgrid">
+<div class="pcard">
+  <div class="pc-top">
+      <span class="pc-who">01 · For implementation leaders</span>
+      <h2><a href="projects/capacity-forecaster.html">Implementation Capacity Forecaster</a></h2>
+      <span class="pc-tag">ML forecasting</span>
+      <p>Forecasts go-live demand six months out and shows the staffing gap as a range, so leaders hire before the peak.</p>
+      <p class="pc-result"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>17.9% forecast error vs. a 19.3% baseline</strong><span class="eval" title="Evaluation result on synthetic data">eval</span></p>
+    </div>
+  <figure class="pc-clip">
+    <video src="assets/clips/capacity-forecaster.mp4?v=68152789" poster="assets/clips/capacity-forecaster.jpg?v=b74d8589" muted loop playsinline preload="none" aria-describedby="cap-capacity-forecaster"></video>
+    <figcaption>
+      <span id="cap-capacity-forecaster" class="pc-cap"><span aria-hidden="true">▶</span> Pick a scenario or change team size → the staffing gap updates</span>
+      <span class="pc-len">10-sec demo</span>
+      <button type="button" class="pc-pause" aria-label="Pause demo clip" aria-pressed="false"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/></svg></button>
+    </figcaption>
+  </figure>
+  <div class="pc-links">
+      <a class="btn btn-primary" href="app/capacity-forecaster/">Live app <span aria-hidden="true">→</span></a>
+      <a class="btn btn-outline" href="projects/capacity-forecaster.html">Case study</a>
+      <span class="pc-text"><a href="https://github.com/tfmontague/capacity-forecaster/blob/main/docs/prd.md">PRD</a><a href="https://github.com/tfmontague/capacity-forecaster">Code</a></span>
+    </div>
 </div>
-<div class="card live">
-  <span class="num">PROJECT 02</span>
-  <h3><a href="projects/discovery-copilot.html">Implementation Discovery Copilot</a></h3>
-  <span class="tag">Conversational LLM with structured output</span>
-  <p>An adaptive discovery interview for new enterprise software clients that scores risk in six domains, with evidence, and drafts a kickoff plan.</p>
-  <div class="links"><a href="app/discovery-copilot/">Live app</a><a href="projects/discovery-copilot.html">Case Study</a><a href="https://github.com/tfmontague/discovery-copilot/blob/main/docs/prd.md">PRD</a><a href="https://github.com/tfmontague/discovery-copilot">Code</a></div>
+<div class="pcard">
+  <div class="pc-top">
+      <span class="pc-who">02 · For implementation consultants</span>
+      <h2><a href="projects/discovery-copilot.html">Implementation Discovery Copilot</a></h2>
+      <span class="pc-tag">LLM interview + structured output</span>
+      <p>An adaptive discovery interview that scores implementation risk in six domains, with evidence, and drafts a kickoff plan.</p>
+      <p class="pc-result"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Found 5 of 6 planted risks on held-out clients</strong><span class="eval" title="Evaluation result on synthetic data">eval</span></p>
+    </div>
+  <figure class="pc-clip">
+    <video src="assets/clips/discovery-copilot.mp4?v=d64abbba" poster="assets/clips/discovery-copilot.jpg?v=d8a4a75c" muted loop playsinline preload="none" aria-describedby="cap-discovery-copilot"></video>
+    <figcaption>
+      <span id="cap-discovery-copilot" class="pc-cap"><span aria-hidden="true">▶</span> Replay an interview → risk scores update after each answer</span>
+      <span class="pc-len">10-sec demo</span>
+      <button type="button" class="pc-pause" aria-label="Pause demo clip" aria-pressed="false"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/></svg></button>
+    </figcaption>
+  </figure>
+  <div class="pc-links">
+      <a class="btn btn-primary" href="app/discovery-copilot/">Live app <span aria-hidden="true">→</span></a>
+      <a class="btn btn-outline" href="projects/discovery-copilot.html">Case study</a>
+      <span class="pc-text"><a href="https://github.com/tfmontague/discovery-copilot/blob/main/docs/prd.md">PRD</a><a href="https://github.com/tfmontague/discovery-copilot">Code</a></span>
+    </div>
 </div>
-<div class="card live">
-  <span class="num">PROJECT 03</span>
-  <h3><a href="projects/acceptance-criteria-reviewer.html">Acceptance Criteria Reviewer</a></h3>
-  <span class="tag">LLM rubric evaluation, human decisions</span>
-  <p>Reviews human-written user stories against a quality rubric and suggests fixes the author accepts or rejects.</p>
-  <div class="links"><a href="app/acceptance-criteria-reviewer/">Live app</a><a href="projects/acceptance-criteria-reviewer.html">Case Study</a><a href="https://github.com/tfmontague/acceptance-criteria-reviewer/blob/main/docs/prd.md">PRD</a><a href="https://github.com/tfmontague/acceptance-criteria-reviewer">Code</a></div>
+<div class="pcard">
+  <div class="pc-top">
+      <span class="pc-who">03 · For product managers</span>
+      <h2><a href="projects/acceptance-criteria-reviewer.html">Acceptance Criteria Reviewer</a></h2>
+      <span class="pc-tag">LLM rubric review + human decisions</span>
+      <p>Reviews human-written user stories against a quality rubric; the author accepts or rejects each suggested fix.</p>
+      <p class="pc-result"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>False alarms cut from 6.7 to 3.3 per run</strong><span class="eval" title="Evaluation result on synthetic data">eval</span></p>
+    </div>
+  <figure class="pc-clip">
+    <video src="assets/clips/acceptance-criteria-reviewer.mp4?v=0d5428e6" poster="assets/clips/acceptance-criteria-reviewer.jpg?v=266d18a5" muted loop playsinline preload="none" aria-describedby="cap-acceptance-criteria-reviewer"></video>
+    <figcaption>
+      <span id="cap-acceptance-criteria-reviewer" class="pc-cap"><span aria-hidden="true">▶</span> Accept or reject each fix → quality score rises from 41 to 50</span>
+      <span class="pc-len">10-sec demo</span>
+      <button type="button" class="pc-pause" aria-label="Pause demo clip" aria-pressed="false"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/></svg></button>
+    </figcaption>
+  </figure>
+  <div class="pc-links">
+      <a class="btn btn-primary" href="app/acceptance-criteria-reviewer/">Live app <span aria-hidden="true">→</span></a>
+      <a class="btn btn-outline" href="projects/acceptance-criteria-reviewer.html">Case study</a>
+      <span class="pc-text"><a href="https://github.com/tfmontague/acceptance-criteria-reviewer/blob/main/docs/prd.md">PRD</a><a href="https://github.com/tfmontague/acceptance-criteria-reviewer">Code</a></span>
+    </div>
 </div>
-<div class="card live">
-  <span class="num">PROJECT 04</span>
-  <h3><a href="projects/lean-waste-classifier.html">Lean Waste Analyzer</a></h3>
-  <span class="tag">Multimodal LLM analysis with expert review</span>
-  <p>Turns a photo, PDF or list of a current-state process into a waste analysis and a future-state flow, with the Lean expert approving every change.</p>
-  <div class="links"><a href="app/lean-waste-analyzer/">Live app</a><a href="projects/lean-waste-classifier.html">Case Study</a><a href="https://github.com/tfmontague/lean-waste-classifier/blob/main/docs/prd.md">PRD</a><a href="https://github.com/tfmontague/lean-waste-classifier">Code</a></div>
+<div class="pcard">
+  <div class="pc-top">
+      <span class="pc-who">04 · For Lean and CI experts</span>
+      <h2><a href="projects/lean-waste-classifier.html">Lean Waste Analyzer</a></h2>
+      <span class="pc-tag">Multimodal LLM + expert review</span>
+      <p>Turns a photo, PDF or step list into a waste analysis and a future-state flow that a Lean expert approves.</p>
+      <p class="pc-result"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>About 94% of waste labels correct on held-out processes</strong><span class="eval" title="Evaluation result on synthetic data">eval</span></p>
+    </div>
+  <figure class="pc-clip">
+    <video src="assets/clips/lean-waste-analyzer.mp4?v=1a2e19ce" poster="assets/clips/lean-waste-analyzer.jpg?v=41233d4e" muted loop playsinline preload="none" aria-describedby="cap-lean-waste-classifier"></video>
+    <figcaption>
+      <span id="cap-lean-waste-classifier" class="pc-cap"><span aria-hidden="true">▶</span> Click a step for its waste label → switch to the future-state flow</span>
+      <span class="pc-len">10-sec demo</span>
+      <button type="button" class="pc-pause" aria-label="Pause demo clip" aria-pressed="false"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/></svg></button>
+    </figcaption>
+  </figure>
+  <div class="pc-links">
+      <a class="btn btn-primary" href="app/lean-waste-analyzer/">Live app <span aria-hidden="true">→</span></a>
+      <a class="btn btn-outline" href="projects/lean-waste-classifier.html">Case study</a>
+      <span class="pc-text"><a href="https://github.com/tfmontague/lean-waste-classifier/blob/main/docs/prd.md">PRD</a><a href="https://github.com/tfmontague/lean-waste-classifier">Code</a></span>
+    </div>
 </div>
-<div class="card live">
-  <span class="num">PROJECT 05</span>
-  <h3><a href="projects/responsible-ai-kit.html">Responsible AI Evaluation Kit</a></h3>
-  <span class="tag">Evaluation design and model cards</span>
-  <p>Repeat-run evaluations, a checked AI judge, model cards and a risk checklist for the other four projects. It changed two of my own conclusions.</p>
-  <div class="links"><a href="projects/kit-results.html">Results</a><a href="projects/responsible-ai-kit.html">Case Study</a><a href="https://github.com/tfmontague/responsible-ai-kit/blob/main/docs/prd.md">PRD</a><a href="https://github.com/tfmontague/responsible-ai-kit">Code</a><a href="projects/kit-model-cards.html">Model cards</a></div>
+<div class="pcard pcard-wide">
+  <div class="pc-body"><div class="pc-top">
+      <span class="pc-who">05 · For AI product teams</span>
+      <h2><a href="projects/responsible-ai-kit.html">Responsible AI Evaluation Kit</a></h2>
+      <span class="pc-tag">Evaluation design + model cards</span>
+      <p>Repeat-run evaluations, a checked AI judge, model cards and a risk checklist for the other four projects.</p>
+      <p class="pc-result"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>All four projects tested on held-out data</strong><span class="eval" title="Evaluation result on synthetic data">eval</span></p>
+    </div>
+    <div class="pc-links">
+      <a class="btn btn-primary" href="projects/kit-results.html">Results <span aria-hidden="true">→</span></a>
+      <a class="btn btn-outline" href="projects/responsible-ai-kit.html">Case study</a>
+      <span class="pc-text"><a href="https://github.com/tfmontague/responsible-ai-kit/blob/main/docs/prd.md">PRD</a><a href="https://github.com/tfmontague/responsible-ai-kit">Code</a></span>
+    </div>
+  </div>
+  <div class="pc-table"><div class="pc-table-box"><table>
+    <caption>Evaluation results · synthetic data</caption>
+    <thead><tr><th scope="col">Project and test</th><th scope="col">Result</th></tr></thead>
+    <tbody><tr><th scope="row">Capacity Forecaster<span>Error in consultant hours, rolling backtest (4 windows)</span></th><td>17.9% vs. 19.3% baseline</td></tr>
+<tr><th scope="row">Discovery Copilot<span>Planted risks found on held-out clients</span></th><td>5 of 6</td></tr>
+<tr><th scope="row">Discovery Copilot<span>AI judge consistency, 3 runs</span></th><td>Identical verdicts</td></tr>
+<tr><th scope="row">Criteria Reviewer<span>False alarms on clean stories, held-out</span></th><td>6.7 → 3.3 per run</td></tr>
+<tr><th scope="row">Lean Waste Analyzer<span>Waste labels, exact match, held-out</span></th><td>About 94%</td></tr></tbody>
+  </table></div></div>
 </div>
   </div>
 </div></section>

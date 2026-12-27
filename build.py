@@ -116,50 +116,83 @@ def page(title, body, active="", depth=0, extra_head="", description=None):
 """
 
 
-def card(p, live):
-    slug = p["slug"]
-    title = f'<a href="projects/{slug}.html">{p["name"]}</a>' if live else p["name"]
-    if live and p.get("app"):
-        links = [f'<a href="{p["app"]}">Live app</a>',
-                 f'<a href="projects/{slug}.html">Case Study</a>',
-                 f'<a href="{GH}/{slug}/blob/main/docs/prd.md">PRD</a>',
-                 f'<a href="{GH}/{slug}">Code</a>']
-        foot = f'<div class="links">{"".join(links)}</div>'
-    elif live:
-        links = []
-        if (ROOT / "templates" / f"{slug}-demo.html").exists():
-            links.append(f'<a href="projects/{slug}-demo.html">Try it</a>')
-        elif slug == "responsible-ai-kit":
-            links.append('<a href="projects/kit-results.html">Results</a>')
-        links += [f'<a href="projects/{slug}.html">Case Study</a>',
-                  f'<a href="{GH}/{slug}/blob/main/docs/prd.md">PRD</a>',
-                  f'<a href="{GH}/{slug}">Code</a>']
-        if p["demo"]:
-            links.append(f'<a href="{p["demo"]}">Live app</a>')
-        elif slug == "responsible-ai-kit":
-            links.append('<a href="projects/kit-model-cards.html">Model cards</a>')
-        foot = f'<div class="links">{"".join(links)}</div>'
-    else:
-        foot = '<div class="status">Case study in progress</div>'
-    return f"""<div class="card{' live' if live else ''}">
-  <span class="num">PROJECT {p["num"]}</span>
-  <h3>{title}</h3>
-  <span class="tag">{p["technique"]}</span>
-  <p>{p["value"]}</p>
-  {foot}
+# Projects page cards (short copy for the card; "value"/"technique" stay for case study pages)
+CARDS = {'capacity-forecaster': {'who': 'For implementation leaders', 'tag': 'ML forecasting', 'blurb': 'Forecasts go-live demand six months out and shows the staffing gap as a range, so leaders hire before the peak.', 'result': '17.9% forecast error vs. a 19.3% baseline', 'clip': 'capacity-forecaster', 'caption': 'Pick a scenario or change team size → the staffing gap updates'},
+    'discovery-copilot': {'who': 'For implementation consultants', 'tag': 'LLM interview + structured output', 'blurb': 'An adaptive discovery interview that scores implementation risk in six domains, with evidence, and drafts a kickoff plan.', 'result': 'Found 5 of 6 planted risks on held-out clients', 'clip': 'discovery-copilot', 'caption': 'Replay an interview → risk scores update after each answer'},
+    'acceptance-criteria-reviewer': {'who': 'For product managers', 'tag': 'LLM rubric review + human decisions', 'blurb': 'Reviews human-written user stories against a quality rubric; the author accepts or rejects each suggested fix.', 'result': 'False alarms cut from 6.7 to 3.3 per run', 'clip': 'acceptance-criteria-reviewer', 'caption': 'Accept or reject each fix → quality score rises from 41 to 50'},
+    'lean-waste-classifier': {'who': 'For Lean and CI experts', 'tag': 'Multimodal LLM + expert review', 'blurb': 'Turns a photo, PDF or step list into a waste analysis and a future-state flow that a Lean expert approves.', 'result': 'About 94% of waste labels correct on held-out processes', 'clip': 'lean-waste-analyzer', 'caption': 'Click a step for its waste label → switch to the future-state flow'},
+    'responsible-ai-kit': {'who': 'For AI product teams', 'tag': 'Evaluation design + model cards', 'blurb': 'Repeat-run evaluations, a checked AI judge, model cards and a risk checklist for the other four projects.', 'result': 'All four projects tested on held-out data', 'clip': None, 'caption': None}}
+
+KIT_RESULTS = [  # evaluation results on synthetic data (see projects/kit-results.html)
+    ("Capacity Forecaster", "Error in consultant hours, rolling backtest (4 windows)", "17.9% vs. 19.3% baseline"),
+    ("Discovery Copilot", "Planted risks found on held-out clients", "5 of 6"),
+    ("Discovery Copilot", "AI judge consistency, 3 runs", "Identical verdicts"),
+    ("Criteria Reviewer", "False alarms on clean stories, held-out", "6.7 → 3.3 per run"),
+    ("Lean Waste Analyzer", "Waste labels, exact match, held-out", "About 94%"),
+]
+EVAL_TAG = '<span class="eval" title="Evaluation result on synthetic data">eval</span>'
+PAUSE_ICON = ('<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/>'
+              '<rect x="7.4" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/></svg>')
+
+
+def card(p):
+    slug, c = p["slug"], CARDS[p["slug"]]
+    kit = slug == "responsible-ai-kit"
+    go = ('<a class="btn btn-primary" href="projects/kit-results.html">Results <span aria-hidden="true">→</span></a>' if kit
+          else f'<a class="btn btn-primary" href="{p["app"]}">Live app <span aria-hidden="true">→</span></a>')
+    links = f"""<div class="pc-links">
+      {go}
+      <a class="btn btn-outline" href="projects/{slug}.html">Case study</a>
+      <span class="pc-text"><a href="{GH}/{slug}/blob/main/docs/prd.md">PRD</a><a href="{GH}/{slug}">Code</a></span>
+    </div>"""
+    top = f"""<div class="pc-top">
+      <span class="pc-who">{p["num"]} · {c["who"]}</span>
+      <h2><a href="projects/{slug}.html">{p["name"]}</a></h2>
+      <span class="pc-tag">{c["tag"]}</span>
+      <p>{c["blurb"]}</p>
+      <p class="pc-result"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>{c["result"]}</strong>{EVAL_TAG}</p>
+    </div>"""
+    if kit:
+        rows = "\n".join(f'<tr><th scope="row">{a}<span>{b}</span></th><td>{r}</td></tr>' for a, b, r in KIT_RESULTS)
+        return f"""<div class="pcard pcard-wide">
+  <div class="pc-body">{top}
+    {links}
+  </div>
+  <div class="pc-table"><div class="pc-table-box"><table>
+    <caption>Evaluation results · synthetic data</caption>
+    <thead><tr><th scope="col">Project and test</th><th scope="col">Result</th></tr></thead>
+    <tbody>{rows}</tbody>
+  </table></div></div>
+</div>"""
+    clip = c["clip"]
+    return f"""<div class="pcard">
+  {top}
+  <figure class="pc-clip">
+    <video src="assets/clips/{clip}.mp4?v={v(f'assets/clips/{clip}.mp4')}" poster="assets/clips/{clip}.jpg?v={v(f'assets/clips/{clip}.jpg')}" muted loop playsinline preload="none" aria-describedby="cap-{slug}"></video>
+    <figcaption>
+      <span id="cap-{slug}" class="pc-cap"><span aria-hidden="true">▶</span> {c["caption"]}</span>
+      <span class="pc-len">10-sec demo</span>
+      <button type="button" class="pc-pause" aria-label="Pause demo clip" aria-pressed="false">{PAUSE_ICON}</button>
+    </figcaption>
+  </figure>
+  {links}
 </div>"""
 
 
 def build_projects(available):
-    cards = "\n".join(card(p, p["slug"] in available) for p in PROJECTS)
+    cards = "\n".join(card(p) for p in PROJECTS)
+    phases = '<li aria-hidden="true">→</li>'.join(f"<li>{ph}</li>" for ph in PHASES)
     body = f"""<section class="projects-page dark"><div class="wrap">
   <h1>Projects</h1>
-  <p class="lede">Five AI projects. Each has a short case study, a demo you can try and the code.</p>
-  <div class="grid">
+  <p class="lede">Five AI products, each taken from discovery and a PRD through a working prototype, evaluation and iteration.</p>
+  <ol class="pc-phases" aria-label="Product phases used in every project">{phases}</ol>
+  <p class="pc-note">{EVAL_TAG}All results are evaluation results on synthetic data. None are real customer results.</p>
+  <div class="pgrid">
 {cards}
   </div>
 </div></section>"""
-    (ROOT / "projects.html").write_text(page("Projects | Topaz Montague", body, "work"))
+    (ROOT / "projects.html").write_text(page("Projects | Topaz Montague", body, "work",
+        extra_head=f'<script defer src="assets/clips.js?v={v("assets/clips.js")}"></script>'))
 
 
 KIT_CARD = {"capacity-forecaster": "capacity-forecaster", "discovery-copilot": "discovery-copilot",
