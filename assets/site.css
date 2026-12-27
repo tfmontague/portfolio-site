@@ -526,7 +526,6 @@ footer a:link, footer a:visited { color: var(--mist); }
 .pcard { background: #151C33; border: 1px solid rgba(152,185,242,.18); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .15s ease, transform .15s ease; }
 .pcard:hover { border-color: #0F9ED5; transform: translateY(-2px); }
 .pc-top { padding: 24px 24px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-.pc-who { font-family: var(--f-mono); font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #8FA0C8; }
 .pcard h2 { margin: 0; font-size: 1.7rem; line-height: 1.2; }
 .pcard h2 a { color: var(--white); text-decoration: none; }
 .pcard h2 a:hover { color: #98B9F2; }

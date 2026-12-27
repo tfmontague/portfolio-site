@@ -146,7 +146,6 @@ def card(p):
       <span class="pc-text"><a href="{GH}/{slug}/blob/main/docs/prd.md">PRD</a><a href="{GH}/{slug}">Code</a></span>
     </div>"""
     top = f"""<div class="pc-top">
-      <span class="pc-who">{p["num"]} · {c["who"]}</span>
       <h2><a href="projects/{slug}.html">{p["name"]}</a></h2>
       <span class="pc-tag">{c["tag"]}</span>
       <p>{c["blurb"]}</p>
