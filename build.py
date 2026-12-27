@@ -10,6 +10,8 @@ and commit the generated HTML. GitHub Pages serves it with no build step.
 import hashlib
 import html
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 import markdown
@@ -439,7 +441,27 @@ def build_about():
         '<link rel="canonical" href="index.html"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><title>Topaz Montague</title><a href="index.html">Topaz Montague</a>')
 
 
+def build_resume_pages():
+    """Page images of the resume for the phone pop-up (phones can't show a PDF inside a page)."""
+    pdf = ROOT / RESUME
+    out = ROOT / "assets" / "resume"
+    stamp = out / "source.txt"
+    if stamp.exists() and stamp.read_text().strip() == v(RESUME):
+        return
+    if not shutil.which("pdftoppm"):
+        print("pdftoppm not found: resume page images not rebuilt")
+        return
+    out.mkdir(exist_ok=True)
+    for old in out.glob("page-*.jpg"):
+        old.unlink()
+    subprocess.run(["pdftoppm", "-jpeg", "-jpegopt", "quality=78", "-r", "120", str(pdf), str(out / "page")], check=True)
+    for f in out.glob("page-*.jpg"):  # page-01.jpg -> page-1.jpg
+        f.rename(out / f"page-{int(f.stem.split('-')[1])}.jpg")
+    stamp.write_text(v(RESUME) + "\n")
+
+
 if __name__ == "__main__":
+    build_resume_pages()
     available = {p.stem for p in (ROOT / "content").glob("*.md")}
     build_projects(available)
     for slug in sorted(available):
