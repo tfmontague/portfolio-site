@@ -155,7 +155,7 @@ def card(p):
     </div>"""
     if kit:
         rows = "\n".join(f'<tr><th scope="row">{a}<span>{b}</span></th><td>{r}</td></tr>' for a, b, r in KIT_RESULTS)
-        return f"""<div class="pcard pcard-wide">
+        return f"""<div class="pcard pcard-wide" id="{slug}" tabindex="-1">
   <div class="pc-body">{top}
     {links}
   </div>
@@ -166,7 +166,7 @@ def card(p):
   </table></div></div>
 </div>"""
     clip = c["clip"]
-    return f"""<div class="pcard">
+    return f"""<div class="pcard" id="{slug}" tabindex="-1">
   {top}
   <figure class="pc-clip">
     <video src="assets/clips/{clip}.mp4?v={v(f'assets/clips/{clip}.mp4')}" poster="assets/clips/{clip}.jpg?v={v(f'assets/clips/{clip}.jpg')}" muted loop playsinline preload="none" aria-describedby="cap-{slug}"></video>
@@ -182,15 +182,19 @@ def card(p):
 
 def build_projects(available):
     cards = "\n".join(card(p) for p in PROJECTS)
+    short = {"capacity-forecaster": "Forecaster", "discovery-copilot": "Discovery Copilot",
+             "acceptance-criteria-reviewer": "Criteria Reviewer", "lean-waste-classifier": "Lean Analyzer",
+             "responsible-ai-kit": "Eval Kit"}
+    jump = "".join(f'<a href="#{p["slug"]}">{short[p["slug"]]}</a>' for p in PROJECTS)
     body = f"""<section class="projects-page dark"><div class="wrap">
-  <h1>Projects</h1>
-  <p class="lede">Five AI products, each taken from discovery and a PRD through a working prototype, evaluation and iteration.</p>
-  <p class="pc-note">{EVAL_TAG}All results are evaluation results on synthetic data. None are real customer results.</p>
+  <h1>My Projects</h1>
+  <p class="lede">Various functioning AI products built and evaluated on synthetic data</p>
+  <nav class="pc-jump" aria-label="Projects on this page"><span>Jump to:</span>{jump}</nav>
   <div class="pgrid">
 {cards}
   </div>
 </div></section>"""
-    (ROOT / "projects.html").write_text(page("Projects | Topaz Montague", body, "work",
+    (ROOT / "projects.html").write_text(page("My Projects | Topaz Montague", body, "work",
         extra_head=f'<script defer src="assets/clips.js?v={v("assets/clips.js")}"></script>'))
 
 
