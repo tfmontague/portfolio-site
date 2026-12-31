@@ -11,7 +11,7 @@
     sun: "M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4",
     ext: "M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"
   };
-  var DISCLAIMER = "Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.";
+  var DISCLAIMER = "Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client. Visits are counted anonymously with Umami, without cookies.";
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {

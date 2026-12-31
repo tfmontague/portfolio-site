@@ -26,6 +26,8 @@ RESUME = "assets/Topaz-Montague-Resume.pdf"
 EMAIL = "tmontague@lean6.org"
 DISCLAIMER = ("Independent portfolio project built with synthetic data. "
               "Not affiliated with or endorsed by any employer or client.")
+PRIVACY = "Visits are counted anonymously with Umami, without cookies."
+UMAMI_ID = "2cf31bbb-d1bb-42e5-ad92-c6bfa78e371d"  # public by design
 PHASES = ["Discover &amp; Define", "Decide", "Develop", "Launch", "Measure", "Iterate"]
 FONTS = ""  # fonts are self-hosted in assets/fonts (see site.css)
 
@@ -69,6 +71,22 @@ def v(rel):
     return hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:8]
 
 
+def analytics(up):
+    """Umami tags. Only the real domain is counted, so local previews stay out of the numbers."""
+    return (f'<script defer src="{up}assets/analytics.js?v={v("assets/analytics.js")}"></script>\n'
+            f'<script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}" '
+            f'data-domains="portfolio.lean6.org"></script>')
+
+
+def stamp_apps():
+    """The apps under app/ are hand-written pages; keep their Umami tags in step with the site's."""
+    for f in sorted((ROOT / "app").glob("*/*.html")):
+        src = f.read_text(encoding="utf-8")
+        src = re.sub(r'<script defer src="[^"]*assets/analytics\.js[^\n]*\n<script defer src="https://cloud\.umami\.is[^\n]*\n', "", src)
+        src = src.replace("</head>", analytics("../../") + "\n</head>", 1)
+        f.write_text(src, encoding="utf-8")
+
+
 def page(title, body, active="", depth=0, extra_head="", description=None):
     up = "../" * depth
     desc = description or ("AI product management portfolio of Topaz Montague, PMI-CPMAI: "
@@ -92,6 +110,7 @@ def page(title, body, active="", depth=0, extra_head="", description=None):
 <link rel="icon" href="{up}assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 <script defer src="{up}assets/resume-modal.js?v={v('assets/resume-modal.js')}"></script>
+{analytics(up)}
 {FONTS}
 <link rel="stylesheet" href="{up}assets/site.css?v={v('assets/site.css')}">
 {extra_head}
@@ -110,7 +129,7 @@ def page(title, body, active="", depth=0, extra_head="", description=None):
 {body}
 </main>
 <footer><div class="wrap">
-  <span>{DISCLAIMER}</span>
+  <span>{DISCLAIMER} {PRIVACY}</span>
   <span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{GH}" target="_blank" rel="noopener">GitHub</a></span>
 </div></footer>
 </body>
@@ -474,4 +493,5 @@ if __name__ == "__main__":
         build_demo(t.name.removesuffix("-demo.html"))
     build_kit_pages()
     build_about()
+    stamp_apps()
     print(f"Built index, about, and {len(available)} case study page(s): {', '.join(sorted(available))}")
